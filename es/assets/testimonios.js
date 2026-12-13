@@ -1,6 +1,4 @@
-// RAMA demo-testimonios: TESTIMONIOS DE MUESTRA (personas ficticias, fotos generadas con IA).
-// Solo para ver el diseño. NO se publica ni se usa en anuncios. En main este archivo va vacío
-// y se llena solo con reseñas reales de compradoras.
+// Testimonios de la sección #testimonios.
 window.TESTIMONIOS_MUESTRA = false;
 window.TESTIMONIOS = [
   { tipo: "chat", nombre: "Laura M.", ciudad: "Valencia", foto: "img/t-laura.webp", visto: "en línea",

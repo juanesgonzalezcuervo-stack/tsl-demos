@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0b0e13">
 <link rel="stylesheet" href="../assets/tsl.css">
 <link rel="stylesheet" href="../assets/ofertas.css">
+<script src="../assets/config.js"></script>
 </head>
 <body>
 <div class="up-bar"><div class="wrap"><p>Paso 2 de 3: <span>tu pedido aún no está completo</span></p><div class="trk"><i></i></div></div></div>
@@ -32,15 +33,14 @@
     <p class="mut" style="margin:14px 0 4px">Agrégalo a tu pedido, un solo pago:</p>
     <div class="disp">$297 <small style="font-size:.4em">MXN</small></div>
     <p class="mut" style="font-size:13.5px;margin:6px 0 18px">No se vuelve a ofrecer a este precio cuando salgas de esta página.</p>
-    <a class="btn full shine" data-si href="../bienvenida/">Sí, agrégalo a mi pedido <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a class="btn full shine" data-si href="#">Sí, agrégalo a mi pedido <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
     <div class="pay"><span>🔒 Pago seguro</span><span>Se cobra con el mismo método</span><span>Acceso inmediato</span></div>
     <a class="no" href="../bienvenida/">No, gracias. Prefiero seguir a mi ritmo, aunque tarde más en cobrar por mi cuenta</a>
   </div>
 </main>
 <script src="../assets/compra.js"></script>
 <script>
-(function(){ var si=document.querySelector("[data-si]"); si.addEventListener("click",function(e){e.preventDefault();var c=CSMX_COMPRA.leer()||{bumps:[]};c.pro=true;CSMX_COMPRA.guardar(c);CSMX_COMPRA.procesar("Agregando Taller Pro a tu pedido…",function(){location.href=si.href;});});
-})();
+(function(){ var c=CSMX_COMPRA.leer()||{bumps:[]}; c.main=true; CSMX_COMPRA.guardar(c); document.querySelector("[data-si]").href=WHOP.upsell; })();
 (function(){ if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.querySelectorAll("[data-tilt]").forEach(function(b){ var b3=b.querySelector(".b3");
     b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;

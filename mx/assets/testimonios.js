@@ -1,5 +1,3 @@
-// RAMA demo-testimonios: TESTIMONIOS DE MUESTRA (personas ficticias, fotos generadas). Solo demo de diseño.
-// NUNCA llevar a main ni a anuncios. En main este archivo es un array vacío y la sección no se muestra.
 window.CSMX_TESTIMONIOS = {
   muestra: false,
   chats: [

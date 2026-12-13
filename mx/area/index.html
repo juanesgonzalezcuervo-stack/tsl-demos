@@ -8,6 +8,7 @@
 <title>Mi taller · Área de alumno · El Cuaderno Visual del Soldador</title>
 <link rel="stylesheet" href="../assets/tsl.css">
 <link rel="stylesheet" href="../assets/ofertas.css">
+<script src="../assets/config.js"></script>
 <style>
 .ar{max-width:1080px;margin:0 auto;padding:22px 18px 70px}
 .ar-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line)}
@@ -96,7 +97,7 @@ function pinta(){
   if(n===mine.length) document.getElementById("certp").innerHTML="<b>¡Constancia activada!</b> Abriste todas tus guías. Eso ya habla de ti: el que termina lo que empieza.";
   document.querySelectorAll("[data-k]").forEach(function(a){a.addEventListener("click",function(){ab[a.dataset.k]=1;try{localStorage.setItem(K,JSON.stringify(ab))}catch(e){};setTimeout(pinta,400);});});
   document.querySelectorAll("[data-u]").forEach(function(b){b.addEventListener("click",function(){var id=b.dataset.u;
-    CSMX_COMPRA.procesar("Desbloqueando tu guía…",function(){ if(id=="pro")c.pro=true; else {c.bumps=c.bumps||[]; if(c.bumps.indexOf(id)<0)c.bumps.push(id);} CSMX_COMPRA.guardar(c); location.reload(); });});});
+    location.href=(id=="pro")?WHOP.upsell:WHOP.bumps[id]; });});
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("[data-tilt]").forEach(function(b){var b3=b.querySelector(".b3");
     b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;b3.style.transform="rotateY("+(-26+(px-.5)*24)+"deg) rotateX("+(4-(py-.5)*14)+"deg)";b3.style.setProperty("--gx",px*100+"%");});
     b.addEventListener("pointerleave",function(){b3.style.transform="";b3.style.removeProperty("--gx");});});

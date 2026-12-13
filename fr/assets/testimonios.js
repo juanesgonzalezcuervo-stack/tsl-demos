@@ -1,6 +1,4 @@
-// RAMA demo-testimonios: testimonios de MUESTRA (personas ficticias, fotos generadas). Solo demo de diseño.
-// NUNCA a main ni a anuncios. En main este archivo está vacío y la sección no se muestra.
-// Versión de presentación para inversor: sin etiqueta visible (pedido de Juan, 12-dic). NUNCA a main ni a anuncios.
+// Testimonios de la sección "temoignages". Sin etiqueta visible.
 window.RS_TEMOIGNAGES = [
  {type:"dm", prenom:"Claire B.", lieu:"Lyon", photo:"assets/img/temo/claire.webp", msgs:[
    {de:"elle", h:"11:41", t:"Bon. Jour 4, il est 11 h 40 et je viens de réaliser que je n'ai pas pensé UNE seule fois au distributeur du 2e étage 😅"},

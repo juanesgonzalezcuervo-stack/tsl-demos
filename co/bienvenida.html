@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="es-CO">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Urgencias en Orden · Bienvenida</title>
 <meta name="description" content="80 cuadros de urgencias de adultos, uno por página: qué pides primero, qué medicamento, cuánto, por qué vía, con qué dilución y en qué orden. Hecha para Colombia.">
 <meta name="theme-color" content="#050d14">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="whop.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -89,6 +89,16 @@ h1{font-size:clamp(34px,6vw,56px);text-align:center;margin-bottom:16px}h1 em{fon
 .nope{display:block;text-align:center;margin-top:18px;color:var(--dim);font-size:14px}
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:14px;font-size:13px;color:var(--mut)}
 @media(max-width:600px){.stack li{flex-wrap:wrap}.stack li>div{flex:1 1 calc(100% - 50px)}.stack .v{margin-left:48px}}
+
+.bump{display:flex;gap:14px;padding:16px;margin-top:14px;border-radius:18px;border:1.5px dashed rgba(255,194,75,.55);background:rgba(255,194,75,.05);text-align:left}
+.bump.own{border-style:solid;border-color:var(--mint2);background:rgba(43,245,176,.06)}
+.bump .mb{flex:0 0 78px;display:grid;place-items:center}.bump .mb img{width:78px;border-radius:4px 8px 8px 4px;box-shadow:0 8px 20px -6px #000}
+.bump .bd b{display:block;font-size:16px;line-height:1.3}.bump .bd b em{font-style:normal;color:var(--amber)}
+.bump .bd p{font-size:14px;color:#c9dad6;margin:6px 0}.bump .bd p i{color:var(--txt)}
+.bump .bd ul{list-style:none;display:grid;gap:3px;font-size:13.5px;color:var(--mut);margin-bottom:10px}.bump .bd li:before{content:"+ ";color:var(--amber);font-weight:800}
+.bump .bd .vv{font-size:13px;margin-bottom:10px}.bump .bd .vv s{color:#ff8a94;margin-right:6px}
+.bump .own-t{color:var(--mint);font-weight:800;font-size:15px}
+.bump .btn{font-size:15px;padding:13px 18px;border-radius:12px;background:linear-gradient(180deg,#ffe08a,#ffc24b);color:#2a1a00}
 </style>
 </head>
 <body>
@@ -111,15 +121,33 @@ h1{font-size:clamp(34px,6vw,56px);text-align:center;margin-bottom:16px}h1 em{fon
    <li><i>3</i><div><b>Imprime la Dosis de bolsillo</b><small>Va en el bolsillo de la bata.</small></div></li>
   </ul>
  </div>
+ <div class="card" style="text-align:left" id="bumpsCard">
+  <h3 style="margin-bottom:4px">Súmale lo que más falta hace a las 3 de la mañana</h3>
+  <p style="color:var(--mut);font-size:14.5px">Pago seguro. Se añade a tu área al instante.</p>
+  <div id="bumps"></div>
+ </div>
  <p style="color:var(--mut);font-size:14px;margin-top:22px">¿No te llegó el correo en 10 minutos? Revisa spam o promociones.</p>
 </main>
 <script>
 const P=JSON.parse(localStorage.getItem("ueo_pedido")||"{}"),q=new URLSearchParams(location.search);
+P.main=true;
+if(q.get("up")==="1")P.pro=true;
+const bq=q.get("bump");P.bumps=P.bumps||[];
+if(bq&&!P.bumps.includes(bq))P.bumps.push(bq);
+try{localStorage.setItem("ueo_pedido",JSON.stringify(P))}catch(e){}
+const fmt=n=>"$"+n.toLocaleString("es-CO");
+const BUMPS=[
+ {id:"ecg", precio:19900, valor:49900, cov:"b1", t:"ECG sin miedo", hook:"<i>3:10 a. m. Te pasan un electro y todos esperan que digas algo.</i> Con 40 trazados de urgencias lo lees en segundos y lo dices con voz firme.", li:["40 trazados reales con la pista que no se puede pasar","Qué ordenas apenas lo ves","Los 8 que más se escapan de noche"]},
+ {id:"ped", precio:24900, valor:59900, cov:"b2", t:"Niños en urgencias", hook:"<i>Una mamá entra con su hijo convulsionando y tú calculando mg/kg con las manos temblando.</i> Aquí la dosis ya está hecha por peso.", li:["30 cuadros pediátricos, de 3 a 40 kg","Convulsión, crisis asmática, deshidratación, bronquiolitis","Que la mamá vea a un médico tranquilo"]},
+ {id:"proc", precio:19900, valor:44900, cov:"b3", t:"Procedimientos paso a paso", hook:"<i>Ese procedimiento que hiciste una vez en el internado y hoy te toca solo, sin nadie que te diga si vas bien.</i>", li:["16 procedimientos: intubación, toracostomía, punción lumbar, cardioversión…","Material, técnica y complicaciones","La nota del procedimiento lista para copiar"]}
+];
 const items=[["4","Urgencias en Orden · 4 tomos, 80 cuadros"],["🎁","Dosis de bolsillo · Las 25 escalas · 15 plantillas · Los 20 que no puedes dejar ir"]];
-const B={ecg:["ECG","ECG sin miedo · 40 trazados"],ped:["kg","Niños en urgencias · 30 cuadros"],proc:["16","Procedimientos paso a paso"]};
-(P.bumps||[]).forEach(b=>B[b]&&items.push(B[b]));
+BUMPS.forEach(b=>{if(P.bumps.includes(b.id))items.push([b.id==="ecg"?"ECG":b.id==="ped"?"kg":"16",b.t])});
 if(P.pro)items.push(["PRO","Turno Simulado · 60 casos + 300 preguntas"]);
 document.getElementById("lista").innerHTML=items.map(([i,t])=>`<li><i>${i}</i><div><b>${t}</b><small>Disponible en tu área</small></div></li>`).join("");
+document.getElementById("bumps").innerHTML=BUMPS.map(b=>{const own=P.bumps.includes(b.id);
+ return `<div class="bump${own?" own":""}"><div class="mb"><img src="img/cov-${b.cov}.webp" alt="${b.t}"></div><div class="bd"><b>${own?b.t:`Sí, agrega <em>${b.t}</em> por ${fmt(b.precio)}`}</b>${own?`<div class="own-t">✓ Ya es tuyo</div>`:`<p>${b.hook}</p><ul>${b.li.map(x=>`<li>${x}</li>`).join("")}</ul><div class="vv"><s>${fmt(b.valor)}</s>solo en este paso</div><a class="btn full" href="${WHOP.bumps[b.id]}">Añadir por ${fmt(b.precio)} <svg><use href="#arr"/></svg></a>`}</div></div>`}).join("");
+if(BUMPS.every(b=>P.bumps.includes(b.id)))document.getElementById("bumpsCard").hidden=true;
 </script>
 </body>
 </html>

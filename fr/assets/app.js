@@ -1,4 +1,4 @@
-/* Le Rituel Satiété · lógica de la TSL (quiz modelado del embudo ganador, demo del bol, testimonios condicionales). */
+/* Le Rituel Satiété · lógica de la TSL (quiz modelado del embudo ganador, selector del bol, testimonios condicionales). */
 (function(){
 var $=function(s,c){return (c||document).querySelector(s);}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s));};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -93,7 +93,7 @@ var Q={i:0,r:{},nom:"",
 /* ---------- CTA fijo ---------- */
 function sticky(on){$('#sticky').classList.toggle('on',!!on);}
 function toCheckoutSticky(){var s=$('#sticky');
- var u=(window.RS||{}).CHECKOUT_URL||'#';if(/PENDIENTE/.test(u))u='#prix';
+ var u=(window.RS||{}).CHECKOUT_URL||'#';
  s.innerHTML='<a class="btn" data-checkout href="'+esc(u)+'">Je commence mon rituel · <span>'+esc((window.RS||{}).PRECIO||'')+'</span></a>';
  sticky(false);
  var tgt=$('.res .plan .btn');
@@ -106,7 +106,7 @@ function toCheckoutSticky(){var s=$('#sticky');
 function reveal(){var els=$$('.reveal:not(.in)');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e);});}
 
-/* ---------- Demo: compone tu bol (recetas reales del guía) ---------- */
+/* ---------- Compone tu bol (recetas reales del guía) ---------- */
 var REC={
  lun:["Lundi","Le bol Pomme-Cannelle","Le classique du rituel","5 min","Protéine du fromage blanc, fibres de l'avoine et de la pomme avec sa peau, bon gras des noix : les trois cases sont cochées."],
  mar:["Mardi","Le bol Chia-Compote","Crémeux et rassasiant","5 min","Le chia apporte des fibres qui gonflent dans le bol, le yaourt grec une belle portion de protéines, les amandes un bon gras croquant."],

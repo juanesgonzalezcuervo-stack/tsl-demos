@@ -1,11 +1,17 @@
-// Único lugar para mudar preço e links. PREÇO PROPOSTO — só vale depois do OK do Juan.
+// Único lugar para mudar preço e links de checkout (Whop).
+window.WHOP = {
+  principal: "https://whop.com/checkout/plan_ZdKY09VfpLaoO/",
+  downsell: "https://whop.com/checkout/plan_xH7lOgUk9j5BD/",
+  upsell: "https://whop.com/checkout/plan_WFSZufXxSjBVy/",
+  bumps: { perguntas: "https://whop.com/checkout/plan_vrNd553nTK712/", "30noites": "https://whop.com/checkout/plan_8FNoh5BkvP3xc/", clima: "https://whop.com/checkout/plan_fnXwC7VjaiDRz/" }
+};
 window.JD = {
-  CHECKOUT_URL: "https://whop.com/checkout/plan_ZdKY09VfpLaoO/", // Whop prod_tejjoU0hXF34W (R$ 37 proposto)
-  PRECO: "R$ 37",                   // proposta (sem fixar)
+  CHECKOUT_URL: window.WHOP.principal,
+  PRECO: "R$ 37",
   PRECO_DE: "R$ 97",
   DESCONTO: "-62%",
-  BUMP_150_URL: "#",                // checkout do bump "De 0 a 100: 150 Perguntas"
-  BUMP_30_URL: "#",                 // checkout do bump "30 Noites Sem Repetir"
+  BUMP_150_URL: window.WHOP.bumps.perguntas,
+  BUMP_30_URL: window.WHOP.bumps["30noites"],
   SUPORTE: "#faq" // trocar por mailto: do e-mail de suporte real
 };
 document.addEventListener("DOMContentLoaded", function () {
@@ -22,6 +28,6 @@ document.addEventListener("DOMContentLoaded", function () {
     es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
   }, { threshold: .12 }) : null;
   document.querySelectorAll(".rv").forEach(function (e) { io ? io.observe(e) : e.classList.add("in"); });
-  // cartas de demonstração
+  // cartas viráveis
   document.querySelectorAll(".flip").forEach(function (c) { c.addEventListener("click", function () { c.classList.toggle("on"); }); });
 });

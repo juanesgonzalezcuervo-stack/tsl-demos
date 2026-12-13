@@ -1,67 +1,33 @@
-// ================== CONFIG (PROPUESTA: precios a aprobar por Juan) ==================
+// ================== CONFIG (links de checkout: window.WHOP en config.js) ==================
+var WHOP = window.WHOP;
 window.WS_OFERTAS = {
   moneda: "€",
   principal: { nombre: "Der Wochenend-Schweißer · Komplettpaket", precio: 19, detalle: "40 Baupläne + 7 Boni + Mitgliederbereich" },
   bumps: [
-    { id: "ob1", nombre: "Werkstatt-Poster", precio: 7, wert: 19, img: "assets/img/cover-ob1.webp",
+    { id: "ob1", url: WHOP.bumps.ob1, nombre: "Werkstatt-Poster", precio: 7, wert: 19, img: "assets/img/cover-ob1.webp",
       escena: "Samstag, 10 Uhr: Handschuhe aus, Handy entsperren, zoomen, Funken auf dem Display. Und schon wieder den Faden verloren.",
       puntos: ["Alle 40 Pläne als A3-Poster an der Wand, wie in einer echten Werkstatt", "Zuschnittliste als A4-Blatt: Schnitt für Schnitt mit Bleistift abhaken", "Wer reinkommt, sieht sofort: Hier arbeitet einer mit System"] },
-    { id: "ob2", nombre: "Stahl trifft Holz: 12 Kombi-Projekte", precio: 7, wert: 24, img: "assets/img/cover-ob2.webp",
+    { id: "ob2", url: WHOP.bumps.ob2, nombre: "Stahl trifft Holz: 12 Kombi-Projekte", precio: 7, wert: 24, img: "assets/img/cover-ob2.webp",
       escena: "Deine Frau findet den Stahlrahmen gut. Aber ins Wohnzimmer? „Das ist doch was für die Garage.“",
       puntos: ["12 neue Pläne mit Eiche, Lärche und Stahl: Esstisch, Sitzbank, Hochbeet und mehr", "Holzzuschnitt und Befestigung am Stahl, Schritt für Schritt", "Der Tisch, an dem sonntags die Familie sitzt, und Gäste fragen, wo ihr den herhabt"] },
-    { id: "ob3", nombre: "Das Stahl-Handbuch", precio: 5, wert: 14, img: "assets/img/cover-ob3.webp",
+    { id: "ob3", url: WHOP.bumps.ob3, nombre: "Das Stahl-Handbuch", precio: 5, wert: 14, img: "assets/img/cover-ob3.webp",
       escena: "An der Theke beim Stahlhändler, hinter dir zwei Profis. „Was brauchst du?“ Und dir fehlt das richtige Wort.",
       puntos: ["Profile, Maße und kg pro Meter auf einen Blick", "Bestellen wie ein Profi: „Vierkantrohr 40 × 40 × 3, zwei Stangen“ und ein Nicken zurück", "Bestellvorlage und Schnittlisten-Formular zum Ausdrucken"] }
   ],
   upsell: { nombre: "Werkstatt-Business: 25 Verkaufsschlager-Pläne", precio: 27, wert: 79, img: "assets/img/cover-up.webp" },
   downsell: { precio: 13, minutos: 10 },
-  // Demo: el pago lleva a la oferta única. Real: URL del checkout de Whop con los bumps elegidos.
-  checkout: "oferta-einmalig/"
+  checkout: WHOP.principal,
+  checkoutDownsell: WHOP.downsell,
+  upsellCheckout: WHOP.upsell
 };
 // ====================================================================================
 (function () {
+  if (!document.getElementById("preis")) return; // el resto solo en la landing
   var C = window.WS_OFERTAS, $ = function (s, r) { return (r || document).querySelector(s); };
   var eur = function (n) { return n.toLocaleString("de-DE") + " " + C.moneda; };
-  var precioBase = C.principal.precio, sel = {}, lastFocus = null, abierto = null;
+  var lastFocus = null, abierto = null;
 
   function book(img) { return '<div class="book mini"><div class="f"><img src="' + img + '" alt="" loading="lazy" width="600" height="840"></div><div class="sp"></div><div class="pg"></div></div>'; }
-
-  // ---------- checkout ----------
-  var co = document.createElement("div");
-  co.className = "ov"; co.id = "checkout"; co.hidden = true;
-  co.innerHTML =
-    '<div class="sheet co" role="dialog" aria-modal="true" aria-labelledby="coT" tabindex="-1">' +
-    '<button class="x" type="button" aria-label="Schließen">×</button>' +
-    '<div class="costeps"><span class="on">1 · Bestellung</span><span>2 · Extra</span><span>3 · Zugang</span></div>' +
-    '<h3 id="coT">Deine Bestellung</h3>' +
-    '<div class="main-li"><div class="mm">' + book("assets/img/cover-main.webp") + '</div><div><b>' + C.principal.nombre + '</b><small>' + C.principal.detalle + '</small></div><span class="pp" id="coBase"></span></div>' +
-    '<p class="bh">Möchtest du noch etwas dazunehmen? <span>Nur jetzt zu diesem Preis.</span></p>' +
-    C.bumps.map(function (b) {
-      return '<label class="bump"><input type="checkbox" value="' + b.id + '"><span class="bx" aria-hidden="true"></span>' +
-        '<div class="mm">' + book(b.img) + '</div><div class="bt"><b>Ja, füg <em>' + b.nombre + '</em> hinzu</b><p class="esc">' + b.escena + '</p><ul>' +
-        b.puntos.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul>' +
-        '<div class="bpr"><s>' + eur(b.wert) + '</s><strong>+' + eur(b.precio) + '</strong></div></div></label>';
-    }).join("") +
-    '<div class="tot"><span>Gesamt</span><b id="coTot"></b></div>' +
-    '<a class="btn shine" id="coPay" href="' + C.checkout + '"><span>Sicher bezahlen <span class="ar">→</span></span><small>Einmalzahlung · kein Abo · sofortiger Zugang</small></a>' +
-    '<div class="seals"><span>SSL-verschlüsselt</span><span>14 Tage Geld-zurück</span></div>' +
-    '<div class="pay"><span>Karte</span><span>Apple Pay</span><span>Google Pay</span></div>' +
-    '</div>';
-  document.body.appendChild(co);
-
-  var totEl = $("#coTot", co), shown = 0;
-  function total() { var t = precioBase; C.bumps.forEach(function (b) { if (sel[b.id]) t += b.precio; }); return t; }
-  function pinta() {
-    $("#coBase", co).innerHTML = precioBase < C.principal.precio ? "<s>" + eur(C.principal.precio) + "</s> " + eur(precioBase) : eur(precioBase);
-    var to = total(), from = shown, t0 = performance.now();
-    (function f(t) { var k = Math.min(1, (t - t0) / 380); shown = from + (to - from) * k; totEl.textContent = eur(Math.round(shown)); if (k < 1) requestAnimationFrame(f); else shown = to; })(t0);
-    totEl.classList.remove("pop"); void totEl.offsetWidth; totEl.classList.add("pop");
-    var ids = C.bumps.filter(function (b) { return sel[b.id]; }).map(function (b) { return b.id; });
-    try { localStorage.setItem("ws_pedido", JSON.stringify({ base: precioBase, bumps: ids, total: to })); } catch (e) {}
-  }
-  co.querySelectorAll(".bump input").forEach(function (i) {
-    i.addEventListener("change", function () { sel[i.value] = i.checked; i.closest(".bump").classList.toggle("on", i.checked); pinta(); });
-  });
 
   function abrir(ov) {
     if (abierto) cerrar(abierto);
@@ -74,22 +40,6 @@ window.WS_OFERTAS = {
     document.documentElement.classList.remove("lock");
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
-  window.wsAbrirCheckout = function () { pinta(); abrir(co); };
-  $("#coPay", co).addEventListener("click", function (e) {
-    if (/^https?:/.test(C.checkout)) return;           // checkout real de Whop: navegación normal
-    e.preventDefault();
-    try { localStorage.setItem("ws_kauf", JSON.stringify({ bumps: C.bumps.filter(function (b) { return sel[b.id]; }).map(function (b) { return b.id; }), business: false, total: total() })); } catch (x) {}
-    var sh = $(".sheet", co);
-    sh.innerHTML = '<div class="proc" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><b>Zahlung wird sicher verarbeitet …</b><small>Bitte schließe dieses Fenster nicht.</small><div class="pbar"><i></i></div></div>';
-    setTimeout(function () { location.href = C.checkout; }, 1500);
-  });
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest("[data-checkout]"); if (!a) return;
-    e.preventDefault(); window.wsAbrirCheckout();
-  });
-  [co].forEach(function (ov) {
-    ov.addEventListener("click", function (e) { if (e.target === ov || e.target.closest(".x")) cerrar(ov); });
-  });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && abierto) cerrar(abierto);
     if (e.key === "Tab" && abierto) {
@@ -118,11 +68,7 @@ window.WS_OFERTAS = {
     '</div>';
   document.body.appendChild(ds);
   ds.addEventListener("click", function (e) { if (e.target === ds || e.target.closest(".x") || e.target.id === "dsNo") cerrar(ds); });
-  $("#dsYes", ds).addEventListener("click", function () {
-    precioBase = D.precio;
-    document.querySelectorAll("[data-precio]").forEach(function (e) { e.textContent = eur(D.precio); });
-    cerrar(ds); window.wsAbrirCheckout();
-  });
+  $("#dsYes", ds).addEventListener("click", function () { location.href = C.checkoutDownsell; });
   var t0 = Date.now(), visto = false, KEY = "ws_downsell_visto", tick = null;
   try { visto = localStorage.getItem(KEY) === "1"; } catch (e) {}
   function mostrarDS() {

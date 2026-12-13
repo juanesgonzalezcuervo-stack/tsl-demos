@@ -154,21 +154,20 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
   <div><span class="ic"><svg class="i"><use href="#i-lock"/></svg></span><b>Solo aquí</b><p>Este precio aparece una vez, justo después de tu compra.</p></div>
  </div>
 </main>
+<script src="../assets/config.js"></script>
 <script>
 (function(){
- // CONFIG del upsell (PROPUESTA: precio pendiente del OK de Juan)
- var CONFIG={moneda:"€",valor:66,precio:19,checkout:"",siguiente:"../bienvenida/"};
+ // CONFIG del upsell
+ var CONFIG={moneda:"€",valor:66,precio:19,siguiente:"../bienvenida/"};
  var d=document,eur=function(n){return n+" "+CONFIG.moneda};
  d.querySelector("[data-valor]").textContent=eur(CONFIG.valor);
  d.querySelector("[data-up]").textContent=eur(CONFIG.precio);
  d.querySelector("[data-ahorro]").textContent=eur(CONFIG.valor-CONFIG.precio);
  d.querySelector("[data-pct]").textContent=Math.round((1-CONFIG.precio/CONFIG.valor)*100);
- var q=location.search;d.getElementById("no").href=CONFIG.siguiente+q;
- d.getElementById("si").href=CONFIG.checkout||(CONFIG.siguiente+(q?q+"&":"?")+"up=fase2");
- function compra(up){var c={};try{c=JSON.parse(localStorage.getItem("rf28_compra")||"{}")}catch(e){}c.up=up?1:0;try{localStorage.setItem("rf28_compra",JSON.stringify(c))}catch(e){}}
- d.getElementById("no").addEventListener("click",function(){compra(false)});
- d.getElementById("si").addEventListener("click",function(e){e.preventDefault();var b=this,h=b.getAttribute("href");compra(true);
-  b.innerHTML='<span class="spin" aria-hidden="true"></span>Añadiendo a tu pedido…';b.style.pointerEvents="none";setTimeout(function(){location.href=h},1500)});
+ // Whop redirige aquí tras pagar el principal: lo marcamos como comprado
+ (function(){var c={};try{c=JSON.parse(localStorage.getItem("rf28_compra")||"{}")}catch(e){}c.principal=1;c.b=c.b||[];try{localStorage.setItem("rf28_compra",JSON.stringify(c))}catch(e){}})();
+ d.getElementById("no").href=CONFIG.siguiente;
+ d.getElementById("si").href=(window.WHOP||{}).upsell||"#";
  [].slice.call(d.querySelectorAll(".tilt")).forEach(function(el){var b0=24;
   el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty("--ry",(b0+x*26)+"deg");el.style.setProperty("--rx",(4-y*16)+"deg");el.style.setProperty("--gx",(30+x*90)+"%")});
   el.addEventListener("pointerleave",function(){["--ry","--rx","--gx"].forEach(function(p){el.style.removeProperty(p)})})});

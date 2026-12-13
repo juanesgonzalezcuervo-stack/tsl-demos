@@ -8,6 +8,8 @@
 <title>¡Bienvenido al taller! · El Cuaderno Visual del Soldador</title>
 <link rel="stylesheet" href="../assets/tsl.css">
 <link rel="stylesheet" href="../assets/ofertas.css">
+<script src="../assets/config.js"></script>
+<script src="../assets/bumps.js"></script>
 <style>
 .wel{min-height:100vh;display:grid;align-items:center;padding:40px 0;background:radial-gradient(700px 420px at 50% 0,rgba(255,106,26,.22),transparent 70%)}
 .wel .wrap{max-width:720px;text-align:center}
@@ -16,6 +18,14 @@
 .rec{margin:26px auto 0;max-width:520px;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .rec h3{font-size:15px;margin-bottom:8px}.rec li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
 .rec li:first-child{border-top:0}.rec li span:last-child{color:var(--ok);font-weight:800;white-space:nowrap}
+.bo{margin:26px auto 0;max-width:520px;text-align:left}.bo h3{font-size:17px;margin-bottom:4px}.bo>p{color:var(--mut);font-size:14px;margin-bottom:8px}
+.bi{display:grid;grid-template-columns:64px 1fr;gap:14px;margin-top:12px;padding:14px;border-radius:18px;border:1.5px dashed rgba(255,194,26,.55);background:rgba(255,194,26,.05)}
+.bi.own{border-style:solid;border-color:var(--ok);background:rgba(52,200,112,.07)}
+.bi img{width:64px;border-radius:4px 8px 8px 4px;box-shadow:0 8px 20px -6px #000}
+.bi b{display:block;font-size:15.5px;line-height:1.3}.bi q{display:block;quotes:none;font-style:italic;font-size:13.5px;color:var(--txt2);margin:6px 0}
+.bi ul{list-style:none;font-size:13px;color:var(--mut);margin-bottom:8px}.bi li:before{content:"+ ";color:var(--sun);font-weight:800}
+.bi .bp{font-size:13px;margin-bottom:10px}.bi .bp s{color:#ff8a94;margin-right:6px}.bi .ya{color:var(--ok);font-weight:800}
+.bi .btn{min-height:46px;padding:10px 16px;font-size:14.5px}
 .mis{margin:22px auto 0;max-width:520px;text-align:left;border-left:3px solid var(--sun);padding:6px 0 6px 14px;color:var(--txt2)}
 </style>
 </head>
@@ -26,6 +36,7 @@
   <h1>Hoy dejaste de ser <em class="w">el ayudante</em></h1>
   <p class="lead" style="margin:0 auto">Lo que antes aprendías a regaños y viendo de lejos, ahora lo tienes dibujado, en orden y en tu bolsillo. Tu taller ya está abierto.</p>
   <div class="rec"><h3>Lo que ya es tuyo</h3><ul id="lista"></ul></div>
+  <div class="bo" id="bo"><h3>Súmale lo que más falta hace en el taller</h3><p>Un toque y se añade a tu área al instante.</p><div id="bumps"></div></div>
   <p class="mis"><b>Tu misión de hoy:</b> abre el tema 1 del cuaderno esta noche y pega la lámina de amperaje junto a tu máquina. Mañana ya no llegas al taller igual.</p>
   <a class="btn shine" href="../area/" style="margin-top:24px">Entrar a mi área de alumno →</a>
   <p class="trust" style="justify-content:center">Guarda esta página en favoritos: tu acceso también te llega a tu correo.</p>
@@ -33,11 +44,20 @@
 <script src="../assets/compra.js"></script>
 <script>
 (function(){
-  var c=CSMX_COMPRA.leer()||{bumps:[]};
-  var N={b1:"40 diseños listos para vender",b2:"Calculadora de material y cotización",b3:"Herrería decorativa paso a paso"};
-  var it=["El Cuaderno Visual del Soldador","5 bonos y 6 láminas para el taller"].concat((c.bumps||[]).map(function(b){return N[b]}).filter(Boolean));
+  var c=CSMX_COMPRA.leer()||{bumps:[]}; c.bumps=c.bumps||[]; c.main=true;
+  var q=new URLSearchParams(location.search);
+  if(q.get("up")==="1") c.pro=true;
+  var bq=q.get("bump"); if(bq&&c.bumps.indexOf(bq)<0) c.bumps.push(bq);
+  CSMX_COMPRA.guardar(c);
+  var BP=CSMX_BUMPS.bumps, mx=function(n){return "$"+n.toLocaleString("es-MX")};
+  var it=["El Cuaderno Visual del Soldador","5 bonos y 6 láminas para el taller"];
+  BP.forEach(function(b){ if(c.bumps.indexOf(b.id)>-1) it.push(b.titulo); });
   if(c.pro) it.push("Taller Pro: de aprendiz a herrero");
   document.getElementById("lista").innerHTML=it.map(function(x){return "<li><span>"+x+"</span><span>✓ Listo</span></li>"}).join("");
+  document.getElementById("bumps").innerHTML=BP.map(function(b){ var own=c.bumps.indexOf(b.id)>-1;
+    return '<div class="bi'+(own?" own":"")+'"><img src="../assets/portadas/'+b.portada+'.webp" alt="" width="64" height="90"><div><b>'+(own?b.titulo:"Sí, agrégale "+b.titulo)+'</b>'+
+      (own?'<span class="ya">✓ Ya es tuyo</span>':'<q>'+b.escena+'</q><ul>'+b.puntos.map(function(p){return "<li>"+p+"</li>"}).join("")+'</ul><div class="bp"><s>'+mx(b.valor)+'</s>solo en este paso</div><a class="btn shine" href="'+WHOP.bumps[b.id]+'">Añadir por '+mx(b.precio)+'</a>')+'</div></div>'; }).join("");
+  if(BP.every(function(b){return c.bumps.indexOf(b.id)>-1})) document.getElementById("bo").hidden=true;
 })();
 </script>
 </body>

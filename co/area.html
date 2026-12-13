@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="es-CO">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Urgencias en Orden · Mi área</title>
 <meta name="description" content="80 cuadros de urgencias de adultos, uno por página: qué pides primero, qué medicamento, cuánto, por qué vía, con qué dilución y en qué orden. Hecha para Colombia.">
 <meta name="theme-color" content="#050d14">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="whop.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -160,7 +160,7 @@ function draw(){["g1","g2","g3"].forEach((g,i)=>document.getElementById(g).inner
  document.getElementById("pct").textContent=pc+" %";document.getElementById("rg").style.strokeDashoffset=264-264*pc/100;
  const nx=PR.filter(x=>x.g===3&&own(x)).length;document.getElementById("xt").textContent=nx?nx+" desbloqueado"+(nx>1?"s":""):"desbloquéalos cuando quieras";}
 document.addEventListener("click",e=>{const a=e.target.closest(".dl");if(a){if(!got.includes(a.dataset.f)){got.push(a.dataset.f);localStorage.setItem("ueo_dl",JSON.stringify(got))}setTimeout(draw,300)}
- const u=e.target.closest(".ub");if(u){u.disabled=true;u.textContent="Procesando pago seguro…";setTimeout(()=>{if(u.dataset.u==="pro")P.pro=true;else{P.bumps=P.bumps||[];P.bumps.push(u.dataset.u)}localStorage.setItem("ueo_pedido",JSON.stringify(P));draw()},1400)}});
+ const u=e.target.closest(".ub");if(u){location.href=u.dataset.u==="pro"?WHOP.upsell:WHOP.bumps[u.dataset.u]}});
 draw();
 </script>
 </body>

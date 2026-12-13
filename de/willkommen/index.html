@@ -21,6 +21,18 @@ body{min-height:100vh;display:grid;place-items:center}
 .extras{margin:6px auto 18px;max-width:480px;text-align:left;padding:14px 16px;border:1px dashed rgba(255,194,26,.5);border-radius:14px;background:rgba(255,194,26,.06);font-size:15px}
 .extras b{color:var(--y)}
 .box .btn{display:inline-flex}
+.bofs{margin:34px 0 0;text-align:left}.bofs h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(28px,6vw,40px);line-height:1;text-align:center;margin:6px 0 4px}
+.bofs .bsub{text-align:center;font-size:15px;margin-bottom:16px}
+.bof{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start;padding:14px;margin-bottom:12px;border-radius:14px;border:2px dashed rgba(255,194,26,.45);background:rgba(255,194,26,.06)}
+.bof.got{border-style:solid;border-color:var(--line2);background:var(--s1)}
+.bof .mm{width:72px}
+.bof b.t{display:block;font-size:16px;color:var(--y);line-height:1.3}
+.bof .esc{margin:6px 0 4px;font-size:13.5px;font-style:italic;color:#CDD5DA;border-left:2px solid var(--y);padding-left:8px}
+.bof ul{margin:6px 0 0 18px;font-size:13.5px;color:var(--mut);line-height:1.45}
+.bof .bpr{display:flex;gap:10px;align-items:baseline;margin-top:10px}.bof .bpr s{color:var(--dim);font-size:13px}.bof .bpr strong{font-family:var(--disp);font-size:24px;color:var(--y)}
+.bof .btn{margin-top:10px;width:100%}
+.bof .ok{display:inline-block;margin-top:10px;padding:7px 12px;border-radius:99px;background:rgba(255,194,26,.14);color:var(--y);font-weight:800;font-size:13px}
+@media(max-width:600px){.bof{grid-template-columns:56px 1fr}.bof .mm{width:56px}}
 </style>
 </head>
 <body class="bp">
@@ -36,15 +48,32 @@ body{min-height:100vh;display:grid;place-items:center}
 <li>Fang mit Plan W01 an, dem Schweißtisch. Oder mit Bonus 6, wenn du gerade erst anfängst.</li>
 </ol>
 <a class="btn shine" href="../werkstatt-k9t2/"><span>Zu meinen Plänen <span class="ar">→</span></span></a>
+<section class="bofs" aria-labelledby="bofT"><span class="lab" style="display:block;text-align:center">Nur für Käufer</span><h2 id="bofT">Noch etwas für deine Werkstatt?</h2><p class="bsub">Zu diesem Preis gibt es die Extras nur hier.</p><div id="bofs"></div></section>
 </div>
+<script src="../assets/config.js"></script>
+<script src="../assets/ofertas.js"></script>
 <script>
-(function(){var N={ob1:"Werkstatt-Poster",ob2:"Stahl trifft Holz: 12 Kombi-Projekte",ob3:"Das Stahl-Handbuch"},x=[],k={bumps:[],business:false};
-try{k=JSON.parse(localStorage.getItem("ws_kauf")||"{}");k.bumps=k.bumps||[];}catch(e){}
-if(/extra=business/.test(location.search)){k.business=true;}
+(function(){
+var C=window.WS_OFERTAS,N={},x=[],k={bumps:[],business:false};
+C.bumps.forEach(function(b){N[b.id]=b.nombre;});
+try{k=Object.assign(k,JSON.parse(localStorage.getItem("ws_kauf")||"{}"));}catch(e){}
+k.bumps=k.bumps||[];
+// Vuelta del checkout de Whop: ?up=1 (upsell) o ?bump=<id> marcan lo comprado
+var q=new URLSearchParams(location.search),bid=q.get("bump");
+if(q.get("up")==="1"||q.get("extra")==="business"){k.business=true;}
+if(bid&&N[bid]&&k.bumps.indexOf(bid)<0){k.bumps.push(bid);}
+if(q.get("up")||bid){k.principal=true;}
 try{localStorage.setItem("ws_kauf",JSON.stringify(k));}catch(e){}
 k.bumps.forEach(function(b){if(N[b])x.push(N[b]);});
-if(k.business)x.push("Werkstatt-Business: 25 Verkaufsschlager-Pläne");
-if(x.length){var e=document.getElementById("extras");e.innerHTML="<b>Deine Extras:</b> "+x.join(" · ")+". Sie liegen schon in deinem Mitgliederbereich.";e.hidden=false;}})();
+if(k.business)x.push(C.upsell.nombre);
+if(x.length){var e=document.getElementById("extras");e.innerHTML="<b>Deine Extras:</b> "+x.join(" · ")+". Sie liegen schon in deinem Mitgliederbereich.";e.hidden=false;}
+var eur=function(n){return n.toLocaleString("de-DE")+" "+C.moneda;};
+document.getElementById("bofs").innerHTML=C.bumps.map(function(b){
+ var own=k.bumps.indexOf(b.id)>-1;
+ return '<article class="bof'+(own?" got":"")+'"><div class="mm"><div class="book mini"><div class="f"><img src="../'+b.img+'" alt="" loading="lazy" width="600" height="840"></div><div class="sp"></div><div class="pg"></div></div></div><div><b class="t">'+b.nombre+'</b><p class="esc">'+b.escena+'</p><ul>'+b.puntos.map(function(p){return "<li>"+p+"</li>";}).join("")+'</ul>'+
+  (own?'<span class="ok">\u2713 Schon deins</span>':'<div class="bpr"><s>'+eur(b.wert)+'</s><strong>'+eur(b.precio)+'</strong></div><a class="btn shine" href="'+b.url+'"><span>Für '+eur(b.precio)+' hinzufügen <span class="ar">\u2192</span></span></a>')+'</div></article>';
+}).join("");
+})();
 </script>
 </body>
 </html>

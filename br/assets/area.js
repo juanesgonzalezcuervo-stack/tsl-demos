@@ -24,7 +24,17 @@
   ];
   function preco(p) { return p.tipo === "bump" ? B[p.id].preco : p.tipo === "upsell" ? C.upsell.preco : 0; }
   function tem(ped, p) { return p.tipo === "principal" || p.tipo === "presente" || (p.tipo === "bump" ? ped.bumps.indexOf(p.id) > -1 : ped.up); }
-  var ped = window.JD_PEDIDO() || { bumps: [], up: false, total: C.principal.preco };
+  var ped = window.JD_PEDIDO() || { bumps: [], up: false };
+  ped.bumps = ped.bumps || [];
+  // volta do checkout do Whop: ?up=1 (upsell) ou ?bump=<id> marcam o que foi comprado
+  (function () {
+    var q = new URLSearchParams(location.search), mudou = false;
+    if (q.get("up") === "1" && !ped.up) { ped.up = true; mudou = true; }
+    var b = q.get("bump"); if (b && B[b] && ped.bumps.indexOf(b) < 0) { ped.bumps.push(b); mudou = true; }
+    if (!ped.principal && (q.get("up") || b) && document.getElementById("resumo")) { ped.principal = true; mudou = true; }
+    if (mudou) window.JD_SALVA(ped);
+  })();
+  function url(p) { return p.tipo === "bump" ? B[p.id].url : C.upsellCheckout; }
   window.JD_AREA = { PRODUTOS: PRODUTOS, ped: ped, tem: tem };
 
   // ---------- bem-vindo ----------
@@ -35,6 +45,14 @@
       return '<li><span class="rb">' + book(R + p.capa, 34, 6) + '</span><span><b>' + p.nome + '</b><small>' + p.sub + '</small></span><em>' + (p.tipo === "presente" ? "presente" : "liberado") + '</em></li>';
     }).join("");
     document.getElementById("res-n").textContent = meus.length;
+    // ofertas dos bumps (vendidas após o pagamento)
+    var of = document.getElementById("bumps-of");
+    if (of) of.innerHTML = C.bumps.map(function (b) {
+      var tenho = ped.bumps.indexOf(b.id) > -1;
+      return '<article class="bof' + (tenho ? " got" : "") + '"><div class="bm">' + book(R + b.capa, 84, 12) + '</div><div class="bt"><b>' + b.nome + '</b><em>' + b.dor + '</em><i class="bd">' + b.desejo + '</i><ul>' +
+        b.itens.map(function (i) { return "<li>" + i + "</li>"; }).join("") + '</ul>' +
+        (tenho ? '<span class="bok">\u2713 Já é seu</span>' : '<span class="bp"><s>' + fmt(b.de) + '</s> <strong>' + fmt(b.preco) + '</strong></span><a class="btn block" href="' + b.url + '">Adicionar por ' + fmt(b.preco) + '</a>') + '</div></article>';
+    }).join("");
   }
 
   // ---------- área ----------
@@ -44,7 +62,7 @@
     var b = '<div class="ap-st">' + book(R + p.capa, 118, 16) + (aberto ? "" : '<span class="ap-lock" aria-hidden="true"><svg class="ico"><use href="#i-lock"/></svg></span>') + '</div>';
     var acoes = aberto
       ? '<a class="btn block" href="' + R + p.pdf + '" download data-pdf="' + p.id + '"><svg class="ico"><use href="#i-down"/></svg>Baixar PDF</a>' + (p.jogar ? '<a class="ghost block" href="' + R + p.jogar + '"><svg class="ico"><use href="#i-phone"/></svg>Jogar no celular</a>' : "")
-      : '<button class="btn block" data-unlock="' + p.id + '"><svg class="ico"><use href="#i-lock"/></svg>Desbloquear por ' + fmt(preco(p)) + '</button>';
+      : '<a class="btn block" href="' + url(p) + '"><svg class="ico"><use href="#i-lock"/></svg>Desbloquear por ' + fmt(preco(p)) + '</a>';
     return '<article class="ap' + (aberto ? "" : " lk") + '" id="p-' + p.id + '">' + b + '<div class="ap-tx"><small>' + p.sub + '</small><h3>' + p.nome + '</h3><p>' + p.txt + '</p><span class="ap-meta">PDF · ' + p.pags + ' páginas</span>' + acoes + '</div></article>';
   }
   function pinta() {
@@ -72,14 +90,6 @@
   document.addEventListener("click", function (e) {
     var d = e.target.closest("[data-pdf]");
     if (d && d.dataset.pdf === "jogo") { var ps = passos(); ps.baixar = true; try { localStorage.setItem(KEY, JSON.stringify(ps)); } catch (x) {} progresso(); }
-    var u = e.target.closest("[data-unlock]"); if (!u) return;
-    var p = PRODUTOS.filter(function (x) { return x.id === u.dataset.unlock; })[0];
-    window.JD_PROCESSA(function () {
-      if (p.tipo === "bump") ped.bumps.push(p.id); else ped.up = true;
-      ped.total = (ped.total || 0) + preco(p); window.JD_SALVA(ped);
-      document.querySelector(".proc").remove(); pinta();
-      var el = document.getElementById("p-" + p.id); el.classList.add("novo"); el.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
   });
   pinta();
 })();

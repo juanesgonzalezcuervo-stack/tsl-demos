@@ -1,8 +1,14 @@
-// Único lugar para cambiar el checkout, el precio y la garantía.
-// PRECIO: PROPUESTO (19 €), PENDIENTE del OK de Juan. No publicar sin confirmarlo.
-// GARANTIA: vacía = no se muestra. Juan decide (p. ej. "14 Tage Geld-zurück-Garantie: …").
+// Único lugar para cambiar los links de checkout (Whop), el precio y la garantía.
+// Whop redirige: principal/downsell -> /oferta-einmalig/, upsell -> /willkommen/?up=1, bump -> /willkommen/?bump=<id>.
+window.WHOP = {
+  principal: "https://whop.com/checkout/plan_MrTow2kPAsw01/",
+  downsell: "https://whop.com/checkout/plan_dI6ZVBiSHL6iC/",
+  upsell: "https://whop.com/checkout/plan_OsGuenCaCbM0c/",
+  bumps: { ob1: "https://whop.com/checkout/plan_47vq4EV3K9zBd/", ob2: "https://whop.com/checkout/plan_pPB9YcJGrUnNZ/", ob3: "https://whop.com/checkout/plan_uXayiT5vXHv8M/" }
+};
+// GARANTIE: vacía = no se muestra.
 window.WS = {
-  CHECKOUT_URL: "#preis",          // → "https://whop.com/checkout/plan_XXXX/" cuando exista el plan
+  CHECKOUT_URL: window.WHOP.principal,
   PRECIO: "19 €",
   GARANTIE: ""
 };

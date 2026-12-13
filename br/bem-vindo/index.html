@@ -25,7 +25,19 @@
 .mis{counter-reset:m;list-style:none;display:grid;gap:12px;margin:6px 0 20px}.mis li{counter-increment:m;position:relative;padding-left:44px;color:var(--tx2)}.mis li b{color:var(--tx)}
 .mis li:before{content:counter(m);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--goldg);color:var(--ink);font:800 14px/30px var(--sans);text-align:center}
 .mail{margin-top:16px;font-size:13.5px;color:var(--tx3);text-align:center}
-@media (max-width:860px){.bwg{grid-template-columns:1fr}.pane{padding:20px}}</style>
+@media (max-width:860px){.bwg{grid-template-columns:1fr}.pane{padding:20px}}.bsec{margin-top:48px}.bsec h2{text-align:center;font-size:clamp(1.5rem,1rem + 2vw,2.1rem);margin:8px 0 22px}
+.bofs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bof{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:var(--r2);border:1.5px dashed rgba(217,180,106,.45);background:rgba(217,180,106,.05)}
+.bof.got{border-style:solid;border-color:rgba(217,180,106,.25);background:rgba(255,255,255,.03)}
+.bof .bm{display:flex;justify-content:center}.bof .bm .book{--ry:20deg}
+.bof .bt b{display:block;font-size:16px;line-height:1.3;color:var(--gold2)}
+.bof .bt em{display:block;font-style:normal;color:var(--tx2);font-size:13.5px;margin:6px 0}
+.bof .bt .bd{display:block;font-style:italic;color:var(--gold2);font-size:13.5px;line-height:1.4;margin:0 0 8px}
+.bof .bt ul{margin:0 0 10px 16px;color:var(--tx2);font-size:13px;line-height:1.45}
+.bof .bp{display:block;margin-bottom:10px}.bof .bp s{color:var(--tx3);font-size:13px}.bof .bp strong{font:800 18px/1 var(--sans);margin-left:6px}
+.bof .bok{display:inline-block;padding:8px 14px;border-radius:999px;background:rgba(217,180,106,.15);color:var(--gold2);font:800 13px/1 var(--sans)}
+@media(max-width:860px){.bofs{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -62,6 +74,11 @@
         <ul class="res" id="resumo"></ul>
       </div>
     </div>
+    <section class="bsec" aria-labelledby="bs-t">
+      <span class="eyebrow">Para a faísca não apagar depois da primeira noite</span>
+      <h2 id="bs-t">Ainda dá para levar, com preço especial</h2>
+      <div class="bofs" id="bumps-of"></div>
+    </section>
   </div>
 </main>
 <script src="../assets/config.js"></script>

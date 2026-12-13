@@ -153,14 +153,13 @@ footer{text-align:center;color:var(--tx3);font-size:13px;padding:50px 0 40px}
   [].forEach.call($("emp").children,function(li){li.classList.toggle("ok",!!pasos[li.dataset.k])});
  }
  $("emp").addEventListener("click",function(e){var li=e.target.closest("li");if(!li)return;c.pasos=c.pasos||{};if(e.target.closest("a"))c.pasos[li.dataset.k]=1;else c.pasos[li.dataset.k]=c.pasos[li.dataset.k]?0:1;RF28.guarda(c);pinta()});
- // Desbloquear: otra oportunidad de venta (en esta versión el pago se simula)
+ // Desbloquear: lleva al checkout de Whop del producto
  var mod=$("mod"),act=null,foco=null;
  d.addEventListener("click",function(e){var b=e.target.closest("[data-un]");if(!b)return;act=RF28.productos.filter(function(p){return p.id===b.dataset.un})[0];foco=b;
-  $("mLib").innerHTML=libro(act);$("mT").textContent=act.tit;$("mD").textContent=act.desc;$("mP").innerHTML="<s>"+RF28.eur(act.valor)+"</s>"+RF28.eur(act.precio);$("mPagar").textContent="Desbloquear por "+RF28.eur(act.precio);$("mPagar").style.pointerEvents="";
+  $("mLib").innerHTML=libro(act);$("mT").textContent=act.tit;$("mD").textContent=act.desc;$("mP").innerHTML="<s>"+RF28.eur(act.valor)+"</s>"+RF28.eur(act.precio);$("mPagar").textContent="Desbloquear por "+RF28.eur(act.precio);$("mPagar").href=act.g==="bump"?RF28.bumpUrl(act.id):RF28.upsellUrl();
   mod.classList.add("on");setTimeout(function(){$("mX").focus()},50)});
  function cierra(){mod.classList.remove("on");foco&&foco.focus()}
  $("mX").onclick=cierra;mod.addEventListener("click",function(e){if(e.target===mod)cierra()});d.addEventListener("keydown",function(e){if(e.key==="Escape"&&mod.classList.contains("on"))cierra()});
- $("mPagar").addEventListener("click",function(e){e.preventDefault();RF28.procesa(this,"Procesando pago seguro…",function(){if(act.g==="bump"){if(c.b.indexOf(act.id)<0)c.b.push(act.id)}else c.up=1;RF28.guarda(c);cierra();pinta();var el=d.querySelector('[data-dl="'+act.id+'"]')||$("secF2");el&&el.scrollIntoView({behavior:"smooth",block:"center"})})});
  // Inclinación 3D
  d.addEventListener("pointermove",function(e){var el=e.target.closest&&e.target.closest(".tilt");if(!el)return;var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty("--ry",(24+x*26)+"deg");el.style.setProperty("--rx",(4-y*16)+"deg");el.style.setProperty("--gx",(30+x*90)+"%")});
  d.addEventListener("pointerout",function(e){var el=e.target.closest&&e.target.closest(".tilt");if(el&&!el.contains(e.relatedTarget)){["--ry","--rx","--gx"].forEach(function(p){el.style.removeProperty(p)})}});

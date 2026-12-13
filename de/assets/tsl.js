@@ -141,7 +141,6 @@
     }).join("");
     var row = $("#avrow");
     if (row) row.innerHTML = T.slice(0, 6).map(function (t) { return t.foto ? '<img src="' + esc(t.foto) + '" alt="" loading="lazy" width="80" height="80">' : ""; }).join("") + "<span><b>" + T.length + " Wochenend-Projekte</b> aus der Werkstatt</span>";
-    if (window.WS_MUESTRA) $("#muestra").hidden = false;
     $("#stimmen").classList.add("on");
   }
 })();

@@ -72,7 +72,7 @@
           <p class="vt">Valor total: <s id="up-de">R$ 127</s></p>
           <p class="hj">Só agora, para quem acabou de comprar</p>
           <div class="prow" style="justify-content:center"><span class="now" id="up-pr">R$ 47</span></div>
-          <p class="note">Um clique, sem digitar o cartão de novo · garantia de 7 dias</p>
+          <p class="note">Pagamento seguro · acesso na hora · garantia de 7 dias</p>
           <a class="btn block" id="up-sim" href="#">Sim, adicione ao meu pedido <svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg></a>
           <a class="nao" id="up-nao" href="../bem-vindo/">Não, quero só o meu jogo.</a>
         </div>
@@ -80,19 +80,18 @@
     </div>
   </div>
 </main>
+<script src="../assets/config.js"></script>
 <script src="../assets/funil.js"></script>
 <script>
 (function () {
   var C = window.CONFIG, fmt = window.JD_FMT, book = window.JD_BOOK;
   document.getElementById("up-pr").textContent = fmt(C.upsell.preco);
   document.getElementById("up-de").textContent = fmt(C.upsell.de);
+  // chegou aqui = pagou o principal no Whop: libera a área de membros
   var ped = window.JD_PEDIDO() || { bumps: [], up: false };
+  ped.principal = true; window.JD_SALVA(ped);
   document.getElementById("up-nao").href = C.depois;
-  document.getElementById("up-nao").addEventListener("click", function () { ped.up = false; window.JD_SALVA(ped); });
-  document.getElementById("up-sim").addEventListener("click", function (e) {
-    e.preventDefault(); ped.up = true; ped.total = (ped.total || 0) + C.upsell.preco; window.JD_SALVA(ped);
-    window.JD_PROCESSA(function () { location.href = C.depois; }, "Adicionando ao seu pedido…");
-  });
+  document.getElementById("up-sim").href = C.upsellCheckout;
   var st = document.getElementById("upstage");
   st.insertAdjacentHTML("beforeend", book("../assets/img/ofertas/upsell-fantasias.webp", 210, 26));
   document.getElementById("bk2").innerHTML = book("../assets/img/01-p1.webp", 110, 14);

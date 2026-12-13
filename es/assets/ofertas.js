@@ -1,5 +1,6 @@
-/* Catálogo del Reto Firme 28 y estado de la compra (demo local: localStorage + URL).
-   Precios APROBADOS por Juan (12-dic). Rutas relativas a /sitio/. */
+/* Catálogo del Reto Firme 28 y estado de la compra (localStorage "rf28_compra").
+   Whop redirige tras pagar: oferta-unica/ (principal) -> bienvenida/?up=1 (upsell) o bienvenida/?bump=<id> (bump).
+   Rutas relativas a /sitio/. */
 (function(){
  var P=[
   {id:"reto",g:"principal",tit:"Plan Reto Firme 28",desc:"Los 28 días en papel, con los 3 niveles y los tests.",img:"cv-plan",pdf:"descargas/plan-reto-firme-28.pdf"},
@@ -15,14 +16,21 @@
  ];
  var K="rf28_compra";
  function lee(){var c={};try{c=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
-  var q=new URLSearchParams(location.search);
-  if(q.has("b"))c.b=(q.get("b")||"").split(",").filter(Boolean);
-  if(q.has("d"))c.d=q.get("d")==="1";
-  if(q.get("up")==="fase2")c.up=1;
-  c.b=c.b||[];return c}
+  c.b=c.b||[];
+  var q=new URLSearchParams(location.search),id=(q.get("bump")||"").toLowerCase();
+  if(id&&P.some(function(x){return x.id===id&&x.g==="bump"})){if(c.b.indexOf(id)<0)c.b.push(id);c.principal=1}
+  if(q.get("up")==="1"){c.up=1;c.principal=1}
+  return c}
  function guarda(c){try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}}
  function tiene(c,id){var p=P.filter(function(x){return x.id===id})[0];if(!p)return false;
   if(p.g==="principal"||p.g==="regalo")return true;if(p.g==="bump")return c.b.indexOf(id)>-1;return !!c.up}
  window.RF28={productos:P,lee:lee,guarda:guarda,tiene:tiene,eur:function(n){return n+" €"},
-  procesa:function(btn,txt,cb){var o=btn.innerHTML;btn.innerHTML='<span class="spin" aria-hidden="true"></span>'+(txt||"Procesando pago seguro…");btn.setAttribute("aria-busy","true");btn.style.pointerEvents="none";setTimeout(function(){cb();},1500)}};
+  bumpUrl:function(id){return ((window.WHOP||{}).bumps||{})[id]||"#"},
+  upsellUrl:function(){return (window.WHOP||{}).upsell||"#"},
+  /* Pitch de cada bump (escena de dolor + puntos), el mismo que tenía la landing */
+  pitch:{
+   menu:{tit:"Menú de 14 días: se acabó cenar de pie lo que sobra",v:["Las 21:30, la sartén de los críos y tú picando: eso se queda atrás","Una sola comida para toda la familia y la lista de la compra hecha"]},
+   gluteos:{tit:"Glúteos exprés: 12 rutinas de 10 min",v:["Para ese vestido o ese bikini que llevas veranos dejando en el cajón","10 minutos los días que todo se tuerce, sin romper tu cadena"]},
+   espalda:{tit:"Espalda sin dolor: 7 rutinas",v:["Para cuando coges al peque o la compra y te da ese pinchazo","5-8 minutos para acostarte sin el nudo en el cuello"]}
+  }};
 })();

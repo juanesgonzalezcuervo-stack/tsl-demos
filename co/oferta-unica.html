@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="es-CO">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Urgencias en Orden · Oferta única</title>
 <meta name="description" content="80 cuadros de urgencias de adultos, uno por página: qué pides primero, qué medicamento, cuánto, por qué vía, con qué dilución y en qué orden. Hecha para Colombia.">
 <meta name="theme-color" content="#050d14">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="whop.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -111,13 +111,14 @@ h1{font-size:clamp(34px,6vw,56px);text-align:center;margin-bottom:16px}h1 em{fon
    <li><i>12</i><div><b>Las 12 decisiones que más terminan en queja o demanda</b><small>Y cómo dejarlas bien documentadas en la historia clínica para dormir tranquilo.</small></div><span class="v">$22.000</span></li>
   </ul>
   <div class="price"><s>$249.000</s><b id="up-p">$79.900</b><small>pago único · se suma a tu pedido con un toque</small></div>
-  <a class="btn gold full" href="bienvenida.html?pro=1" id="up-yes">Sí, agrega Turno Simulado a mi pedido <svg><use href="#arr"/></svg></a>
+  <a class="btn gold full" href="#" id="up-yes">Sí, agrega Turno Simulado a mi pedido <svg><use href="#arr"/></svg></a>
   <div class="trust"><span>🔒 Mismo pago seguro</span><span>↩ También con 7 días de garantía</span></div>
   <a class="nope" href="bienvenida.html">No, gracias. Prefiero seguir aprendiendo en el turno, con el paciente al frente.</a>
  </div>
 </main>
-<script>const y=document.getElementById("up-yes");y.addEventListener("click",ev=>{ev.preventDefault();try{const p=JSON.parse(localStorage.getItem("ueo_pedido")||"{}");p.pro=true;localStorage.setItem("ueo_pedido",JSON.stringify(p))}catch(e){}
-y.style.pointerEvents="none";y.innerHTML='<span class="spin"></span> Agregando a tu pedido…';setTimeout(()=>{y.innerHTML="✓ Agregado";setTimeout(()=>location.href="bienvenida.html",500)},1400)});
-document.querySelector(".nope").addEventListener("click",()=>{try{const p=JSON.parse(localStorage.getItem("ueo_pedido")||"{}");p.pro=false;localStorage.setItem("ueo_pedido",JSON.stringify(p))}catch(e){}});</script>
+<script>
+try{const p=JSON.parse(localStorage.getItem("ueo_pedido")||"{}");p.main=true;localStorage.setItem("ueo_pedido",JSON.stringify(p))}catch(e){}
+document.getElementById("up-yes").href=WHOP.upsell;
+</script>
 </body>
 </html>

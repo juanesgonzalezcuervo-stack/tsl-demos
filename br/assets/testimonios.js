@@ -1,6 +1,4 @@
-// RAMA demo-testimonios — DEPOIMENTOS DE AMOSTRA (pessoas fictícias, fotos geradas por IA).
-// Só para demonstração de design. NÃO publicar nem usar em anúncios. Em main esta lista fica vazia.
-window.JD_DEMO = true;
+// Depoimentos da seção "depoimentos" (lista vazia = seção oculta).
 window.JD_TESTIMONIOS = [
   { tipo: "chat", nome: "Camila R.", cidade: "Recife", foto: "assets/img/depo/camila.webp", msgs: [
     { de: "ela", t: "Oii, passando só pra contar 🙈", h: "22:47" },

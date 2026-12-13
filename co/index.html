@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-CO">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Urgencias en Orden · Las órdenes de urgencias, ya escritas y en orden</title>
@@ -458,6 +457,7 @@ details.tomo li b{font-family:var(--mono);color:var(--txt);font-weight:500;font-
 .ds-off{position:absolute;top:6px;right:-4px;background:#ff5a4e;color:#fff;font-weight:800;font-size:14px;padding:5px 10px;border-radius:999px;transform:rotate(8deg);box-shadow:0 6px 16px rgba(255,90,78,.45)}
 @media (max-width:480px){.ds .dscene{display:none}.ds-fig{max-width:250px}}
 </style>
+<script src="whop.js"></script>
 <script src="salida.js"></script>
 </head>
 <body>
@@ -852,18 +852,6 @@ details.tomo li b{font-family:var(--mono);color:var(--txt);font-weight:500;font-
 
 <div class="sticky" id="sticky"><div class="t"><b>Urgencias en Orden</b><small><span data-precio></span> · pago único</small></div><a class="btn" href="#oferta" data-checkout>Quiero mi guía</a></div>
 <div class="lb" id="lb"><img alt=""></div>
-<div class="ov" id="co" role="dialog" aria-modal="true" aria-labelledby="co-t"><div class="sheet">
- <button class="x" data-close aria-label="Cerrar">×</button>
- <div class="steps"><b>1 · TU PEDIDO</b><span>2 · OFERTA ÚNICA</span><span>3 · ACCESO</span></div>
- <h3 id="co-t">Tu próximo turno, en orden</h3>
- <p class="sub">Revisa tu pedido. Antes de pagar puedes sumar lo que más falta hace a las 3 de la mañana.</p>
- <div class="line"><div class="mb"><i class="sp"></i><i class="pg"></i><i class="fr" style="background-image:url(img/cov-t1.webp)"></i></div><div><b>Urgencias en Orden completa</b><small>4 tomos · 80 cuadros + 4 regalos</small></div><div class="pr"><s data-r="214500"></s><span id="co-main"></span></div></div>
- <div class="bumps-t">AGRÉGALO CON UN TOQUE · SOLO EN ESTE PASO</div>
- <div id="bumps"></div>
- <div class="tot"><span>Total hoy<br>pago único, sin suscripción</span><b id="co-tot"></b></div>
- <a class="btn full" id="co-pay" href="#">Pagar y entrar a mi guía <svg><use href="#arr"/></svg></a>
- <div class="trust"><span>🔒 Pago seguro con Whop</span><span>⚡ Acceso inmediato a los PDF</span><span>↩ 7 días de garantía</span></div>
-</div></div>
 <div class="ov ds" id="ds" role="dialog" aria-modal="true" aria-labelledby="ds-t"><div class="sheet">
  <button class="x" data-close aria-label="Cerrar">×</button>
  <div class="tag">ESPERA, ANTES DE CERRAR</div>
@@ -883,7 +871,6 @@ details.tomo li b{font-family:var(--mono);color:var(--txt);font-weight:500;font-
 const CONFIG = {
   precio: 59900,          // COP (propuesto, pendiente OK de Juan)
   precioAntes: 214500,    // suma de lo que trae
-  checkout: "oferta-unica.html", // reemplazar por el checkout de Whop (con los bumps elegidos)
   // Propuesta pendiente de OK de Juan:
   bumps: [
     {id:"ecg", precio:19900, valor:49900, cov:"b1", t:"ECG sin miedo", hook:"<i>3:10 a. m. Te pasan un electro y todos esperan que digas algo.</i> Con 40 trazados de urgencias lo lees en segundos y lo dices con voz firme.", li:["40 trazados reales con la pista que no se puede pasar","Qué ordenas apenas lo ves","Los 8 que más se escapan de noche"]},
@@ -903,45 +890,28 @@ document.querySelectorAll("[data-r]").forEach(e => e.textContent = fmt(+e.datase
 
 
 (() => {
-// ===== checkout con order bumps =====
-const coOv = document.getElementById("co"), dsOv = document.getElementById("ds");
-let precioBase = CONFIG.precio, conDesc = false;
-document.getElementById("bumps").innerHTML = CONFIG.bumps.map(b => `<label class="bump" data-id="${b.id}"><input type="checkbox" aria-label="Agregar ${b.t}"><span class="ck"></span><div class="mb"><i class="sp"></i><i class="pg"></i><i class="fr" style="background-image:url(img/cov-${b.cov}.webp)"></i></div><div class="bd"><b>Sí, agrega <em>${b.t}</em> por ${fmt(b.precio)}</b><p>${b.hook}</p><ul>${b.li.map(x => `<li>${x}</li>`).join("")}</ul><div class="vv"><s>${fmt(b.valor)}</s>solo en este paso</div></div></label>`).join("");
-const elegidos = () => [...document.querySelectorAll(".bump.on")].map(e => e.dataset.id);
-function total() {
-  const t = precioBase + CONFIG.bumps.filter(b => elegidos().includes(b.id)).reduce((a, b) => a + b.precio, 0);
-  const el = document.getElementById("co-tot"); el.textContent = fmt(t) + " COP"; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
-  document.getElementById("co-main").textContent = fmt(precioBase);
-  return t;
-}
-document.querySelectorAll(".bump input").forEach(i => i.addEventListener("change", () => { i.closest(".bump").classList.toggle("on", i.checked); total(); }));
+// ===== compra: directo al checkout de Whop (los bumps se ofrecen después del pago) =====
+const dsOv = document.getElementById("ds");
+let conDesc = false;
 let ultimoFoco = null;
 function abrir(ov) { ultimoFoco = document.activeElement; ov.classList.add("on"); document.body.style.overflow = "hidden"; setTimeout(() => ov.querySelector(".x").focus(), 50); }
 function cerrar(ov) { ov.classList.remove("on"); document.body.style.overflow = ""; if (ultimoFoco) ultimoFoco.focus(); }
-function abrirCheckout() { total(); abrir(coOv); }
-document.querySelectorAll("[data-checkout]").forEach(e => e.addEventListener("click", ev => { ev.preventDefault(); abrirCheckout(); }));
-[coOv, dsOv].forEach(ov => { ov.addEventListener("click", e => { if (e.target === ov || e.target.closest("[data-close]")) cerrar(ov); }); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") [coOv, dsOv].forEach(ov => ov.classList.contains("on") && cerrar(ov)); });
-document.getElementById("co-pay").addEventListener("click", e => {
-  e.preventDefault();
-  localStorage.setItem("ueo_pedido", JSON.stringify({ bumps: elegidos(), total: total(), desc: conDesc }));
-  const b = document.getElementById("co-pay"); b.style.pointerEvents = "none";
-  b.innerHTML = '<span class="spin"></span> Procesando pago seguro…';
-  setTimeout(() => { b.innerHTML = "✓ Pago aprobado"; setTimeout(() => location.href = CONFIG.checkout, 500); }, 1500);
-});
-
+function abrirCheckout() { location.href = conDesc ? WHOP.downsell : WHOP.principal; }
+document.querySelectorAll("[data-checkout]").forEach(e => { e.href = WHOP.principal; });
+[dsOv].forEach(ov => { ov.addEventListener("click", e => { if (e.target === ov || e.target.closest("[data-close]")) cerrar(ov); }); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") [dsOv].forEach(ov => ov.classList.contains("on") && cerrar(ov)); });
 // ===== downsell al intentar salir (1 vez por visitante) =====
 document.getElementById("ds-old").textContent = fmt(CONFIG.precio);
 document.getElementById("ds-new").textContent = fmt(CONFIG.downsell);
 let dsT;
 function abrirDownsell() {
-  if (localStorage.getItem("ueo_despedida") || coOv.classList.contains("on") || dsOv.classList.contains("on") || performance.now() < 20000) return;
+  if (localStorage.getItem("ueo_despedida") || dsOv.classList.contains("on") || performance.now() < 20000) return;
   localStorage.setItem("ueo_despedida", "1"); abrir(dsOv);
   let r = 600; const c = document.getElementById("ds-clock");
   dsT = setInterval(() => { r--; c.textContent = String(Math.floor(r / 60)).padStart(2, "0") + ":" + String(r % 60).padStart(2, "0"); if (r <= 0) clearInterval(dsT); }, 1000);
 }
-document.getElementById("ds-yes").addEventListener("click", () => { conDesc = true; precioBase = CONFIG.downsell; cerrar(dsOv); abrirCheckout(); });
-ExitIntent(abrirDownsell, "#oferta", "#ds", "#co");
+document.getElementById("ds-yes").addEventListener("click", () => { conDesc = true; cerrar(dsOv); abrirCheckout(); });
+ExitIntent(abrirDownsell, "#oferta", "#ds", "#ds-none");
 
 })();
 // tomos

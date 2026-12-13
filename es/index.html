@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-ES">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reto Firme 28 · 28 días para ponerte firme en casa</title>
@@ -869,22 +868,6 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
 
 <div class="fijo" id="fijo"><a class="btn" data-checkout href="#oferta">Esta vez lo termino <span class="p">· <span data-precio></span></span></a></div>
 
-<!-- ===== CHECKOUT (bumps) ===== -->
-<div class="capa" id="co" role="dialog" aria-modal="true" aria-labelledby="coT">
- <div class="hoja">
-  <button class="x" type="button" aria-label="Cerrar" data-cierra>×</button>
-  <h3 id="coT">Hoy empiezas tú</h3>
-  <div class="pasos-co" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-  <div class="item-p"><div class="libro mini" style="--w:58px;--h:82px;--d:10px"><div class="lb3"><img class="cara" src="img/cv-plan.webp" alt="" width="420" height="603" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div><div class="tx"><b>Reto Firme 28 · todo incluido</b><small>28 días en 3 niveles, temporizador por voz, Ruta Mamá y 4 regalos</small></div><div class="pr" id="coPrin"></div></div>
-  <p class="solo">Añade a tu pedido · solo ahora</p>
-  <div id="coBumps"></div>
-  <div class="co-tot"><span>Total hoy</span><b id="coTot"></b></div>
-  <a class="btn full brilla" id="coPagar" href="#">Pagar y empezar</a>
-  <div class="co-sellos"><span><svg class="i"><use href="#i-lock"/></svg>Pago seguro con Whop</span><span><svg class="i"><use href="#i-shield"/></svg>Garantía de 7 días</span><span><svg class="i"><use href="#i-bolt"/></svg>Acceso inmediato</span></div>
-  <div class="pagos"><span>Tarjeta</span><span>Apple Pay</span><span>Google Pay</span></div>
- </div>
-</div>
-
 <!-- ===== DOWNSELL de salida ===== -->
 <div class="capa" id="down" role="dialog" aria-modal="true" aria-labelledby="downT">
  <div class="hoja down">
@@ -895,7 +878,7 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
   <p>Si cierras ahora, mañana vuelve lo de siempre: el «ya empezaré», el vaquero que no sale del armario y otra vez la última de la lista. Quédate y empieza esta noche: el reto completo, con la Ruta Mamá y los 4 regalos, por menos.</p>
   <div class="precios"><s id="downAntes"></s><b id="downAhora"></b></div>
   <div class="reloj"><svg class="i"><use href="#i-clock"/></svg>Termina en <span id="downReloj">10:00</span></div>
-  <button class="btn full brilla" type="button" id="downSi">Empiezo esta noche por <span id="downBtn"></span></button>
+  <a class="btn full brilla" id="downSi" href="#">Empiezo esta noche por <span id="downBtn"></span></a>
   <button class="no" type="button" data-cierra>No, gracias, hoy no</button>
  </div>
 </div>
@@ -912,7 +895,7 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
  }
  var n=p.get("nivel");if(n){d.getElementById("hKick").textContent="Tu nivel: "+n;}
 
- // Testimonios (vacío = sección oculta). En la rama demo-testimonios llevan datos de MUESTRA.
+ // Testimonios (vacío = sección oculta).
  var T=window.TESTIMONIOS||[];
  if(T.length){
   var esc=function(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
@@ -975,44 +958,26 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
  [].slice.call(ofc.querySelectorAll(".pila li")).forEach(function(li,k){li.style.transitionDelay=(120+k*90)+"ms"});
  if("IntersectionObserver" in window){var io2=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io2.disconnect();ofc.classList.add("on");if(red)return;var to=+tot.dataset.to,t0=performance.now()+300;(function f(t){var k=Math.max(0,Math.min(1,(t-t0)/1200));tot.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.25});io2.observe(ofc)}else ofc.classList.add("on");
 
- // ===== CONFIG de ofertas (PROPUESTA: precios pendientes del OK de Juan) =====
- var CONFIG={moneda:"€",principal:17,downsell:12,checkout:"oferta-unica/",
-  bumps:[
-   {id:"menu",img:"cv-menu",tit:"Sí, añade el Menú de 14 días: se acabó cenar de pie lo que sobra",v:["Las 21:30, la sartén de los críos y tú picando: eso se queda atrás","Una sola comida para toda la familia y la lista de la compra hecha"],valor:15,precio:5},
-   {id:"gluteos",img:"cv-gluteos",tit:"Sí, añade Glúteos exprés: 12 rutinas de 10 min",v:["Para ese vestido o ese bikini que llevas veranos dejando en el cajón","10 minutos los días que todo se tuerce, sin romper tu cadena"],valor:19,precio:6},
-   {id:"espalda",img:"cv-espalda",tit:"Sí, añade Espalda sin dolor: 7 rutinas",v:["Para cuando coges al peque o la compra y te da ese pinchazo","5-8 minutos para acostarte sin el nudo en el cuello"],valor:15,precio:5}
-  ]};
+ // ===== CONFIG de ofertas (los links de pago están en WHOP, assets/config.js) =====
+ var CONFIG={moneda:"€",principal:17,downsell:12};
+ var W=window.WHOP||{},DSK="rf28_down_ok",ultimoFoco=null;
  var eur=function(n){return n+" "+CONFIG.moneda};
- var co=d.getElementById("co"),coB=d.getElementById("coBumps"),coTot=d.getElementById("coTot"),coPrin=d.getElementById("coPrin"),coPagar=d.getElementById("coPagar"),modoDown=false,ultimoFoco=null;
- coB.innerHTML=CONFIG.bumps.map(function(b){return '<label class="bump"><input type="checkbox" value="'+b.id+'"><span class="ck">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'+'</span><div class="libro mini" style="--w:58px;--h:82px;--d:10px"><div class="lb3"><img class="cara" src="img/'+b.img+'.webp" alt="" width="420" height="603" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div><div class="tx"><b>'+b.tit+'</b><ul>'+b.v.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul><div class="pr"><s>'+eur(b.valor)+'</s>+'+eur(b.precio)+'</div></div></label>'}).join("");
- var totPrev=0;
- function base(){return modoDown?CONFIG.downsell:CONFIG.principal}
- function sel(){return [].slice.call(coB.querySelectorAll("input:checked")).map(function(i){return i.value})}
- function total(){var t=base();sel().forEach(function(id){CONFIG.bumps.forEach(function(b){if(b.id===id)t+=b.precio})});return t}
- function pintaCo(anim){var t=total();coPrin.innerHTML=modoDown?'<s>'+eur(CONFIG.principal)+'</s>'+eur(CONFIG.downsell):eur(CONFIG.principal);
-  coPagar.textContent="Pagar y empezar · "+eur(t);var q=[];if(sel().length)q.push("b="+sel().join(","));if(modoDown)q.push("d=1");coPagar.href=CONFIG.checkout+(q.length?"?"+q.join("&"):"");
-  if(anim&&!red&&t!==totPrev){var a=totPrev,t0=performance.now();coTot.classList.add("pulso");(function f(n){var k=Math.min(1,(n-t0)/350);coTot.textContent=eur(Math.round(a+(t-a)*k));if(k<1)requestAnimationFrame(f);else setTimeout(function(){coTot.classList.remove("pulso")},150)})(t0)}else coTot.textContent=eur(t);totPrev=t}
- coB.addEventListener("change",function(){pintaCo(true)});
- // Pago: en esta versión se simula (1,5 s) y se guarda el pedido; el checkout real de Whop va en CONFIG.checkout
- coPagar.addEventListener("click",function(e){e.preventDefault();var dest=coPagar.getAttribute("href");
-  try{localStorage.setItem("rf28_compra",JSON.stringify({b:sel(),d:modoDown,t:Date.now()}))}catch(er){}
-  coPagar.innerHTML='<span class="spin" aria-hidden="true"></span>Procesando pago seguro…';coPagar.setAttribute("aria-busy","true");coPagar.style.pointerEvents="none";
-  setTimeout(function(){location.href=dest},1500)});
  function abre(c){ultimoFoco=d.activeElement;c.classList.add("on");d.body.style.overflow="hidden";setTimeout(function(){var f=c.querySelector(".x");f&&f.focus()},60)}
  function cierra(c){c.classList.remove("on");d.body.style.overflow="";ultimoFoco&&ultimoFoco.focus&&ultimoFoco.focus()}
- function abreCo(){pintaCo(false);abre(co)}
- [].slice.call(d.querySelectorAll("[data-checkout]")).forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();abreCo()})});
- [co,d.getElementById("down")].forEach(function(c){c.addEventListener("click",function(e){if(e.target===c||e.target.hasAttribute("data-cierra"))cierra(c)})});
- d.addEventListener("keydown",function(e){if(e.key!=="Escape")return;[co,d.getElementById("down")].forEach(function(c){if(c.classList.contains("on"))cierra(c)})});
+ // Botones de compra: navegación normal al checkout de Whop (principal; downsell si ya aceptó la oferta de salida)
+ d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-checkout]");if(!a)return;var ok=false;try{ok=sessionStorage.getItem(DSK)==="1"}catch(er){}a.href=ok?(W.downsell||"#"):(W.principal||"#")},true);
+ [d.getElementById("down")].forEach(function(c){c.addEventListener("click",function(e){if(e.target===c||e.target.hasAttribute("data-cierra"))cierra(c)})});
+ d.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var c=d.getElementById("down");if(c.classList.contains("on"))cierra(c)});
 
  // ===== Downsell de salida (1 vez por visita; nunca antes de 20 s; no si el checkout está abierto) =====
  var down=d.getElementById("down"),t0p=Date.now(),KEY="rf28_down",vistoPrecio=false,relojT=null;
  d.getElementById("downAntes").textContent=eur(CONFIG.principal);d.getElementById("downAhora").textContent=eur(CONFIG.downsell);d.getElementById("downBtn").textContent=eur(CONFIG.downsell);
  function reloj(){var fin=+localStorage.getItem(KEY+"_fin")||0;if(!fin){fin=Date.now()+600000;localStorage.setItem(KEY+"_fin",fin)}clearInterval(relojT);
   (function tick(){var r=Math.max(0,fin-Date.now()),m=Math.floor(r/60000),s2=Math.floor(r/1000)%60;d.getElementById("downReloj").textContent=m+":"+(s2<10?"0":"")+s2})();relojT=setInterval(function(){var r=Math.max(0,fin-Date.now()),m=Math.floor(r/60000),s2=Math.floor(r/1000)%60;d.getElementById("downReloj").textContent=m+":"+(s2<10?"0":"")+s2},1000)}
- function lanzaDown(){if(Date.now()-t0p<20000||co.classList.contains("on")||down.classList.contains("on"))return;try{if(localStorage.getItem(KEY))return;localStorage.setItem(KEY,"1")}catch(e){}reloj();abre(down)}
+ function lanzaDown(){if(Date.now()-t0p<20000||down.classList.contains("on"))return;try{if(localStorage.getItem(KEY))return;localStorage.setItem(KEY,"1")}catch(e){}reloj();abre(down)}
  window.rf28Downsell=function(){t0p=0;try{localStorage.removeItem(KEY)}catch(e){}lanzaDown()};
- d.getElementById("downSi").addEventListener("click",function(){modoDown=true;cierra(down);abreCo()});
+ d.getElementById("downSi").href=W.downsell||"#";
+ d.getElementById("downSi").addEventListener("click",function(){try{sessionStorage.setItem(DSK,"1")}catch(er){}});
  ExitIntent(lanzaDown, "#oferta", "#down", "#co");
 })();
 </script>

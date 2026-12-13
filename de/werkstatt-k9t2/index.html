@@ -107,7 +107,8 @@ canvas{max-width:100%;border-radius:12px;margin-top:14px;display:none}
 </div>
 </main>
 <footer class="w af">Der Wochenend-Schweißer · Die Dateien sind für deinen privaten Gebrauch. Gebaute Stücke darfst du verkaufen, die Pläne selbst nicht weitergeben. Fragen: Antwort auf deine Kaufbestätigung.</footer>
-<div class="ubox" id="ubox" role="dialog" aria-modal="true" aria-labelledby="uT"><div class="in2"><span class="lab">Nur für Käufer</span><h3 id="uT"></h3><p id="uP"></p><button class="btn shine" id="uYes"><span></span></button><button class="no" id="uNo">Jetzt nicht</button></div></div>
+<div class="ubox" id="ubox" role="dialog" aria-modal="true" aria-labelledby="uT"><div class="in2"><span class="lab">Nur für Käufer</span><h3 id="uT"></h3><p id="uP"></p><a class="btn shine" id="uYes" href="#"><span></span></a><button class="no" id="uNo">Jetzt nicht</button></div></div>
+<script src="../assets/config.js"></script>
 <script>
 const LOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFC21A" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const IMG="../assets/img/";
@@ -152,11 +153,9 @@ function drawExtras(){fextra.innerHTML="";const own=EXTRAS.filter(owns),rest=EXT
  rest.forEach(x=>fextra.appendChild(prod(x.f,x.t,x.k,x.p,x.img,{lock:1,preis:x.preis,x})));
  xsub.textContent=own.length?`${own.length} gekauft · ${rest.length} zum Freischalten`:"zum Freischalten";upd()}
 let cur=null;
-function offer(x){cur=x;uT.textContent=x.t;uP.textContent=x.p+" Einmalig "+x.preis+", sofort hier in deiner Werkstatt.";uYes.querySelector("span").textContent="Jetzt freischalten · "+x.preis;ubox.classList.add("on");uYes.focus()}
+function offer(x){cur=x;uT.textContent=x.t;uP.textContent=x.p+" Einmalig "+x.preis+", sofort hier in deiner Werkstatt.";uYes.querySelector("span").textContent="Jetzt freischalten · "+x.preis;uYes.href=x.id==="business"?window.WHOP.upsell:window.WHOP.bumps[x.id];ubox.classList.add("on");uYes.focus()}
 function closeU(){ubox.classList.remove("on")}
 uNo.onclick=closeU;ubox.onclick=e=>{if(e.target===ubox)closeU()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeU()});
-uYes.onclick=()=>{if(!cur)return;if(cur.id==="business")kauf.business=true;else kauf.bumps=[...new Set([...(kauf.bumps||[]),cur.id])];
- localStorage.setItem("ws_kauf",JSON.stringify(kauf));closeU();drawExtras()};
 function all(){return [...PLAENE,...BONI].map(x=>x[0]).concat(EXTRAS.filter(owns).map(x=>x.f))}
 function upd(){const A=all(),n=A.filter(f=>done[f]).length;pt.textContent=n+" / "+A.length;pb.style.width=(100*n/A.length)+"%";
  if(n===A.length){cert.classList.remove("lock");certtxt.textContent="Geschafft. Trag deinen Namen ein:";certform.style.display="block"}}

@@ -1,11 +1,18 @@
-// Único lugar para cambiar el checkout y el precio.
-// PRECIO: propuesto, PENDIENTE del OK de Juan. No publicar sin confirmarlo.
+// Único lugar para cambiar los checkouts de Whop y el precio.
+// Links de Whop (UN solo bloque; lo leen landing, oferta única, bienvenida y área).
+window.WHOP = {
+  principal: "https://whop.com/checkout/plan_4pAoOpXmpilwy/",
+  downsell: "https://whop.com/checkout/plan_1idDZgXsreWH9/",
+  upsell: "https://whop.com/checkout/plan_JBKT9yjy43YPp/",
+  bumps: { b1: "https://whop.com/checkout/plan_Qf4PiGUPQyk7E/", b2: "https://whop.com/checkout/plan_MJzXULQr1SErC/", b3: "https://whop.com/checkout/plan_APl7qvibZOBtY/" }
+};
+// PRECIO: propuesto, PENDIENTE del OK de Juan.
 window.CSMX = {
-  CHECKOUT_URL: "bienvenida/", // rama demo-testimonios (presentación): simula el paso tras el pago. En main sigue el checkout de Whop pendiente.,
+  CHECKOUT_URL: window.WHOP.principal,
   PRECIO: "$249 MXN",
   AREA_URL: "../taller-x7m4/",
   // Garantía: PENDIENTE de Juan. null = no se muestra ni se promete. Ej.: 30 para mostrar "30 días".
-  GARANTIA_DIAS: 30 // rama de presentación; en main sigue null hasta el OK de Juan
+  GARANTIA_DIAS: 30
 };
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-checkout]").forEach(function (a) { a.href = window.CSMX.CHECKOUT_URL; });

@@ -59,11 +59,22 @@ main{max-width:980px;margin:0 auto;padding:22px 20px 70px}
 <li><span><b>Kleingewerbe kurz erklärt</b>: Anmeldung, Kleinunternehmerregelung, was du beachten musst</span></li>
 </ul>
 <div class="up"><s>79 €</s><b data-up>27 €</b><small>einmalig<br>kein Abo</small></div>
-<a class="btn shine" id="upYes" href="../willkommen/?extra=business"><span>Ja, füg das zu meiner Bestellung hinzu <span class="ar">→</span></span><small>Wird direkt deiner Bestellung hinzugefügt</small></a>
+<a class="btn shine" id="upYes" href="#"><span>Ja, füg das zu meiner Bestellung hinzu <span class="ar">→</span></span><small>Sichere Zahlung · sofortiger Zugang</small></a>
 <p class="hint">Auch hier gilt die 14-Tage-Geld-zurück-Garantie.</p>
 <a class="nope" href="../willkommen/">Nein danke, ich verzichte auf das Business-Paket</a>
 </div>
 </div>
 </main>
+<script src="../assets/config.js"></script>
+<script>
+(function(){
+  // Aquí se llega tras pagar el paquete principal en Whop: se libera el Mitgliederbereich.
+  var k={bumps:[],business:false};
+  try{k=Object.assign(k,JSON.parse(localStorage.getItem("ws_kauf")||"{}"));}catch(e){}
+  k.principal=true;
+  try{localStorage.setItem("ws_kauf",JSON.stringify(k));}catch(e){}
+  document.getElementById("upYes").href=window.WHOP.upsell;
+})();
+</script>
 </body>
 </html>

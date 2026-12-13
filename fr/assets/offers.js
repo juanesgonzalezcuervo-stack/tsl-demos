@@ -1,14 +1,13 @@
 /* =====================================================================
-   CONFIG de ofertas · PROPUESTA de precios: Juan los aprueba antes de publicar.
-   Precio principal: viene de config.js (RS.PRECIO); aquí solo el número para sumar.
-   checkout: en la rama demo lleva a la página del upsell; en producción, el checkout de Whop.
+   CONFIG de ofertas. Precio principal: viene de config.js (RS.PRECIO).
+   Links de pago: bloque WHOP en config.js (principal, downsell, upsell, bumps).
+   Flujo: landing -> Whop principal (o downsell) -> oferta-unique/ -> Whop upsell -> bienvenue/?up=1 (bump: bienvenue/?bump=<id>).
    ===================================================================== */
 var CONFIG = {
   devise: "€",
   principal: 17,
   downsell: 12,                 // −29 % sobre 17 €, contador de 10 min
   downsellMinutes: 10,
-  checkout: "oferta-unique/",   // demo → página del upsell (Whop real cuando exista el plan)
   bumps: [
     { id: "batch", prix: 6, valeur: 19, img: "assets/img/ob1-batch.webp",
       titre: "Le Batch du dimanche",
@@ -23,7 +22,7 @@ var CONFIG = {
       ligne: "Fini le dîner à deux vitesses : ton assiette « spéciale » pendant que les autres mangent autre chose.",
       puces: ["20 dîners que toute la table mange, prêts en 30 minutes", "Les enfants en redemandent, et personne ne sait que c'est « sain »", "Retrouver ta place à table, pas celle de la personne « au régime »"] }
   ],
-  upsell: { prix: 24, valeur: 67, oui: "../bienvenue/", non: "../bienvenue/" },
+  upsell: { prix: 24, valeur: 67, non: "../bienvenue/" },
   // Área de miembros: qué se descarga (PDF reales del repo)
   produits: [
     { id: "guide", base: true, titre: "Le Rituel Satiété · 21 jours", img: "assets/img/guide-cover.webp", pdf: "espace-s4t9/pdf/le-rituel-satiete-guide.pdf", lire: "espace-s4t9/", desc: "Ton guide principal : comprendre ta faim, les 7 mélanges du matin, les 21 jours guidés et les 3 listes de courses.", tag: "Commence ici" },
@@ -46,54 +45,62 @@ var CONFIG = {
   window.RS_OFFRES = CONFIG;
   function achat() { try { return JSON.parse(localStorage.getItem("rs_achat") || "null"); } catch (e) { return null; } }
   function save(o) { var a = achat() || {}; for (var k in o) a[k] = o[k]; try { localStorage.setItem("rs_achat", JSON.stringify(a)); } catch (e) {} return a; }
-  function proc(msg, go) {
-    var d = document.createElement("div"); d.className = "proc"; d.setAttribute("role", "status");
-    d.innerHTML = '<div class="pbox"><span class="spin"></span><b>' + (msg || "Paiement sécurisé en cours…") + '</b><small>🔒 Connexion chiffrée · ne ferme pas cette page</small></div>';
-    document.body.appendChild(d); requestAnimationFrame(function () { d.classList.add("on"); });
-    setTimeout(go, 1500);
-  }
+  var W = window.WHOP || { bumps: {} };
+  var bumpUrl = function (id) { return (W.bumps || {})[id] || "#"; };
+  var esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
+  var fmtBadge = function (b) { return '<s>' + fmt(b.valeur) + '</s> <b>' + fmt(b.prix) + '</b>'; };
 
-  /* ---------- Página de upsell ---------- */
+  /* ---------- Página de upsell: Whop redirige aquí tras pagar el principal ---------- */
   if (document.body.dataset.page === "upsell") {
+    save({ principal: true, date: Date.now() });
     $$("[data-up-prix]").forEach(function (e) { e.textContent = fmt(CONFIG.upsell.prix); });
     $$("[data-up-valeur]").forEach(function (e) { e.textContent = fmt(CONFIG.upsell.valeur); });
     var y = $("[data-up-oui]"), n = $("[data-up-non]");
-    if (y) { y.href = CONFIG.upsell.oui; y.addEventListener("click", function (ev) { ev.preventDefault(); track("UpsellAccept"); save({ upsell: true }); proc("Ajout à ta commande…", function () { location.href = y.href; }); }); }
-    if (n) { n.href = CONFIG.upsell.non; n.addEventListener("click", function () { track("UpsellDecline"); save({ upsell: false }); }); }
+    if (y) { y.href = W.upsell || "#"; y.addEventListener("click", function () { track("UpsellAccept"); }); }
+    if (n) { n.href = CONFIG.upsell.non; n.addEventListener("click", function () { track("UpsellDecline"); }); }
     return;
   }
 
   /* ---------- Bienvenida y área: lo comprado ---------- */
   var pg = document.body.dataset.page;
   if (pg === "bienvenue" || pg === "area") {
+    if (pg === "bienvenue") {
+      // Whop redirige aquí: ?up=1 (upsell pagado) o ?bump=<id> (bump pagado)
+      var qs = new URLSearchParams(location.search), cur = achat() || {}, upd = {};
+      if (qs.get("up") === "1") upd.upsell = true;
+      var bid = (qs.get("bump") || "").toLowerCase();
+      if (bid && CONFIG.bumps.some(function (b) { return b.id === bid; })) {
+        var bl = cur.bumps || []; if (bl.indexOf(bid) < 0) bl = bl.concat([bid]); upd.bumps = bl;
+      }
+      if (Object.keys(upd).length) { upd.principal = true; save(upd); }
+    }
     var a = achat() || { bumps: [], upsell: false };
     var owned = function (p) { return p.base || (p.id === "up" ? !!a.upsell : (a.bumps || []).indexOf(p.id) > -1); };
-    window.RS_owned = owned; window.RS_save = save; window.RS_proc = proc; window.RS_achat = a; window.RS_BASE = BASE;
+    window.RS_owned = owned; window.RS_save = save; window.RS_achat = a; window.RS_BASE = BASE; window.RS_bumpUrl = bumpUrl; window.RS_upsellUrl = W.upsell || "#";
     if (pg === "bienvenue") {
       var box = $("#commande");
       if (box) box.innerHTML = CONFIG.produits.filter(owned).map(function (p) { return '<li>' + book(p.img) + '<div><small>' + p.tag + '</small><b>' + p.titre + '</b></div><span>✓</span></li>'; }).join("");
+      var ob = $("#bumpsList");
+      if (ob) {
+        ob.innerHTML = CONFIG.bumps.map(function (b) {
+          var has = (a.bumps || []).indexOf(b.id) > -1;
+          return '<div class="bump wb' + (has ? " own" : "") + '">' + book(b.img) +
+            '<div class="bt"><span class="yes"><b>' + b.titre + '</b></span><small>' + b.ligne + '</small><ul>' + b.puces.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul>' +
+            (has ? '<span class="have">✓ Déjà à toi</span>' : '<span class="bv">' + fmtBadge(b) + '</span><a class="btn" data-bump="' + b.id + '" href="' + esc(bumpUrl(b.id)) + '">Ajouter pour ' + fmt(b.prix) + ' →</a>') +
+            '</div></div>';
+        }).join("");
+        ob.addEventListener("click", function (e) { var l = e.target.closest("[data-bump]"); if (l) track("AddBump", { id: l.dataset.bump }); });
+        var allHave = CONFIG.bumps.every(function (b) { return (a.bumps || []).indexOf(b.id) > -1; });
+        var sec = $("#bumpsSec"); if (sec && allHave) sec.hidden = true;
+      }
     }
     return;
   }
 
-  /* ---------- Checkout con bumps (landing) ---------- */
-  var state = { prix: CONFIG.principal, remise: false, sel: {} };
-  var html = '<div class="ck-ov" id="ck" hidden><div class="ck" role="dialog" aria-modal="true" aria-labelledby="ckT" tabindex="-1">' +
-    '<button class="x" type="button" aria-label="Fermer">×</button>' +
-    '<div class="ck-h"><span class="ck-step">Étape 1 sur 3 · Ta commande</span><h3 id="ckT">Demain matin, <em>tout commence</em></h3></div>' +
-    '<div class="ck-main">' + book("assets/img/guide-cover.webp") + '<div><b>Le Rituel Satiété · 21 jours</b><small>Guide + 3 cadeaux + ton espace en ligne · accès à vie</small><span class="ck-rem" hidden>Remise appliquée</span></div><span class="ck-p" id="ckMain"></span></div>' +
-    '<p class="ck-up">Pour que rien ne te fasse lâcher en route :</p><div class="ck-bumps">' +
-    CONFIG.bumps.map(function (b) {
-      return '<label class="bump"><input type="checkbox" value="' + b.id + '"><span class="bx" aria-hidden="true"></span>' + book(b.img) +
-        '<div class="bt"><span class="yes">Oui, j\'ajoute <b>' + b.titre + '</b></span><small>' + b.ligne + '</small><ul>' + b.puces.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul>' +
-        '<span class="bv"><s>' + fmt(b.valeur) + '</s> <b>+' + fmt(b.prix) + '</b></span></div></label>';
-    }).join("") + '</div>' +
-    '<div class="ck-tot"><span>Total aujourd\'hui</span><b id="ckTot"></b></div>' +
-    '<a class="btn w" id="ckPay" href="#">Valider et payer →</a>' +
-    '<div class="pay"><span>Carte bancaire</span><span>Apple Pay</span><span>Google Pay</span></div>' +
-    '<div class="ck-gar"><span class="mseal" data-garantie-badge></span><p>Satisfaite ou remboursée pendant <b><span data-garantie>30</span> jours</b>. Un e-mail suffit.</p></div>' +
-    '<div class="secure">🔒 Paiement sécurisé · accès immédiat, envoyé aussi par e-mail</div>' +
-    '</div></div>' +
+  /* ---------- Landing: botón de compra → checkout de Whop (principal o downsell) ---------- */
+  var DSK = "rs_ds_acc";
+  var dsOk = function () { try { return sessionStorage.getItem(DSK) === "1"; } catch (e) { return false; } };
+  var html =
     /* Downsell de salida */
     '<div class="ck-ov" id="ds" hidden><div class="ck ds" role="dialog" aria-modal="true" aria-labelledby="dsT" tabindex="-1">' +
     '<button class="x" type="button" aria-label="Fermer">×</button>' +
@@ -102,53 +109,32 @@ var CONFIG = {
     '<div class="ds-stage">' + book("assets/img/b1-cover.webp") + book("assets/img/guide-cover.webp") + book("assets/img/b2-cover.webp") + '<span class="ribbon">−' + Math.round((1 - CONFIG.downsell / CONFIG.principal) * 100) + ' %</span></div>' +
     '<div class="ds-pr"><s>' + fmt(CONFIG.principal) + '</s><b>' + fmt(CONFIG.downsell) + '</b></div>' +
     '<div class="ds-t">Remise valable encore <b id="dsClock">10:00</b></div>' +
-    '<button class="btn w" type="button" id="dsYes">Oui, je commence demain matin →</button>' +
+    '<a class="btn w" id="dsYes" href="' + esc(W.downsell || "#") + '">Oui, je commence demain matin →</a>' +
     '<button class="ds-no" type="button">Non merci, je préfère continuer comme avant</button>' +
     '</div></div>';
   document.addEventListener("DOMContentLoaded", function () {
     document.body.insertAdjacentHTML("beforeend", html);
-    var ov = $("#ck"), ds = $("#ds"), last = null, shownTot = null;
-    $$("[data-garantie]", ov).forEach(function (e) { e.textContent = (window.RS || {}).GARANTIE_JOURS || 30; });
-    $(".mseal", ov).textContent = ((window.RS || {}).GARANTIE_JOURS || 30) + " j";
-    function total() { var t = state.prix; CONFIG.bumps.forEach(function (b) { if (state.sel[b.id]) t += b.prix; }); return t; }
-    function render() {
-      $("#ckMain").innerHTML = state.remise ? "<s>" + fmt(CONFIG.principal) + "</s> " + fmt(state.prix) : fmt(state.prix);
-      $(".ck-rem", ov).hidden = !state.remise;
-      var t = total(), el = $("#ckTot"), from = shownTot == null ? t : shownTot, t0 = performance.now();
-      shownTot = t; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
-      (function f(now) { var k = Math.min(1, (now - t0) / 450); el.textContent = fmt(Math.round((from + (t - from) * (1 - Math.pow(1 - k, 3))) * 100) / 100); if (k < 1) requestAnimationFrame(f); })(t0);
-      var ids = Object.keys(state.sel).filter(function (k) { return state.sel[k]; });
-      try { sessionStorage.setItem("rs_cart", JSON.stringify({ prix: state.prix, bumps: ids, total: t })); } catch (e) {}
-      var u = CONFIG.checkout; $("#ckPay").href = BASE + u;
-    }
+    var ds = $("#ds"), last = null, tick = null;
+    // Si ya aceptó el downsell, todos los botones de compra van al plan downsell
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-checkout]"); if (!a) return;
+      a.href = dsOk() ? (W.downsell || "#") : (W.principal || "#");
+    }, true);
     function open(m) { last = document.activeElement; m.hidden = false; document.documentElement.classList.add("ck-lock"); requestAnimationFrame(function () { m.classList.add("on"); $(".ck", m).focus(); }); }
     function close(m) { m.classList.remove("on"); document.documentElement.classList.remove("ck-lock"); setTimeout(function () { m.hidden = true; }, 250); if (last && last.focus) last.focus(); }
-    window.RS_openCheckout = function () { render(); open(ov); };
-    document.addEventListener("click", function (e) {
-      var a = e.target.closest("[data-checkout]"); if (a && !a.closest(".ck")) { e.preventDefault(); window.RS_openCheckout(); }
-    }, true);
-    $$(".bump input", ov).forEach(function (i) { i.addEventListener("change", function () { state.sel[i.value] = i.checked; i.closest(".bump").classList.toggle("on", i.checked); render(); if (i.checked) track("AddBump", { id: i.value }); }); });
-    $("#ckPay").addEventListener("click", function (ev) {
-      ev.preventDefault(); track("PayClick", { value: total() });
-      var ids = Object.keys(state.sel).filter(function (k) { return state.sel[k]; });
-      try { localStorage.setItem("rs_achat", JSON.stringify({ bumps: ids, upsell: false, total: total(), remise: state.remise, date: Date.now() })); } catch (e) {}
-      var href = this.href; proc(null, function () { location.href = href; });
-    });
-    [ov, ds].forEach(function (m) {
-      $(".x", m).addEventListener("click", function () { close(m); });
-      m.addEventListener("click", function (e) { if (e.target === m) close(m); });
-    });
+    $(".x", ds).addEventListener("click", function () { close(ds); });
+    ds.addEventListener("click", function (e) { if (e.target === ds) close(ds); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { [ov, ds].forEach(function (m) { if (!m.hidden) close(m); }); }
-      if (e.key === "Tab") { var m = !ds.hidden ? ds : !ov.hidden ? ov : null; if (!m) return; var f = $$("a[href],button,input", m).filter(function (x) { return x.offsetParent !== null; }); if (!f.length) return; var a = f[0], z = f[f.length - 1];
+      if (e.key === "Escape" && !ds.hidden) close(ds);
+      if (e.key === "Tab" && !ds.hidden) { var f = $$("a[href],button", ds).filter(function (x) { return x.offsetParent !== null; }); if (!f.length) return; var a = f[0], z = f[f.length - 1];
         if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
     });
 
-    /* ---- Downsell de salida: 1 vez por visita, nunca antes de 20 s ni con el checkout abierto ---- */
-    var T0 = Date.now(), KEY = "rs_ds_vu", tick = null;
+    /* ---- Downsell de salida: 1 vez por visita, nunca antes de 20 s ni ya abierto ---- */
+    var T0 = Date.now(), KEY = "rs_ds_vu";
     function seen() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
     function exit(force) {
-      if (!force && (seen() || Date.now() - T0 < 20000 || !ov.hidden || !ds.hidden)) return;
+      if (!force && (seen() || Date.now() - T0 < 20000 || !ds.hidden)) return;
       try { localStorage.setItem(KEY, "1"); } catch (e) {}
       var end = Date.now() + CONFIG.downsellMinutes * 60000;
       clearInterval(tick); tick = setInterval(function () { var s = Math.max(0, Math.round((end - Date.now()) / 1000)); $("#dsClock").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); if (!s) clearInterval(tick); }, 250);
@@ -156,7 +142,8 @@ var CONFIG = {
     }
     window.RS_exitOffer = exit;
     ExitIntent(function(){exit();}, "#prix", "#ds", "#ck");
-    $("#dsYes").addEventListener("click", function () { state.prix = CONFIG.downsell; state.remise = true; clearInterval(tick); close(ds); track("DownsellAccept"); setTimeout(window.RS_openCheckout, 260); });
+    // Acepta el downsell: navegación normal al checkout de Whop del plan downsell
+    $("#dsYes").addEventListener("click", function () { try { sessionStorage.setItem(DSK, "1"); } catch (e) {} clearInterval(tick); track("DownsellAccept"); });
     $(".ds-no", ds).addEventListener("click", function () { close(ds); });
   });
 })();

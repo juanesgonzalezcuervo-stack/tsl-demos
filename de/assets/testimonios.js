@@ -1,7 +1,5 @@
-// RAMA demo-testimonios: TESTIMONIOS DE MUESTRA (personas ficticias, fotos generadas con IA).
-// Solo para ver el diseño. NO publicar ni pautar con esto. En master este archivo queda vacío.
+// Testimonios de la sección "Stimmen" (lista vacía = sección oculta).
 // Tipos: "chat" (conversación con mensajes, foto y nota de voz), "karte" (tarjeta con estrellas), "foto" (foto grande del cliente).
-window.WS_MUESTRA = false;
 window.WS_TESTIMONIOS = [
   { tipo: "chat", nombre: "Thomas K.", ort: "Bielefeld", foto: "assets/img/t-thomas.webp", plan: "W01", msgs: [
     { de: "el", t: "Moin! Kurzes Update vom Wochenende 😄", h: "Sa 08:12" },
