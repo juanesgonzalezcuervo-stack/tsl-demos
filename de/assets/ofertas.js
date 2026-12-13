@@ -136,16 +136,5 @@ window.WS_OFERTAS = {
     abrir(ds);
   }
   window.wsDownsell = mostrarDS;
-  document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) mostrarDS(); });
-  var oculto = 0;
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) oculto = Date.now(); else if (oculto && Date.now() - oculto > 8000) mostrarDS();
-  });
-  var preis = document.getElementById("preis"), vioPrecio = false, maxY = 0;
-  window.addEventListener("scroll", function () {
-    var y = window.scrollY;
-    if (preis && y + innerHeight > preis.offsetTop + 200) vioPrecio = true;
-    if (y > maxY) maxY = y;
-    if (vioPrecio && matchMedia("(max-width:900px)").matches && maxY - y > 1100) mostrarDS();
-  }, { passive: true });
+  ExitIntent(mostrarDS, "#preis", "#downsell", "#checkout");
 })();

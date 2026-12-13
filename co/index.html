@@ -454,7 +454,11 @@ details.tomo li b{font-family:var(--mono);color:var(--txt);font-weight:500;font-
 .ds .no{display:block;margin-top:14px;color:var(--dim);font-size:13.5px;background:none;border:0;cursor:pointer;text-decoration:underline;width:100%}
 @media(max-width:600px){.ov{align-items:flex-end;padding:0}.sheet{border-radius:26px 26px 0 0;padding:26px 18px 22px;max-height:94vh}.sheet h3{font-size:25px}.mb{width:58px;height:82px;flex-basis:58px;margin-right:6px}.tot b{font-size:32px}.line{gap:10px;padding:12px}}
 .spin{width:18px;height:18px;border-radius:50%;border:3px solid rgba(3,19,12,.25);border-top-color:#03130c;animation:sp .8s linear infinite;display:inline-block}@keyframes sp{to{transform:rotate(360deg)}}
+.ds-fig{position:relative;margin:4px auto 2px;max-width:300px}.ds-fig img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.ds-off{position:absolute;top:6px;right:-4px;background:#ff5a4e;color:#fff;font-weight:800;font-size:14px;padding:5px 10px;border-radius:999px;transform:rotate(8deg);box-shadow:0 6px 16px rgba(255,90,78,.45)}
+@media (max-width:480px){.ds .dscene{display:none}.ds-fig{max-width:250px}}
 </style>
+<script src="salida.js"></script>
 </head>
 <body>
 
@@ -865,7 +869,8 @@ details.tomo li b{font-family:var(--mono);color:var(--txt);font-weight:500;font-
  <div class="tag">ESPERA, ANTES DE CERRAR</div>
  <h3 id="ds-t">Mañana vuelves a estar solo en el turno</h3>
  <p class="dscene">Llega el K⁺ de 7,1. Enfermería te mira. Tú sacas el celular a buscar en Google, con el paciente al frente y el corazón a mil, rezando para que no se te pase nada.</p>
- <p>Esa escena no tiene que repetirse. Llévate los 4 tomos y los 4 regalos con un descuento que solo ves ahora.</p>
+ <p>No tiene que volver a pasar. Llévate los 4 tomos y los 4 regalos con un descuento que solo ves ahora.</p>
+ <figure class="ds-fig"><img src="img/bundle.webp" alt="Los 4 tomos y los 4 regalos de Urgencias en Orden" width="520" height="300" loading="lazy"><span class="ds-off">−33 %</span></figure>
  <div class="pp"><s id="ds-old"></s><b id="ds-new"></b></div>
  <div class="clock">Este precio se va en <span id="ds-clock">10:00</span></div>
  <button class="btn full" id="ds-yes">Sí, quiero mi guía con descuento <svg><use href="#arr"/></svg></button>
@@ -936,11 +941,7 @@ function abrirDownsell() {
   dsT = setInterval(() => { r--; c.textContent = String(Math.floor(r / 60)).padStart(2, "0") + ":" + String(r % 60).padStart(2, "0"); if (r <= 0) clearInterval(dsT); }, 1000);
 }
 document.getElementById("ds-yes").addEventListener("click", () => { conDesc = true; precioBase = CONFIG.downsell; cerrar(dsOv); abrirCheckout(); });
-document.addEventListener("mouseout", e => { if (!e.relatedTarget && e.clientY <= 0) abrirDownsell(); });
-let oculto = 0;
-document.addEventListener("visibilitychange", () => { if (document.hidden) oculto = Date.now(); else if (oculto && Date.now() - oculto > 8000) abrirDownsell(); });
-let maxY = 0;
-addEventListener("scroll", () => { maxY = Math.max(maxY, scrollY); const of = document.getElementById("oferta"); if (of && maxY > of.offsetTop - 400 && scrollY < maxY - 1100) abrirDownsell(); }, { passive: true });
+ExitIntent(abrirDownsell, "#oferta", "#ds", "#co");
 
 })();
 // tomos

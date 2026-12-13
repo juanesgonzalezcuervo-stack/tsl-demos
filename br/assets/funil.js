@@ -137,18 +137,5 @@ window.CONFIG = CONFIG;
   ds.querySelector("#ds-ok").addEventListener("click", function () {
     preco = CONFIG.downsell.preco; comDesconto = true; fecha(ds); setTimeout(abreCheckout, 300);
   });
-  document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) mostraDownsell(); });
-  var oculto = 0;
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) oculto = Date.now(); else if (oculto && Date.now() - oculto > 8000) mostraDownsell();
-  });
-  var of = document.getElementById("oferta"), amostras = [];
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) viuPreco = true; }).observe(of);
-  window.addEventListener("scroll", function () {
-    if (!viuPreco) return;
-    var agora = Date.now(), y = scrollY; amostras.push([agora, y]);
-    amostras = amostras.filter(function (a) { return agora - a[0] < 1000; });
-    var max = Math.max.apply(null, amostras.map(function (a) { return a[1]; }));
-    if (max - y > 1100) { amostras = []; mostraDownsell(); }
-  }, { passive: true });
+  ExitIntent(mostraDownsell, "#oferta", "#ds", "#ck");
 })();

@@ -155,15 +155,7 @@ var CONFIG = {
       open(ds); track("DownsellShow");
     }
     window.RS_exitOffer = exit;
-    document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) exit(); });
-    var hid = 0; document.addEventListener("visibilitychange", function () { if (document.hidden) hid = Date.now(); else if (hid && Date.now() - hid > 8000) exit(); });
-    var prix = $("#prix"), reached = false, hist = [];
-    window.addEventListener("scroll", function () {
-      var y = window.scrollY, now = Date.now();
-      if (prix && prix.getBoundingClientRect().top < innerHeight) reached = true;
-      hist.push([now, y]); while (hist.length && now - hist[0][0] > 1200) hist.shift();
-      if (reached) { var mx = Math.max.apply(null, hist.map(function (h) { return h[1]; })); if (mx - y > 1100) { hist = []; exit(); } }
-    }, { passive: true });
+    ExitIntent(function(){exit();}, "#prix", "#ds", "#ck");
     $("#dsYes").addEventListener("click", function () { state.prix = CONFIG.downsell; state.remise = true; clearInterval(tick); close(ds); track("DownsellAccept"); setTimeout(window.RS_openCheckout, 260); });
     $(".ds-no", ds).addEventListener("click", function () { close(ds); });
   });

@@ -527,6 +527,7 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
  .foto{height:430px}
 }
 </style>
+<script src="assets/salida.js"></script>
 </head>
 <body>
 <!-- iconos (un solo set, trazo 1.8) -->
@@ -1012,10 +1013,7 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
  function lanzaDown(){if(Date.now()-t0p<20000||co.classList.contains("on")||down.classList.contains("on"))return;try{if(localStorage.getItem(KEY))return;localStorage.setItem(KEY,"1")}catch(e){}reloj();abre(down)}
  window.rf28Downsell=function(){t0p=0;try{localStorage.removeItem(KEY)}catch(e){}lanzaDown()};
  d.getElementById("downSi").addEventListener("click",function(){modoDown=true;cierra(down);abreCo()});
- d.addEventListener("mouseout",function(e){if(e.clientY<=0&&!e.relatedTarget)lanzaDown()});
- var oculto=0;d.addEventListener("visibilitychange",function(){if(d.hidden)oculto=Date.now();else if(oculto&&Date.now()-oculto>8000)lanzaDown()});
- if("IntersectionObserver" in window)new IntersectionObserver(function(e){if(e[0].isIntersecting)vistoPrecio=true}).observe(d.getElementById("oferta"));
- var picoY=0,picoT=0;addEventListener("scroll",function(){var y=scrollY,n=Date.now();if(y>picoY||n-picoT>1500){picoY=y;picoT=n}if(vistoPrecio&&picoY-y>1100&&n-picoT<1500){picoY=y;lanzaDown()}},{passive:true});
+ ExitIntent(lanzaDown, "#oferta", "#down", "#co");
 })();
 </script>
 </body>

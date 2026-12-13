@@ -110,14 +110,5 @@ var CONFIG = {
     fin = Date.now() + CONFIG.downsell.minutos * 60000; abrir(ds);
   };
   window.CSMX_DOWNSELL = function () { t0 = 0; visto = false; lanzar(); };
-  document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) lanzar(); });
-  var oculto = 0;
-  document.addEventListener("visibilitychange", function () { if (document.hidden) oculto = Date.now(); else if (oculto && Date.now() - oculto > 8000) lanzar(); });
-  var vioPrecio = false, ultY = scrollY, ultT = Date.now(), oferta = $("#oferta");
-  addEventListener("scroll", function () {
-    if (oferta && oferta.getBoundingClientRect().top < innerHeight) vioPrecio = true;
-    var y = scrollY, n = Date.now();
-    if (n - ultT > 600) { ultY = y; ultT = n; return; }
-    if (vioPrecio && matchMedia("(pointer:coarse)").matches && ultY - y > 1100) lanzar();
-  }, { passive: true });
+  ExitIntent(lanzar, "#oferta", "#downsell", "#checkout");
 })();
