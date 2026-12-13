@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tsl.css">
+<title>Danke! · Der Wochenend-Schweißer</title>
+<style>
+body{min-height:100vh;display:grid;place-items:center}
+.box{max-width:640px;padding:40px 22px;text-align:center}
+.box h1{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(46px,9vw,82px);line-height:.9;margin:14px 0}
+.box h1 span{color:var(--y)}
+.box p{color:var(--mut);font-size:17px}
+.prog{max-width:520px;margin:0 auto 24px}.prog p{font-weight:800;font-size:14px;margin-bottom:10px}.prog p b{color:var(--y)}
+.bar{height:12px;border-radius:99px;background:var(--s2);border:1px solid var(--line2);overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--y)}
+.box ol{text-align:left;margin:24px auto;max-width:480px;color:#C9D2D8;counter-reset:s;list-style:none;padding:0}
+.box ol li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--s1)}
+.box ol li:before{content:counter(s);font-family:var(--disp);font-weight:900;font-size:26px;color:var(--y);text-align:center}
+.extras{margin:6px auto 18px;max-width:480px;text-align:left;padding:14px 16px;border:1px dashed rgba(255,194,26,.5);border-radius:14px;background:rgba(255,194,26,.06);font-size:15px}
+.extras b{color:var(--y)}
+.box .btn{display:inline-flex}
+</style>
+</head>
+<body class="bp">
+<div class="box">
+<div class="prog"><p>Schritt 3 von 3: <b>Fertig</b></p><div class="bar"><i></i></div></div>
+<span class="lab">Zahlung erfolgreich</span>
+<h1>Danke! Deine Werkstatt ist <span>offen.</span></h1>
+<p>Alle 40 Baupläne und die 7 Boni warten in deinem Mitgliederbereich. Und dieses Wochenende ist das erste, an dem in deiner Garage etwas fertig wird.</p>
+<div class="extras" id="extras" hidden></div>
+<ol>
+<li>Tippe auf den Knopf unten.</li>
+<li>Setz dir ein Lesezeichen auf die Seite (du findest den Link auch in deiner Kaufbestätigung per E-Mail).</li>
+<li>Fang mit Plan W01 an, dem Schweißtisch. Oder mit Bonus 6, wenn du gerade erst anfängst.</li>
+</ol>
+<a class="btn shine" href="../werkstatt-k9t2/"><span>Zu meinen Plänen <span class="ar">→</span></span></a>
+</div>
+<script>
+(function(){var N={ob1:"Werkstatt-Poster",ob2:"Stahl trifft Holz: 12 Kombi-Projekte",ob3:"Das Stahl-Handbuch"},x=[],k={bumps:[],business:false};
+try{k=JSON.parse(localStorage.getItem("ws_kauf")||"{}");k.bumps=k.bumps||[];}catch(e){}
+if(/extra=business/.test(location.search)){k.business=true;}
+try{localStorage.setItem("ws_kauf",JSON.stringify(k));}catch(e){}
+k.bumps.forEach(function(b){if(N[b])x.push(N[b]);});
+if(k.business)x.push("Werkstatt-Business: 25 Verkaufsschlager-Pläne");
+if(x.length){var e=document.getElementById("extras");e.innerHTML="<b>Deine Extras:</b> "+x.join(" · ")+". Sie liegen schon in deinem Mitgliederbereich.";e.hidden=false;}})();
+</script>
+</body>
+</html>

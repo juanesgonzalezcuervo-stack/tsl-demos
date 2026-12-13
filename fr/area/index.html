@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Mon espace · Le Rituel Satiété</title>
+<link rel="stylesheet" href="../assets/tsl.css">
+<link rel="stylesheet" href="../assets/offers.css">
+<script src="../assets/config.js"></script>
+</head>
+<body data-page="area">
+<main class="s" style="padding-top:0">
+  <div class="wrap">
+    <section class="ar-hero">
+      <span class="k">Mon espace · accès à vie</span>
+      <h1>Bienvenue chez toi. <em>Ici, on ne lutte plus.</em></h1>
+      <p class="l">Plus de régime à tenir de force, plus de lundi où tout recommence. Juste ton rituel, une case par jour, et tout ce qu'il te faut pour que la faim redevienne normale.</p>
+    </section>
+
+    <div class="prog" id="prog">
+      <b>Commence ici</b> <span class="price" id="pct">0 %</span>
+      <div class="bar"><i id="pbar"></i></div>
+      <label><input type="checkbox" data-st="1"><span>Lire la partie 1 du guide : faim ou envie (10 minutes)</span></label>
+      <label><input type="checkbox" data-st="2"><span>Faire ma liste de courses de la semaine 1</span></label>
+      <label><input type="checkbox" data-st="3"><span>Préparer mon premier mélange du matin</span></label>
+      <label><input type="checkbox" data-st="4"><span>Imprimer mon carnet de suivi et cocher le jour 1</span></label>
+    </div>
+
+    <section class="ar-sec">
+      <h2>Mes guides</h2>
+      <div class="prods" id="mine"></div>
+    </section>
+    <section class="ar-sec" id="moreSec">
+      <h2>Pour aller <em>plus loin</em></h2>
+      <p class="l">Réservé aux membres, au même prix que le jour de ta commande.</p>
+      <div class="prods" id="more"></div>
+    </section>
+  </div>
+</main>
+<script src="../assets/offers.js"></script>
+<script>
+(function(){
+ var C=window.RS_OFFRES,B=window.RS_BASE,own=window.RS_owned,$=function(s){return document.querySelector(s)};
+ var prix={batch:C.bumps[0].prix,encas:C.bumps[1].prix,famille:C.bumps[2].prix,up:C.upsell.prix};
+ function bk(img){return '<div class="book mini"><img src="'+B+img+'" alt="" width="560" height="793" loading="lazy"><i class="gloss"></i></div>'}
+ function fname(p){return p.pdf.split('/').pop()}
+ function render(){
+  $('#mine').innerHTML=C.produits.filter(own).map(function(p){return '<article class="prod">'+bk(p.img)+'<div class="pi"><small>'+p.tag+'</small><h3>'+p.titre+'</h3><p>'+p.desc+'</p><div class="acts"><a class="btn" href="'+B+p.pdf+'" download="'+fname(p)+'">Télécharger le PDF</a>'+(p.lire?'<a class="ghost" href="'+B+p.lire+'">Lire en ligne</a>':'')+'</div></div></article>'}).join('');
+  var lk=C.produits.filter(function(p){return !own(p)});
+  $('#moreSec').hidden=!lk.length;
+  $('#more').innerHTML=lk.map(function(p){return '<article class="prod lock">'+bk(p.img)+'<div class="pi"><small>'+p.tag+'</small><h3>'+p.titre+'</h3><p>'+p.desc+'</p><div class="acts"><button class="btn" type="button" data-unlock="'+p.id+'">Débloquer · '+prix[p.id]+' €</button></div></div></article>'}).join('');
+ }
+ render();
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-unlock]');if(!b)return;var id=b.dataset.unlock,a=window.RS_achat;
+  if(id==='up')a.upsell=true;else{a.bumps=(a.bumps||[]).concat([id])}
+  window.RS_save(a);window.RS_proc('Paiement sécurisé en cours…',function(){var p=document.querySelector('.proc');if(p)p.remove();render();window.scrollTo({top:document.querySelector('#mine').offsetTop-20,behavior:'smooth'});});});
+ var K='rs_steps',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+ function upd(){var bx=document.querySelectorAll('[data-st]'),n=0;bx.forEach(function(x){x.checked=!!st[x.dataset.st];x.parentNode.classList.toggle('done',x.checked);if(x.checked)n++});var p=Math.round(n/bx.length*100);$('#pct').textContent=p+' %';$('#pbar').style.width=p+'%'}
+ document.querySelectorAll('[data-st]').forEach(function(x){x.addEventListener('change',function(){st[x.dataset.st]=x.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}upd()})});upd();
+})();
+</script>
+</body>
+</html>

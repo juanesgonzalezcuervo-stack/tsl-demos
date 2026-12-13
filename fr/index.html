@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Rituel Satiété · 21 jours</title>
+<meta name="description" content="Un test gratuit de 2 minutes pour comprendre ta faim, puis un guide simple de 21 jours : un mélange du matin en 3 ingrédients, des repas qui tiennent au corps et des habitudes faciles.">
+<meta name="theme-color" content="#0E1813">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/tsl.css">
+<link rel="stylesheet" href="assets/offers.css">
+<script src="assets/config.js"></script>
+<script src="assets/testimonios.js"></script>
+</head>
+<body>
+<div class="grano" aria-hidden="true"></div>
+
+<!-- ============ ACCUEIL ============ -->
+<div id="accueil">
+  <div class="top">Test gratuit · <b>2 minutes</b> · ton rituel personnalisé à la fin</div>
+  <header class="hero">
+    <div class="aur" aria-hidden="true"></div>
+    <div class="wrap hero-g">
+      <div>
+        <span class="pill"><i></i>Le Rituel Satiété · 21 jours</span>
+        <h1>Et si tu arrêtais enfin de <em>penser à manger</em> toute la journée ?</h1>
+        <p class="sub">Ce n'est pas une question de volonté, c'est une question de bol. Trois ingrédients du supermarché, le matin, et la faim se calme. Fais le test : il te dit par où commencer, toi.</p>
+        <div class="cta">
+          <button class="btn" data-start>Je fais le test gratuit →</button>
+          <div class="ticks"><span>Gratuit</span><span>Sans inscription</span><span>Résultat immédiat</span></div>
+        </div>
+      </div>
+      <div class="herop">
+        <img src="assets/img/photo-hero.webp" alt="Une femme savoure son bol du matin près d'une fenêtre" width="720" height="964" fetchpriority="high">
+        <span class="tag3 t1"><b>①</b>une protéine</span>
+        <span class="tag3 t2"><b>②</b>une fibre</span>
+        <span class="tag3 t3"><b>③</b>un fruit</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="s alt" style="padding-top:72px">
+    <div class="wrap narrow">
+      <div class="reveal"><span class="k">Tu te reconnais ?</span><figure class="ph reveal" style="margin-top:22px"><img src="assets/img/photo-11h.webp" alt="10 h 30 au bureau, la faim revient déjà" width="820" height="612" loading="lazy"><figcaption>10 h 30. Le petit-déjeuner est déjà loin.</figcaption></figure><h2 style="margin-top:14px">Une de ces pensées <em>te parle</em> ?</h2></div>
+      <div class="pains">
+        <div class="bub reveal"><span class="av">☕</span><p><b>10&nbsp;h&nbsp;30, au bureau.</b> « J'ai mangé à 7&nbsp;h et je surveille déjà l'heure du déjeuner. »</p></div>
+        <div class="bub reveal d1"><span class="av">🌙</span><p><b>22&nbsp;h, cuisine éteinte.</b> « Je mange debout devant le placard, vite, pour que personne ne me voie. »</p></div>
+        <div class="bub reveal d2"><span class="av">📏</span><p><b>Le lundi d'après.</b> « Je tiens dix jours, puis je craque. Et je me dis que c'est moi, le problème. »</p></div>
+        <div class="bub reveal d3"><span class="av">🧠</span><p><b>Toute la journée.</b> « La nourriture occupe ma tête du matin au soir. Je suis épuisée de lutter. »</p></div>
+        <div class="bub reveal d1"><span class="av">📸</span><p><b>Au repas de famille.</b> « Sur les photos, je me mets derrière. Et à table, j'ai l'impression qu'on regarde mon assiette. »</p></div>
+        <div class="bub reveal d2"><span class="av">💭</span><p><b>Le soir, seule.</b> « J'ai peur que ce soit comme ça pour toujours. »</p></div>
+      </div>
+      <div class="pains-end reveal"><p class="l">Si tu t'es reconnue, écoute bien : <b>tu n'as pas un problème de volonté.</b> Ta faim revient parce que ton matin ne te tient pas. Le test te dit en 2 minutes par quel moment de ta journée commencer.</p><div style="margin-top:22px"><button class="btn" data-start>Je découvre mon profil →</button></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ QUIZ ============ -->
+<main id="quiz" aria-live="polite">
+  <div class="wrap narrow">
+    <div class="qhead"><button id="qback">← Retour</button><span id="qnum"></span></div>
+    <div class="qbar"><i id="qfill"></i></div>
+    <div id="qbox"></div>
+  </div>
+</main>
+
+<!-- ============ OFFRE ============ -->
+<div id="offre">
+  <section class="res">
+    <div class="aur" aria-hidden="true"></div>
+    <div class="wrap res-g">
+      <div>
+        <span class="k">Ton résultat est prêt</span>
+        <h1 id="rTitre">Ton profil</h1>
+        <p class="l" id="rTexte"></p>
+        <div class="prof card"><h3>Tes repères pour démarrer</h3><ul id="rListe"></ul></div>
+      </div>
+      <div class="plan card">
+        <div class="ph"><b><span data-nom>Ton</span> rituel · 21 jours</b><span class="lab">Ton plan</span></div>
+        <div class="wk" data-wk="matin"><div class="n">Sem.<b>1</b></div><div><h4>Le matin</h4><p>Le mélange du matin devient ton réflexe. 7 variantes, 5 à 10 minutes.</p><span class="me-t">Ton point de départ</span></div></div>
+        <div class="wk" data-wk="aprem"><div class="n">Sem.<b>2</b></div><div><h4>L'assiette</h4><p>Des repas du midi et du soir qui tiennent jusqu'au suivant.</p><span class="me-t">Ton point de départ</span></div></div>
+        <div class="wk" data-wk="soir"><div class="n">Sem.<b>3</b></div><div><h4>Le soir</h4><p>Les envies du soir, le sommeil, et comment garder le rituel ensuite.</p><span class="me-t">Ton point de départ</span></div></div>
+        <a class="btn w" data-checkout href="#" style="margin-top:18px">Je reçois mon rituel →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qué hay dentro -->
+  <section class="s alt">
+    <div class="wrap c">
+      <div class="reveal"><span class="k">Ce que tu reçois tout de suite</span><h2 style="margin-top:14px">Un guide, <em>trois bonus</em>, un espace à toi</h2><p class="l">Tout s'ouvre sur ton téléphone dès le paiement, et chaque guide se télécharge en PDF.</p></div>
+      <div class="fan reveal d1">
+        <div class="glow"></div>
+        <img class="f1" src="assets/img/b1-cover.webp" alt="Bonus 1 : 20 boissons et smoothies rassasiants" width="560" height="793" loading="lazy">
+        <img class="f2" src="assets/img/b2-cover.webp" alt="Bonus 2 : 25 desserts gourmands et légers" width="560" height="793" loading="lazy">
+        <img class="f4" src="assets/img/b3-cover.webp" alt="Bonus 3 : le carnet de suivi de 21 jours" width="560" height="793" loading="lazy">
+        <img class="f3" src="assets/img/guide-cover.webp" alt="Le guide Le Rituel Satiété" width="560" height="793" loading="lazy">
+      </div>
+      <div class="counts reveal d2" style="text-align:left">
+        <div><b>7</b><span>mélanges du matin, un pour chaque jour</span></div>
+        <div><b>21</b><span>jours guidés, une action simple par jour</span></div>
+        <div><b>3</b><span>listes de courses, une par semaine</span></div>
+        <div><b>20</b><span>boissons et smoothies qui calent</span></div>
+        <div><b>25</b><span>desserts gourmands et légers</span></div>
+        <div><b>1</b><span>carnet de suivi pour cocher chaque jour</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dolor: voluntad -->
+  <section class="s">
+    <div class="wrap narrow">
+      <div class="reveal"><span class="k">Le vrai problème</span><h2 style="margin-top:14px">Ce n'est pas ta <em>volonté</em>. C'est ton bol.</h2>
+      <p class="l">Un petit-déjeuner sucré et léger se digère vite : la faim revient tôt, et les envies avec elle. Un bol avec une protéine et des fibres tient plus longtemps au corps. C'est tout le principe du rituel.</p></div>
+      <div class="curve card reveal d1">
+        <svg viewBox="0 0 340 196" role="img" aria-label="Schéma illustratif de la faim au fil de la matinée selon le petit-déjeuner">
+          <g stroke="rgba(233,226,210,.10)"><line x1="34" y1="20" x2="34" y2="160"/><line x1="34" y1="160" x2="330" y2="160"/><line x1="34" y1="90" x2="330" y2="90" stroke-dasharray="3 6"/></g>
+          <g fill="#8E9A8C" font-size="11" font-family="Plus Jakarta Sans,sans-serif"><text x="30" y="178">7 h</text><text x="104" y="178">9 h</text><text x="178" y="178">11 h</text><text x="258" y="178">13 h</text><text x="4" y="26">faim</text><text x="4" y="94" font-size="9">fringale</text></g>
+          <path class="draw" d="M40 150 C70 148 90 120 120 84 C140 60 160 40 186 34 C200 32 210 60 220 120 C226 150 240 152 260 150" fill="none" stroke="#8E9A8C" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+          <path class="draw d" d="M40 150 C90 150 140 146 190 132 C220 124 240 110 262 96 C270 112 280 148 300 150" fill="none" stroke="url(#gc)" stroke-width="4" stroke-linecap="round"/>
+          <defs><linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="#F6B26B"/><stop offset="1" stop-color="#F28C5B"/></linearGradient></defs>
+          <circle cx="186" cy="34" r="5" fill="#8E9A8C"/><text x="194" y="30" fill="#B9C2B6" font-size="11" font-family="Plus Jakarta Sans,sans-serif">le creux de 11 h</text>
+          <circle cx="262" cy="96" r="5" fill="#F6B26B"/><text x="232" y="82" fill="#F6B26B" font-size="11" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">l'appétit à midi</text>
+        </svg>
+        <div class="leg"><span><i style="background:#8E9A8C"></i>café + tartines</span><span><i style="background:linear-gradient(90deg,#F6B26B,#F28C5B)"></i>le mélange du matin</span></div>
+        <p class="note">Schéma illustratif, pas une mesure. Chaque personne est différente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anhelo -->
+  <section class="s alt">
+    <div class="wrap narrow">
+      <div class="reveal"><span class="k">Imagine</span><h2 style="margin-top:14px">Midi arrive, et tu réalises que tu n'as pas pensé <em>à manger de la matinée.</em></h2>
+      <p class="l">Pas de biscuit avalé debout. Le soir, tu fermes le placard sans même y penser. Ta tête est enfin libre pour autre chose que la nourriture, tu te sens fière de toi, et à table tu es de nouveau celle qui profite, détendue. C'est ce que le rituel t'aide à construire, un matin après l'autre.</p></div>
+      <figure class="ph big reveal d1"><img src="assets/img/photo-midi.webp" alt="Un déjeuner serein en terrasse avec une amie" width="820" height="612" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- Demo interactiva -->
+  <section class="s">
+    <div class="wrap narrow">
+      <div class="reveal"><span class="k">Essaie, c'est gratuit</span><h2 style="margin-top:14px">Compose ton bol <em>en 3 choix</em></h2><p class="l">Pas de temps, pas d'envie de cuisiner ? La formule tient en trois cases. Choisis, et vois la recette du guide qui lui correspond.</p></div>
+      <div class="bolw sm reveal" aria-hidden="true"><svg viewBox="0 0 420 420">
+          <defs>
+            <radialGradient id="gb" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3C6A4F"/><stop offset="1" stop-color="#16291F"/></radialGradient>
+            <radialGradient id="gy" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#FBF4E8"/><stop offset="1" stop-color="#E4D6BF"/></radialGradient>
+            <radialGradient id="gr" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#6D6FB8"/><stop offset="1" stop-color="#2D2F63"/></radialGradient>
+            <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".55"/></filter>
+          </defs>
+          <g class="spin"><circle cx="210" cy="210" r="196" fill="none" stroke="rgba(246,178,107,.28)" stroke-dasharray="2 9" stroke-width="2"/><circle cx="210" cy="14" r="5" fill="#F6B26B"/><circle cx="406" cy="210" r="4" fill="#86B592"/></g>
+          <circle cx="210" cy="210" r="158" fill="url(#gb)" filter="url(#sh)"/>
+          <circle cx="210" cy="210" r="158" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
+          <circle cx="210" cy="210" r="134" fill="url(#gy)"/>
+          <path d="M150 214c18-34 70-46 102-20 22 18 12 52-16 54-26 2-36-22-18-32" fill="none" stroke="#D9C9AE" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+          <g class="flo">
+            <g fill="#DDBB86" stroke="#B88E57" stroke-width="1.2"><ellipse cx="140" cy="150" rx="14" ry="9" transform="rotate(-20 140 150)"/><ellipse cx="164" cy="132" rx="13" ry="8" transform="rotate(15 164 132)"/><ellipse cx="122" cy="176" rx="12" ry="8" transform="rotate(40 122 176)"/><ellipse cx="170" cy="160" rx="12" ry="7.5" transform="rotate(-50 170 160)"/><ellipse cx="146" cy="186" rx="11" ry="7" transform="rotate(10 146 186)"/><ellipse cx="190" cy="140" rx="11" ry="7" transform="rotate(-10 190 140)"/></g>
+          </g>
+          <g class="flo b">
+            <circle cx="262" cy="270" r="15" fill="url(#gr)"/><circle cx="288" cy="250" r="13" fill="url(#gr)"/><circle cx="250" cy="298" r="12" fill="url(#gr)"/><circle cx="282" cy="284" r="14" fill="url(#gr)"/><circle cx="306" cy="272" r="11" fill="url(#gr)"/>
+            <g fill="#fff" opacity=".55"><circle cx="257" cy="264" r="3"/><circle cx="284" cy="245" r="2.6"/><circle cx="277" cy="279" r="2.8"/></g>
+          </g>
+          <g class="flo c">
+            <path d="M232 150c30-10 58 4 68 30-24-14-46-18-68-30z" fill="#F4C98F" stroke="#C9553E" stroke-width="3"/>
+            <path d="M228 176c26-4 48 10 54 32-20-12-38-16-54-32z" fill="#F4C98F" stroke="#C9553E" stroke-width="3"/>
+            <g fill="#2A1E16"><circle cx="190" cy="250" r="2"/><circle cx="198" cy="262" r="2"/><circle cx="178" cy="262" r="2"/><circle cx="208" cy="246" r="2"/><circle cx="186" cy="276" r="2"/><circle cx="214" cy="270" r="2"/><circle cx="170" cy="248" r="2"/></g>
+          </g>
+        </svg></div>
+      <div class="demo card reveal d1" id="demo">
+        <h4>① Ta protéine</h4><div class="chips" data-g="p"><button class="chip on" data-v="fb">Fromage blanc</button><button class="chip" data-v="yg">Yaourt grec</button><button class="chip" data-v="sk">Skyr</button><button class="chip" data-v="oe">Œufs</button></div>
+        <h4>② Ta fibre</h4><div class="chips" data-g="f"><button class="chip on" data-v="av">Flocons d'avoine</button><button class="chip" data-v="ch">Graines de chia</button><button class="chip" data-v="li">Graines de lin</button><button class="chip" data-v="pc">Pain complet</button></div>
+        <h4>③ Ton fruit ou bon gras</h4><div class="chips" data-g="x"><button class="chip on" data-v="po">Pomme</button><button class="chip" data-v="my">Myrtilles</button><button class="chip" data-v="ba">Banane</button><button class="chip" data-v="ad">Avocat</button></div>
+        <div class="out" id="dOut" aria-live="polite"><span class="tm" id="dTm">5 min</span><div class="dj" id="dJ">Lundi</div><h3 id="dN">Le bol Pomme-Cannelle</h3><div class="tg" id="dT">Le classique du rituel</div><p class="pq" id="dP"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dolor: regímenes -->
+  <section class="s">
+    <div class="wrap narrow">
+      <div class="reveal"><span class="k">Fini les régimes</span><h2 style="margin-top:14px">Tu ne vas pas lutter <em>contre ta faim</em></h2><p class="l">Les régimes stricts demandent de résister. Le rituel fait l'inverse : il t'apprend à manger pour être rassasiée.</p></div>
+      <div class="vs reveal d1">
+        <div class="col no"><h3>Un régime strict</h3><ul><li>Tout peser, tout compter</li><li>Une liste d'interdits</li><li>Des produits spéciaux</li><li>Des repas à part pour toi</li><li>On recommence chaque lundi</li></ul></div>
+        <div class="col si"><h3>Le Rituel Satiété</h3><ul><li>Rien à peser ni à compter</li><li>25 desserts inclus</li><li>Des ingrédients du supermarché</li><li>Des repas pour toute la famille</li><li>Une case à cocher par jour</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Muestras reales -->
+  <section class="s alt">
+    <div class="wrap">
+      <div class="reveal c"><span class="k">Regarde à l'intérieur</span><h2 style="margin-top:14px">De vraies pages, <em>pas des promesses</em></h2></div>
+      <div class="peek reveal d1">
+        <figure><img src="assets/img/guide-regle.webp" alt="Page du guide : la règle des 3" width="560" height="793" loading="lazy"><figcaption>Partie 1 · la règle des 3</figcaption></figure>
+        <figure><img src="assets/img/guide-recette.webp" alt="Page du guide : le bol Pomme-Cannelle" width="560" height="793" loading="lazy"><figcaption>Partie 2 · une recette par jour</figcaption></figure>
+        <figure><img src="assets/img/guide-jours.webp" alt="Page du guide : le programme jour par jour" width="560" height="793" loading="lazy"><figcaption>Partie 3 · le programme jour par jour</figcaption></figure>
+        <figure class="phone"><img src="assets/img/espace.webp" alt="Ton espace en ligne avec la progression sur 21 jours" width="390" height="780" loading="lazy"></figure>
+      </div>
+      <p class="swipe">← fais glisser →</p>
+    </div>
+  </section>
+
+  <!-- Dolor: noche y pensamientos -->
+  <section class="s">
+    <div class="wrap">
+      <div class="reveal narrow" style="margin:0 auto 0 0"><span class="k">Le soir et le reste de la journée</span><h2 style="margin-top:14px">Moins de <em>bras de fer</em> avec la nourriture</h2></div>
+      <div class="duo">
+        <div class="card reveal"><img class="dimg" src="assets/img/photo-soir.webp" alt="Le soir, devant le placard" width="820" height="612" loading="lazy"><p class="q1">« Le soir, je craque en cachette. »</p><h3>La semaine 3 est pour toi</h3><p>Les envies du soir, le sommeil, un dessert prévu plutôt qu'un placard ouvert. Et 25 desserts gourmands pour ne jamais te priver.</p><span class="tag">Semaine 3 + Bonus 2</span></div>
+        <div class="card reveal d1"><p class="q1">« Je pense à manger toute la journée. »</p><h3>Une case par jour, pas plus</h3><p>Ton espace en ligne te donne l'action du jour. Tu coches, ta progression avance, et au jour 21 ton certificat t'attend.</p><span class="tag">Espace en ligne + Bonus 3</span></div>
+        <div class="card reveal d2"><img class="dimg" src="assets/img/photo-bocaux.webp" alt="Des bocaux préparés la veille" width="700" height="700" loading="lazy"><p class="q1">« Je n'ai pas le temps. »</p><h3>5 minutes, sans cuisson</h3><p>La plupart des bols se préparent en 5 minutes, et plusieurs se font la veille. Les listes de courses sont prêtes.</p><span class="tag">Partie 2 + listes de courses</span></div>
+        <div class="card reveal d3"><p class="q1">« J'ai faim même après un vrai repas. »</p><h3>L'assiette satiété</h3><p>Une règle simple pour composer le midi et le soir avec ce que tu as déjà dans le frigo.</p><span class="tag">Semaine 2</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios (rama demo-testimonios: personas ficticias, versión de presentación; main usa testimonios.js vacío) -->
+  <section class="s alt" id="temoignages">
+    <div class="wrap">
+      <div class="reveal c"><span class="k">Elles l'ont reçu</span><h2 style="margin-top:14px">Leurs <em>messages</em></h2>
+        <div class="avrow" id="avrow"></div></div>
+      <div class="dms" id="dms"></div>
+      <div class="tcards" id="tcards"></div>
+    </div>
+  </section>
+
+  <!-- Regalos (mockups 3D) -->
+  <section class="s gifts" id="cadeaux">
+    <div class="wrap">
+      <div class="reveal c"><span class="k">Offerts avec ton guide</span><h2 style="margin-top:14px">Trois cadeaux <em>pour aller plus loin</em></h2><p class="l">Chacun a son propre guide, en ligne et en PDF. Ils sont inclus, aujourd'hui.</p></div>
+      <div class="gifts-g">
+        <article class="gift reveal"><div class="stage" data-tilt><div class="halo"></div><div class="book "><img src="assets/img/b1-cover.webp" alt="" width="560" height="793" loading="lazy"><i class="pages"></i><i class="spine"></i><i class="back"></i><i class="gloss"></i></div><span class="ribbon">Offert</span></div><span class="gn">Cadeau 1</span><h3>20 boissons et smoothies rassasiants</h3><p>Pour les matins pressés et le creux de 16 h : des recettes qui calent vraiment, en 3 minutes.</p><div class="val">Valeur <s>9 €</s> <b>Offert</b></div></article>
+        <article class="gift reveal d1"><div class="stage" data-tilt><div class="halo"></div><div class="book "><img src="assets/img/b2-cover.webp" alt="" width="560" height="793" loading="lazy"><i class="pages"></i><i class="spine"></i><i class="back"></i><i class="gloss"></i></div><span class="ribbon">Offert</span></div><span class="gn">Cadeau 2</span><h3>25 desserts gourmands et légers</h3><p>Fondants, crèmes, crumbles… parce qu'on ne tient pas un rituel en se privant de dessert.</p><div class="val">Valeur <s>9 €</s> <b>Offert</b></div></article>
+        <article class="gift reveal d2"><div class="stage" data-tilt><div class="halo"></div><div class="tab"><img src="assets/img/espace.webp" alt="" width="390" height="780" loading="lazy"><i class="gloss"></i></div><div class="book sm"><img src="assets/img/b3-cover.webp" alt="" width="560" height="793" loading="lazy"><i class="pages"></i><i class="spine"></i><i class="back"></i><i class="gloss"></i></div><span class="ribbon">Offert</span></div><span class="gn">Cadeau 3</span><h3>Le carnet de suivi de 21 jours</h3><p>À imprimer ou à cocher dans ton espace : ta faim, ton énergie, ton sommeil. Ta progression sous les yeux.</p><div class="val">Valeur <s>7 €</s> <b>Offert</b></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oferta -->
+  <section class="s" id="prix">
+    <div class="wrap narrow">
+      <div class="reveal c"><span class="k">Accès immédiat</span><h2 style="margin-top:14px"><span data-nom>Ton</span> rituel <em>commence demain matin</em></h2></div>
+      <div class="offer reveal d1">
+        <div class="offer-in">
+          <div class="bundle" data-tilt aria-hidden="true">
+            <div class="bglow"></div><div class="floor"></div>
+            <div class="bphone"><img src="assets/img/espace.webp" alt="" width="390" height="780" loading="lazy"><i class="gloss"></i></div>
+            <div class="book bb1"><img src="assets/img/b1-cover.webp" alt="" width="560" height="793" loading="lazy"><i class="pages"></i><i class="spine"></i><i class="back"></i><i class="gloss"></i></div><div class="book bb2"><img src="assets/img/b2-cover.webp" alt="" width="560" height="793" loading="lazy"><i class="pages"></i><i class="spine"></i><i class="back"></i><i class="gloss"></i></div><div class="book bb3"><img src="assets/img/b3-cover.webp" alt="" width="560" height="793" loading="lazy"><i class="pages"></i><i class="spine"></i><i class="back"></i><i class="gloss"></i></div><div class="book bmain"><img src="assets/img/guide-cover.webp" alt="" width="560" height="793" loading="lazy"><i class="pages"></i><i class="spine"></i><i class="back"></i><i class="gloss"></i></div>
+          </div>
+          <span class="badge">Tout ce que tu reçois aujourd'hui</span>
+          <h3>Le Rituel Satiété · 21 jours</h3>
+          <ul class="stack"><li class="reveal"><img src="assets/img/guide-cover.webp" alt="" loading="lazy"><div>Le guide principal<small>Comprendre la faim · 7 mélanges · 21 jours · 3 listes de courses</small></div><span class="vv"><s>27 €</s><em>Inclus</em></span></li><li class="reveal"><img src="assets/img/b1-cover.webp" alt="" loading="lazy"><div>Cadeau 1 · 20 boissons et smoothies<small>Pour les matins pressés et le goûter</small></div><span class="vv"><s>9 €</s><em>Inclus</em></span></li><li class="reveal"><img src="assets/img/b2-cover.webp" alt="" loading="lazy"><div>Cadeau 2 · 25 desserts légers<small>Parce qu'on ne tient pas en se privant</small></div><span class="vv"><s>9 €</s><em>Inclus</em></span></li><li class="reveal"><img src="assets/img/b3-cover.webp" alt="" loading="lazy"><div>Cadeau 3 · Carnet de suivi<small>Faim, énergie, sommeil, jour par jour</small></div><span class="vv"><s>7 €</s><em>Inclus</em></span></li><li class="reveal"><span class="ic">📱</span><div>Ton espace en ligne + tous les PDF<small>Progression, certificat, accès à vie</small></div><span class="vv"><s>12 €</s><em>Inclus</em></span></li></ul>
+          <div class="tot"><span>Valeur totale</span><s><span data-count="64">64</span> €</s></div>
+          <div class="pr"><div class="today">Aujourd'hui, tout compris</div><div class="big" data-prix>17 €</div><div class="once">Une seule fois. Pas d'abonnement.</div>
+            <a class="btn w" data-checkout href="#">Je commence mon rituel →</a>
+            <div class="pay"><span>Carte bancaire</span><span>Apple Pay</span><span>Google Pay</span></div>
+            <div class="secure">🔒 Paiement sécurisé · accès immédiat, envoyé aussi par e-mail</div>
+          </div>
+          <div class="gar"><div class="seal"><span data-garantie>30</span><small>JOURS</small></div><div><h4>Satisfaite ou remboursée</h4><p>Si le guide ne te plaît pas, écris-nous dans les <span data-garantie>30</span> jours et on te rembourse, sans justification.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Para quién -->
+  <section class="s alt">
+    <div class="wrap narrow">
+      <div class="reveal"><span class="k">Soyons honnêtes</span><h2 style="margin-top:14px">Pour qui <em>c'est fait</em></h2></div>
+      <div class="two">
+        <div class="card yes reveal"><h3>C'est pour toi si…</h3><ul><li>tu as faim une heure après le petit-déjeuner et tu surveilles l'horloge</li><li>tu craques le soir, seule dans la cuisine, et tu t'en veux ensuite</li><li>tu as tout essayé et tu commences à croire que le problème, c'est toi</li><li>tu veux arrêter de penser à manger toute la journée, sans rien peser ni compter</li></ul></div>
+        <div class="card no reveal d1"><h3>Ce n'est pas pour toi si…</h3><ul><li>tu cherches une solution miracle sans rien changer</li><li>tu veux un médicament ou un complément</li><li>tu suis un régime prescrit par un médecin (parle-lui d'abord)</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objeciones (chat) -->
+  <section class="s">
+    <div class="wrap narrow">
+      <div class="reveal"><span class="k">Tu te poses sûrement la question</span><h2 style="margin-top:14px">On te <em>répond</em></h2></div>
+      <div class="chat">
+        <div class="me reveal">J'ai déjà tout essayé. Pourquoi ça marcherait cette fois ?</div>
+        <div class="rs reveal"><b>Le Rituel</b>Parce qu'il n'y a rien à tenir de force. Tu changes d'abord un seul repas, le petit-déjeuner, et tu ajoutes une petite action par jour. Si ça ne te convient pas, tu as 30 jours pour être remboursée.</div>
+        <div class="me reveal">Je n'ai vraiment pas le temps le matin.</div>
+        <div class="rs reveal"><b>Le Rituel</b>La plupart des bols se font en 5 minutes, et l'overnight se prépare la veille. Le test adapte ton point de départ à ton temps.</div>
+        <div class="me reveal">Il faut acheter des produits spéciaux ?</div>
+        <div class="rs reveal"><b>Le Rituel</b>Non. Fromage blanc, yaourt, flocons d'avoine, fruits, œufs… Tout se trouve au supermarché, et chaque semaine a sa liste de courses.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="s alt">
+    <div class="wrap narrow">
+      <div class="reveal"><h2>Questions <em>fréquentes</em></h2></div>
+      <div style="margin-top:20px">
+        <details><summary>C'est un régime ?</summary><p>Non. Il n'y a rien à peser ni à compter. Le guide t'apprend à composer un petit-déjeuner et des repas qui rassasient, et propose une petite habitude par jour.</p></details>
+        <details><summary>C'est un médicament ou un complément ?</summary><p>Non. C'est un guide d'alimentation et d'habitudes, avec des recettes. Il ne remplace pas un avis médical ni un traitement.</p></details>
+        <details><summary>Comment je reçois le guide ?</summary><p>Juste après le paiement, tu arrives sur ta page d'accès : l'espace en ligne s'ouvre sur ton téléphone et chaque PDF se télécharge.</p></details>
+        <details><summary>Je peux le faire en famille ?</summary><p>Oui. Les repas de la semaine 2 sont pensés pour toute la table, pas pour une personne au régime.</p></details>
+        <details><summary>Et si ça ne me plaît pas ?</summary><p>Tu as <span data-garantie>30</span> jours pour demander le remboursement, sans justification.</p></details>
+      </div>
+      <p class="warn" style="margin-top:24px">Ce guide propose des idées de repas et d'habitudes. Il ne remplace pas l'avis d'un médecin ou d'un diététicien. Si tu suis un traitement, es enceinte ou as une condition de santé, demande conseil à un professionnel avant de changer ton alimentation.</p>
+      <div class="c" style="margin-top:28px"><a class="btn" data-checkout href="#">Je commence mon rituel →</a></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Le Rituel Satiété<span data-contact-line> · Contact : <span data-contact></span></span></p>
+    <p style="margin-top:6px">Ce site n'est pas affilié à Meta ni à Facebook. Chaque personne est différente.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><button class="btn" id="stickyBtn" data-start>Je fais le test gratuit →</button></div>
+
+<script src="assets/app.js"></script>
+<script src="assets/offers.js"></script>
+</body>
+</html>

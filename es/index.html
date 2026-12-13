@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reto Firme 28 · 28 días para ponerte firme en casa</title>
+<meta name="description" content="Reto de 28 días para mujeres, en casa: 25 minutos al día, sin pesas ni gimnasio, en tu nivel y con temporizador por voz. Pago único, sin suscripción.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23ff5a3c%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%23150b17%22 font-family=%22sans-serif%22%3E28%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#150b17">
+<meta property="og:title" content="Reto Firme 28 · en casa, 25 minutos al día">
+<meta property="og:image" content="img/app-inicio.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preload" as="image" href="img/f-hero.webp">
+<script src="assets/config.js"></script>
+<script src="assets/testimonios.js"></script>
+<style>
+/* ===== Dirección de arte "Brasa de salón": oscuro ciruela tintado + un acento coral vivo ===== */
+:root{
+ --bg:#150b17;--bg2:#1b0f1e;--card:#221427;--card2:#2c1a32;--line:rgba(255,178,160,.12);--line2:rgba(255,178,160,.22);
+ --tx:#fbf1ee;--tx2:#cdb3bd;--tx3:#9a8190;
+ --ac:#ff5a3c;--ac2:#ff8a5b;--acTx:#1a0a0c;--berry:#c2185b;--ok:#6fe0a8;
+ --r1:28px;--r2:20px;--r3:14px;
+ --ease:cubic-bezier(.16,1,.3,1);
+ --sh:0 1px 0 rgba(255,255,255,.05) inset,0 30px 60px -30px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.grain{position:relative;isolation:isolate}
+.grain:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+section{padding:112px 0;position:relative}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ac2)}
+.kick:before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.h2{font-size:clamp(38px,6.2vw,74px);margin:16px 0 18px}
+.h2 em,.h1 em{font-style:normal;background:linear-gradient(95deg,var(--ac) 10%,var(--ac2) 60%,#ffc2a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(17px,1.8vw,20px);color:var(--tx2);max-width:640px}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:16px 30px;border-radius:999px;font-weight:800;font-size:18px;color:var(--acTx);background:linear-gradient(135deg,var(--ac2),var(--ac));box-shadow:0 18px 40px -14px rgba(255,90,60,.75),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .2s var(--ease),box-shadow .2s var(--ease);cursor:pointer;border:0;font-family:inherit}
+.btn:hover{transform:translateY(-2px) scale(1.01);box-shadow:0 24px 46px -14px rgba(255,90,60,.9),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.ghost:focus-visible,summary:focus-visible{outline:3px solid #ffc2a8;outline-offset:3px}
+.btn .p{opacity:.75;font-weight:700}
+.btn.full{width:100%}
+.ghost{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 22px;border-radius:999px;font-weight:700;color:var(--tx);box-shadow:0 0 0 1px var(--line2) inset;background:rgba(255,255,255,.03);transition:background .2s}
+.ghost:hover{background:rgba(255,255,255,.07)}
+.micro{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px;color:var(--tx2);font-weight:600}
+.micro span{display:inline-flex;align-items:center;gap:6px}.micro svg{width:16px;height:16px;color:var(--ok)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--sh)}
+
+/* reveal: solo transform/opacity */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important;scroll-behavior:auto!important}}
+
+/* ===== cinta ===== */
+.cinta{position:relative;z-index:5;text-align:center;font-size:13.5px;font-weight:700;letter-spacing:.02em;padding:10px 14px;color:var(--tx2);background:#0f0811;border-bottom:1px solid var(--line)}
+.cinta b{color:var(--tx)}.cinta i{font-style:normal;color:var(--ac2);margin:0 6px}
+
+/* ===== HERO ===== */
+.hero{padding:46px 0 90px;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:-20% -10% auto auto;width:780px;height:780px;z-index:-2;background:radial-gradient(closest-side,rgba(255,90,60,.42),rgba(194,24,91,.22) 55%,transparent 72%);filter:blur(30px);animation:latido 9s var(--ease) infinite alternate}
+.hero .aur2{position:absolute;left:-220px;bottom:-260px;width:620px;height:620px;z-index:-2;background:radial-gradient(closest-side,rgba(194,24,91,.35),transparent 70%);filter:blur(30px)}
+@keyframes latido{to{transform:translate(-40px,30px) scale(1.08);opacity:.85}}
+.hero .g{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line2);font-size:13.5px;font-weight:700;color:var(--tx)}
+.pill b{display:inline-grid;place-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--ac);color:var(--acTx);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.h1{font-size:clamp(46px,7.6vw,100px);margin:20px 0 20px}
+.h1 .tach{position:relative;white-space:nowrap}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--tx2);max-width:560px}
+.lead b{color:var(--tx)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+
+/* escena del hero: móvil + abanico de PDF */
+.escena{position:relative;height:620px}
+.pdfs{position:absolute;inset:0}
+.pdfs img{position:absolute;width:210px;border-radius:12px;box-shadow:0 30px 60px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.06)}
+.pdfs .p1{left:0;top:70px;transform:rotate(-11deg)}
+.pdfs .p2{right:0;top:40px;transform:rotate(9deg)}
+.pdfs .p3{left:12%;bottom:10px;transform:rotate(-4deg);width:180px}
+.movil{position:absolute;left:50%;top:10px;width:280px;margin-left:-140px;z-index:3;border-radius:44px;padding:9px;background:linear-gradient(160deg,#3b2440,#120913);box-shadow:0 50px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1),0 0 80px -10px rgba(255,90,60,.35);animation:flota 7s ease-in-out infinite}
+.movil img{border-radius:36px;width:100%}
+@keyframes flota{50%{transform:translateY(-10px)}}
+.chip{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:16px;font-weight:800;font-size:14px;background:rgba(34,20,39,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line2);box-shadow:0 20px 40px -18px rgba(0,0,0,.8)}
+.chip .ico{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--acTx)}
+.chip small{display:block;font-size:12px;font-weight:600;color:var(--tx2)}
+.chip.c1{right:-10px;top:60px}.chip.c2{left:150px;bottom:160px;top:auto}.chip.c3{right:-10px;bottom:70px}
+.onda{display:flex;gap:3px;align-items:center;height:18px}
+.onda i{width:3px;border-radius:3px;background:var(--ac2);height:6px;animation:onda 1s ease-in-out infinite}
+.onda i:nth-child(2){animation-delay:.15s}.onda i:nth-child(3){animation-delay:.3s}.onda i:nth-child(4){animation-delay:.45s}.onda i:nth-child(5){animation-delay:.6s}
+@keyframes onda{50%{transform:scaleY(2.6)}}
+
+/* ===== contadores reales ===== */
+.cifras{border-block:1px solid var(--line);background:#120914;padding:0}
+.cifras .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.cif{padding:26px 14px;text-align:center;border-left:1px solid var(--line)}
+.cif:first-child{border-left:0}
+.cif b{display:block;font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(34px,4vw,48px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cif span{font-size:13.5px;color:var(--tx2);font-weight:600}
+
+/* ===== testimonios DM (solo si hay datos reales) ===== */
+.dms{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 16px;margin:28px -20px 0;scrollbar-width:none}
+.dms::-webkit-scrollbar{display:none}
+.dm{flex:none;width:min(86%,360px);scroll-snap-align:start;border-radius:26px;background:#1c1c1e;border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.dm .cab{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.dm .av{width:42px;height:42px;border-radius:50%;padding:2.5px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#feda75)}
+.dm .av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#1c1c1e;font-weight:800}
+.dm .cab b{display:block;font-size:15px}.dm .cab small{color:rgba(255,255,255,.55);font-size:12.5px}
+.dm .ms{display:flex;flex-direction:column;gap:4px;padding:14px}
+.dm .m{align-self:flex-start;max-width:86%;background:#3a3a3c;padding:9px 14px;border-radius:20px;font-size:15px;line-height:1.4;position:relative}
+.dm .m.r:after{content:attr(data-r);position:absolute;right:-6px;bottom:-12px;background:#2c2c2e;border:2px solid #1c1c1e;border-radius:99px;padding:0 5px;font-size:13px}
+.dm .pie{font-size:11.5px;color:rgba(255,255,255,.45);padding:10px 16px;border-top:1px solid rgba(255,255,255,.07)}
+
+/* testimonios v2: chats genéricos + tarjetas con foto */
+.tst-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.avs{display:flex;align-items:center;gap:14px;padding-bottom:22px}
+.avs .fila{display:flex}
+.avs .fila img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);margin-left:-12px}
+.avs .fila img:first-child{margin-left:0}
+.avs .est{color:#ffc061;letter-spacing:2px;font-size:15px;line-height:1}
+.avs small{display:block;color:var(--tx2);font-size:13px;font-weight:600}
+.chats{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 18px;margin:18px -20px 0;scrollbar-width:none}
+.chats::-webkit-scrollbar{display:none}
+.chat{flex:none;width:min(84%,340px);scroll-snap-align:start;border-radius:30px;background:#0f0a11;border:1px solid rgba(255,255,255,.09);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);display:flex;flex-direction:column}
+.chat .bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1a1220;border-bottom:1px solid rgba(255,255,255,.06)}
+.chat .bar svg{width:18px;height:18px;color:var(--tx2)}
+.chat .bar img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.chat .bar b{display:block;font-size:15px;line-height:1.2}
+.chat .bar small{font-size:12px;color:var(--ok)}
+.chat .bar small.off{color:var(--tx3)}
+.chat .cuerpo{flex:1;display:flex;flex-direction:column;gap:5px;padding:14px 12px 16px;background:radial-gradient(120% 60% at 50% 0%,rgba(255,90,60,.06),transparent 60%),#120c14}
+.chat .dia{align-self:center;font-size:11px;font-weight:700;color:var(--tx3);background:rgba(255,255,255,.05);padding:3px 10px;border-radius:99px;margin-bottom:4px}
+.bb{position:relative;max-width:84%;padding:8px 12px 18px;border-radius:16px;font-size:14.5px;line-height:1.4;word-wrap:break-word}
+.bb .h{position:absolute;right:10px;bottom:4px;font-size:10.5px;color:rgba(255,255,255,.5);display:flex;gap:3px;align-items:center}
+.bb .h svg{width:15px;height:11px}
+.bb.ella{align-self:flex-start;background:#2a2030;border-top-left-radius:5px}
+.bb.yo{align-self:flex-end;background:linear-gradient(135deg,#ff7a55,#ff5a3c);color:#1a0a0c;border-top-right-radius:5px}
+.bb.yo .h{color:rgba(26,10,12,.6)}
+.bb.yo .h svg{color:#1a0a0c}
+.bb .re{position:absolute;left:10px;bottom:-12px;background:#2a2030;border:2px solid #120c14;border-radius:99px;padding:0 5px;font-size:12px;line-height:1.5}
+.bb.r{margin-bottom:10px}
+.bb.bimg{padding:4px 4px 4px;width:72%}
+.bb.bimg img{border-radius:12px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.bb.bimg .h{right:12px;bottom:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.bb.audio{display:flex;align-items:center;gap:10px;width:84%;padding:10px 12px 20px}
+.bb.audio .play{width:34px;height:34px;border-radius:50%;background:var(--ac);color:#1a0a0c;display:grid;place-items:center;flex:none}
+.bb.audio .play svg{width:14px;height:14px}
+.bb.audio .wave{flex:1;display:flex;align-items:center;gap:2px;height:28px}
+.bb.audio .wave i{flex:1;border-radius:2px;background:rgba(255,255,255,.45)}
+.bb.audio .wave i.p{background:var(--ac2)}
+.bb.audio .dur{position:absolute;left:56px;bottom:4px;font-size:10.5px;color:rgba(255,255,255,.5)}
+.bb.audio img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.desliza{text-align:center;font-size:13px;color:var(--tx3);margin-top:4px}
+@media(min-width:1100px){.desliza{display:none}}
+.tarjs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;align-items:start}
+.tarj{padding:22px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--sh)}
+.tarj .tesc{border-radius:14px;overflow:hidden;aspect-ratio:4/3;margin:-8px -8px 0}
+.tarj .tesc img{width:100%;height:100%;object-fit:cover}
+.tarj .est{color:#ffc061;letter-spacing:3px;font-size:16px}
+.tarj p{font-size:15.5px;color:var(--tx);line-height:1.55}
+.tarj .quien{display:flex;align-items:center;gap:12px;padding-top:4px}
+.tarj .quien img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.tarj .quien b{display:block;font-size:15px}
+.tarj .quien small{font-size:12.5px;color:var(--tx2)}
+.tarj .ok{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.tarj .ok svg{width:14px;height:14px}
+.muestra{margin-top:22px;text-align:center;font-size:12px;color:var(--tx3);letter-spacing:.02em}
+@media(max-width:920px){.tarjs{grid-template-columns:1fr}.avs{padding-bottom:0}}
+
+/* ===== dolores (escalera) ===== */
+.dolores{display:grid;gap:16px;margin-top:44px}
+.dolor{display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden}
+.dolor .yo{padding:26px;border-right:1px solid var(--line);position:relative}
+.dolor .yo small,.dolor .sol small{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3);margin-bottom:12px}
+.burbuja{display:inline-block;background:#2f2034;border:1px solid var(--line2);padding:12px 16px;border-radius:20px 20px 20px 6px;font-size:18px;font-weight:600;line-height:1.4;color:var(--tx)}
+.burbuja+.burbuja{margin-top:6px}
+.dolor .sol{padding:26px;background:linear-gradient(135deg,rgba(255,90,60,.10),transparent 70%)}
+.dolor .sol small{color:var(--ac2)}
+.dolor .sol h3{font-size:24px;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px}
+.dolor .sol p{color:var(--tx2);font-size:16px}
+.dolor .n{position:absolute;right:20px;top:18px;font-family:'Bricolage Grotesque';font-weight:800;font-size:46px;color:rgba(255,178,160,.12);line-height:1}
+
+/* ===== no es un PDF + demo ===== */
+.app,.mama,.incl{overflow:hidden}
+.app .g{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.trio{position:relative;height:560px}
+.trio .t{position:absolute;width:230px;border-radius:38px;padding:8px;background:linear-gradient(160deg,#3b2440,#120913);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.09)}
+.trio .t img{border-radius:31px}
+.trio .t1{left:0;top:60px;transform:rotate(-7deg)}
+.trio .t2{left:50%;margin-left:-115px;top:0;z-index:2}
+.trio .t3{right:0;top:60px;transform:rotate(7deg)}
+.demo{margin-top:30px;padding:24px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;position:relative;overflow:hidden}
+.anillo{position:relative;width:132px;height:132px}
+.anillo svg{width:132px;height:132px;transform:rotate(-90deg)}
+.anillo circle{fill:none;stroke-width:9}
+.anillo .bgc{stroke:rgba(255,255,255,.08)}
+.anillo .fg{stroke:url(#gr);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.anillo .num{position:absolute;inset:0;display:grid;place-items:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:44px;font-variant-numeric:tabular-nums}
+.demo h3{font-size:26px;letter-spacing:-.02em;line-height:1.05}
+.demo .est{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac2)}
+.demo .sig{color:var(--tx2);font-size:15px;margin:6px 0 14px}
+.demo .btn{min-height:50px;padding:12px 22px;font-size:16px}
+.demo .nota{grid-column:1/-1;font-size:13px;color:var(--tx3)}
+.puntos{list-style:none;display:grid;gap:14px;margin-top:26px}
+.puntos li{display:flex;gap:14px;align-items:flex-start;font-size:17px;color:var(--tx2)}
+.puntos li b{color:var(--tx)}
+.puntos .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(255,90,60,.12);color:var(--ac2);border:1px solid var(--line2);flex:none}
+
+/* ===== escenario ===== */
+.esc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.esc .card{padding:22px;position:relative}
+.esc .h{font-family:'Bricolage Grotesque';font-weight:800;font-size:30px;letter-spacing:-.02em;color:var(--ac2)}
+.esc h3{font-size:20px;letter-spacing:-.01em;line-height:1.15;margin:8px 0 6px}
+.esc p{font-size:15px;color:var(--tx2)}
+.aviso{display:inline-block;margin-top:18px;font-size:13px;color:var(--tx3);border:1px dashed var(--line2);border-radius:99px;padding:6px 12px}
+
+/* ===== plan 4 semanas ===== */
+.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;align-items:end}
+.sem{padding:22px;border-radius:var(--r2);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.sem:nth-child(1){min-height:220px;background:linear-gradient(180deg,#2a1830,#1e1123)}
+.sem:nth-child(2){min-height:270px;background:linear-gradient(180deg,#3a1a38,#24122a)}
+.sem:nth-child(3){min-height:320px;background:linear-gradient(180deg,#5a1c3e,#2c1430)}
+.sem:nth-child(4){min-height:370px;background:linear-gradient(180deg,var(--ac),#8a1a4a);color:#fff;border-color:transparent;box-shadow:0 30px 70px -30px rgba(255,90,60,.6)}
+.sem small{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.sem h3{font-size:30px;margin:6px 0 8px}
+.sem p{font-size:15px;opacity:.85}
+.sem .tm{margin-top:12px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.25);align-self:flex-start}
+.material{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.material span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-weight:600;font-size:15px}
+
+/* ===== qué incluye (apilado + acordeón) ===== */
+.incl .g{display:grid;grid-template-columns:.95fr 1.05fr;gap:50px;align-items:center}
+.abanico{position:relative;height:470px}
+.abanico img{position:absolute;width:190px;border-radius:12px;box-shadow:0 30px 60px -22px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.07);transition:transform .45s var(--ease)}
+.abanico .a1{left:2%;top:70px;transform:rotate(-14deg)}
+.abanico .a2{left:20%;top:30px;transform:rotate(-6deg)}
+.abanico .a3{left:50%;margin-left:-100px;top:0;width:200px;z-index:3}
+.abanico .a4{right:20%;top:30px;transform:rotate(6deg);z-index:2}
+.abanico .a5{right:2%;top:70px;transform:rotate(14deg);z-index:1}
+.abanico:hover .a1{transform:rotate(-18deg) translateX(-14px)}.abanico:hover .a5{transform:rotate(18deg) translateX(14px)}
+.abanico .sello{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:5;white-space:nowrap}
+.acc{display:grid;gap:10px;margin-top:26px}
+.acc details{border-radius:18px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);overflow:hidden}
+.acc summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;font-weight:800;font-size:17px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(255,90,60,.12);color:var(--ac2);flex:none}
+.acc summary .tg{margin-left:auto;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(111,224,168,.12);color:var(--ok);white-space:nowrap}
+.acc summary .tg.rg{background:rgba(255,138,91,.14);color:var(--ac2)}
+.acc summary .tg.op{background:rgba(255,255,255,.06);color:var(--tx2)}
+.acc summary:after{content:"+";font-size:22px;color:var(--tx3);margin-left:6px;transition:transform .25s var(--ease)}
+.acc details[open] summary:after{transform:rotate(45deg)}
+.acc details p,.acc details ul{padding:0 18px 18px 72px;color:var(--tx2);font-size:15.5px}
+.acc details ul{list-style:none;display:grid;gap:6px}
+.acc details li:before{content:"→ ";color:var(--ac2)}
+
+/* ===== mamá ===== */
+.mama{background:radial-gradient(70% 60% at 0% 50%,rgba(194,24,91,.22),transparent 70%),var(--bg2);border-block:1px solid var(--line)}
+.mama .g{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.lista{list-style:none;display:grid;gap:12px;margin-top:22px}
+.lista li{display:flex;gap:12px;align-items:flex-start;font-size:17px;color:var(--tx2)}
+.lista li svg{color:var(--ok);margin-top:3px}
+.lista li b{color:var(--tx)}
+
+/* ===== comparativa ===== */
+.vs{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;margin-top:44px}
+.vs .col{padding:26px}
+.vs .col h3{font-size:24px;margin-bottom:16px;letter-spacing:-.02em}
+.vs .col ul{list-style:none;display:grid;gap:12px}
+.vs .col li{display:flex;gap:10px;font-size:15.5px;color:var(--tx2);align-items:flex-start}
+.vs .col li svg{margin-top:3px}
+.vs .yo{border:1.5px solid rgba(255,90,60,.55);background:linear-gradient(180deg,rgba(255,90,60,.14),var(--card) 60%);position:relative}
+.vs .yo li{color:var(--tx)}
+.vs .yo li svg{color:var(--ok)}
+.vs .no li svg{color:#ff7a8a}
+.vs .badge{position:absolute;top:-13px;left:22px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--ac);color:var(--acTx);padding:5px 11px;border-radius:99px}
+
+/* ===== lo que vas a notar ===== */
+.notar{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;text-align:left}
+.notar .card{padding:24px}
+.notar small{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac2)}
+.notar h3{font-size:24px;margin:8px 0 6px;letter-spacing:-.02em}
+.notar p{color:var(--tx2);font-size:15.5px}
+
+/* ===== OFERTA ===== */
+.oferta-s{background:radial-gradient(60% 50% at 50% 0%,rgba(255,90,60,.28),transparent 70%),var(--bg)}
+.oferta{position:relative;max-width:600px;margin:40px auto 0;border-radius:32px;padding:2px;background:var(--line2);overflow:hidden}
+.oferta:before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 70%,var(--ac2) 80%,var(--ac) 88%,transparent 96%);animation:giro 5s linear infinite}
+@keyframes giro{to{transform:rotate(1turn)}}
+.oferta .in{position:relative;border-radius:30px;background:linear-gradient(180deg,#2a1830,#1b0f1e);padding:32px;text-align:left}
+.oferta .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.oferta h3{font-size:28px;letter-spacing:-.02em}
+.oferta .tag{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:99px;background:rgba(111,224,168,.12);color:var(--ok)}
+.pila{list-style:none;margin:22px 0;display:grid;gap:0;border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.pila li{display:flex;align-items:center;gap:12px;padding:13px 16px;font-size:15.5px;border-top:1px solid var(--line);background:rgba(255,255,255,.015)}
+.pila li:first-child{border-top:0}
+.pila li svg{color:var(--ok)}
+.pila li em{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);white-space:nowrap}
+.pila li em.rg{color:var(--ac2)}
+.precio{display:flex;align-items:flex-end;gap:14px;margin:6px 0 18px;flex-wrap:wrap}
+.precio b{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(64px,9vw,88px);line-height:.9;letter-spacing:-.04em;white-space:nowrap}
+.precio>span{font-weight:700;color:var(--tx2);font-size:15px;line-height:1.35;padding-bottom:6px}
+.oferta .seg{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--tx2);font-weight:600}
+.oferta .seg span{display:inline-flex;align-items:center;gap:6px}.oferta .seg svg{width:16px;height:16px;color:var(--ok)}
+.gar{display:flex;gap:16px;align-items:center;margin-top:22px;padding:18px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.gar .sel{flex:none;position:relative;width:76px;height:76px;display:grid;place-items:center}
+.gar .sel svg{position:absolute;inset:0;width:76px;height:76px;animation:giro 18s linear infinite}
+.gar .sel b{font-family:'Bricolage Grotesque';font-size:30px;line-height:1}
+.gar p{font-size:15px;color:var(--tx2)}.gar p b{color:var(--tx)}
+
+/* ===== objeciones + faq ===== */
+.obj{max-width:820px;margin:0 auto;padding:30px}
+.obj h3{font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.obj ul{list-style:none;display:grid;gap:14px;margin-top:18px}
+.obj li{font-size:16px;color:var(--tx2);padding-left:16px;border-left:2px solid rgba(255,90,60,.5)}
+.obj li b{color:var(--tx)}
+.faq{max-width:820px;margin:34px auto 0;display:grid;gap:10px}
+.faq details{border-radius:18px;background:var(--card);border:1px solid var(--line);padding:0 20px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:18px 0;font-weight:800;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--ac2);font-size:24px;line-height:1;transition:transform .25s var(--ease)}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{padding-bottom:18px;color:var(--tx2);font-size:16px}
+
+.final{padding:120px 0 130px;overflow:hidden}
+.final:after{content:"";position:absolute;left:50%;top:40%;width:700px;height:500px;margin-left:-350px;z-index:-1;background:radial-gradient(closest-side,rgba(255,90,60,.35),transparent 70%);filter:blur(20px)}
+footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;border-top:1px solid var(--line)}
+
+/* ===== CTA fijo móvil ===== */
+.fijo{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(21,11,23,.92) 35%);transform:translateY(110%);opacity:0;transition:transform .35s var(--ease),opacity .35s var(--ease);display:none}
+.fijo.on{transform:none;opacity:1}
+.fijo .btn{width:100%;min-height:56px}
+
+/* ===== ventana al salir ===== */
+.salida{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(10,5,12,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.salida.on{opacity:1;pointer-events:auto}
+.salida .box{max-width:440px;width:100%;padding:30px;text-align:center;transform:translateY(16px) scale(.98);transition:transform .35s var(--ease)}
+.salida.on .box{transform:none}
+.salida h3{font-size:32px;margin:12px 0 10px}
+.salida p{color:var(--tx2);margin-bottom:20px}
+.salida .x{position:absolute;right:14px;top:12px;background:none;border:0;color:var(--tx3);font-size:26px;cursor:pointer;width:44px;height:44px}
+
+/* ===== checkout + bumps + downsell ===== */
+.spin{display:inline-block;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(26,10,12,.25);border-top-color:var(--acTx);animation:gira .7s linear infinite;vertical-align:-3px;margin-right:10px}@keyframes gira{to{transform:rotate(360deg)}}
+.capa{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,5,12,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.capa.on{opacity:1;pointer-events:auto}
+.hoja{position:relative;width:100%;max-width:580px;max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;border-radius:28px;background:linear-gradient(180deg,#2a1830,#1a0e1d);border:1px solid var(--line2);box-shadow:0 40px 100px -30px rgba(0,0,0,.9);padding:26px;transform:translateY(24px) scale(.98);transition:transform .4s var(--ease)}
+.capa.on .hoja{transform:none}
+.hoja .x{position:absolute;right:12px;top:10px;width:44px;height:44px;border:0;background:none;color:var(--tx3);font-size:28px;cursor:pointer;border-radius:12px}
+.hoja .x:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.hoja h3{font-size:26px;letter-spacing:-.02em}
+.pasos-co{display:flex;gap:6px;margin:10px 0 18px}
+.pasos-co i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.1)}.pasos-co i.on{background:linear-gradient(90deg,var(--ac2),var(--ac))}
+.item-p{display:flex;gap:16px;align-items:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.item-p .tx{flex:1;min-width:0}.item-p b{display:block;font-size:16px}.item-p small{display:block;color:var(--tx2);font-size:13px;line-height:1.4}
+.item-p .pr{text-align:right;font-weight:800;font-size:18px;white-space:nowrap}.item-p .pr s{display:block;font-size:13px;color:var(--tx3);font-weight:600}
+.mini{--w:58px;--h:82px;--d:10px;flex:none}
+.mini:before,.mini:after{display:none}
+.solo{margin:20px 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac2)}
+.bump{display:flex;gap:14px;align-items:flex-start;padding:14px;margin-top:10px;border-radius:18px;border:1.5px dashed rgba(255,138,91,.45);background:rgba(255,138,91,.04);cursor:pointer;transition:background .25s,border-color .25s,box-shadow .25s;position:relative}
+.bump:hover{background:rgba(255,138,91,.08)}
+.bump input{position:absolute;opacity:0;width:1px;height:1px}
+.bump .ck{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid rgba(255,138,91,.7);display:grid;place-items:center;margin-top:28px;transition:background .2s,transform .2s}
+.bump .ck svg{width:16px;height:16px;color:var(--acTx);opacity:0;transform:scale(.4);transition:all .2s var(--ease)}
+.bump input:checked~.ck{background:linear-gradient(135deg,var(--ac2),var(--ac));border-color:transparent}
+.bump input:checked~.ck svg{opacity:1;transform:none}
+.bump:has(input:checked){border-style:solid;border-color:rgba(255,90,60,.8);background:rgba(255,90,60,.1);box-shadow:0 0 0 4px rgba(255,90,60,.12)}
+.bump input:focus-visible~.ck{outline:3px solid #ffc2a8;outline-offset:2px}
+.bump .tx{flex:1;min-width:0}
+.bump b{display:block;font-size:15.5px;line-height:1.25}
+.bump ul{list-style:none;margin:6px 0 0;display:grid;gap:3px}
+.bump li{font-size:13px;color:var(--tx2);line-height:1.35}.bump li:before{content:"✓ ";color:var(--ok);font-weight:800}
+.bump .pr{margin-top:8px;font-size:14px;font-weight:800;color:var(--ac2)}.bump .pr s{color:var(--tx3);font-weight:600;margin-right:6px}
+.co-tot{display:flex;justify-content:space-between;align-items:center;margin:20px 0 14px;padding-top:16px;border-top:1px solid var(--line);font-weight:700}
+.co-tot b{font-family:'Bricolage Grotesque';font-size:36px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:inline-block;transition:transform .25s var(--ease)}
+.co-tot b.pulso{transform:scale(1.12);color:var(--ac2)}
+.co-sellos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:12px;font-size:12.5px;color:var(--tx2);font-weight:600}
+.co-sellos span{display:inline-flex;align-items:center;gap:5px}.co-sellos svg{width:15px;height:15px;color:var(--ok)}
+@media(max-width:560px){.capa{align-items:flex-end;padding:0}.hoja{border-radius:26px 26px 0 0;max-height:92dvh;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}.capa.on .hoja{transform:none}.hoja{transform:translateY(100%)}}
+/* downsell */
+.down{max-width:460px;text-align:center}
+.down .lb-c{display:flex;justify-content:center;margin:12px 0 18px}
+.down h3{font-size:32px;line-height:1.02;margin-top:8px}
+.down p{color:var(--tx2);margin-top:10px}
+.down .precios{display:flex;justify-content:center;align-items:baseline;gap:14px;margin:16px 0 4px}
+.down .precios s{font-size:24px;color:var(--tx3);text-decoration-color:var(--ac);text-decoration-thickness:3px}
+.down .precios b{font-family:'Bricolage Grotesque';font-size:64px;line-height:1;letter-spacing:-.04em}
+.down .reloj{display:inline-flex;gap:8px;align-items:center;margin:10px 0 18px;padding:8px 14px;border-radius:99px;background:rgba(255,90,60,.12);border:1px solid rgba(255,90,60,.35);font-weight:800;font-variant-numeric:tabular-nums}
+.down .no{display:inline-block;margin-top:14px;font-size:13.5px;color:var(--tx3);text-decoration:underline;background:none;border:0;cursor:pointer;font-family:inherit}
+/* ===== mockups 3D ===== */
+.trio3d{position:relative;height:470px;max-width:520px;margin:0 auto;width:100%}
+.trio3d .t3a{position:absolute;left:0;top:90px;z-index:1}
+.trio3d .t3b{position:absolute;left:50%;top:40px;margin-left:-100px;z-index:3}
+.trio3d .t3c{position:absolute;right:0;top:70px;z-index:2}
+.trio3d .sello{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:5;white-space:nowrap}
+@media(max-width:560px){.trio3d{height:380px}.trio3d .t3a{transform:scale(.72);transform-origin:left top;top:70px}.trio3d .t3b{transform:scale(.78);transform-origin:center top;margin-left:-110px;top:30px}.trio3d .t3c{transform:scale(.7);transform-origin:right top;top:60px}}
+
+.libro{position:relative;width:var(--w);height:var(--h);perspective:1300px;--ry:24deg;--rx:4deg;--gx:30%}
+.libro:before{content:"";position:absolute;left:50%;top:55%;width:150%;height:90%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,90,60,.38),transparent 70%);filter:blur(18px);z-index:-1;pointer-events:none}
+.libro:after{content:"";position:absolute;left:8%;right:-6%;bottom:-16px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(4px);z-index:-1}
+.lb3{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry)) rotateX(var(--rx));transition:transform .5s var(--ease)}
+.lb3>*{position:absolute;display:block}
+.lb3 .cara{inset:0;width:100%;height:100%;object-fit:cover;border-radius:2px 7px 7px 2px;transform:translateZ(calc(var(--d)/2));backface-visibility:hidden}
+.lb3 .brillo{inset:0;border-radius:2px 7px 7px 2px;transform:translateZ(calc(var(--d)/2 + .5px));background:linear-gradient(105deg,transparent calc(var(--gx) - 18%),rgba(255,255,255,.28) var(--gx),transparent calc(var(--gx) + 18%)),linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.12) 3%,transparent 7%);pointer-events:none;mix-blend-mode:screen}
+.lb3 .lomo{top:0;left:calc(var(--d)/-2);width:var(--d);height:100%;transform:rotateY(-90deg);background:linear-gradient(90deg,#2a0f22,#4a1a3a 40%,#2a0f22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.lb3 .hojas{top:3px;left:calc(var(--w) - var(--d)/2 - 2px);width:calc(var(--d) - 4px);height:calc(100% - 6px);transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#f6eee9 0 2px,#d9cbc4 2px 3px)}
+.lb3 .tapa-t{left:0;top:calc(var(--d)/-2);width:calc(100% - 2px);height:calc(var(--d) - 2px);transform:rotateX(90deg);background:repeating-linear-gradient(0deg,#f6eee9 0 2px,#d9cbc4 2px 3px)}
+.lb3 .tras{inset:0;transform:translateZ(calc(var(--d)/-2)) rotateY(180deg);background:#1e0c19;border-radius:7px 2px 2px 7px}
+.tablet{position:relative;width:var(--w);height:var(--h);perspective:1300px;--ry:-18deg;--rx:6deg;--gx:30%}
+.tablet .lb3{border-radius:22px;background:linear-gradient(160deg,#3a2440,#140a16);padding:9px;box-shadow:0 40px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1)}
+.tablet .lb3 img{position:relative;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:14px}
+.tablet .lb3 .brillo{inset:9px;border-radius:14px;transform:none}
+.tablet:after{content:"";position:absolute;left:6%;right:6%;bottom:-18px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);filter:blur(4px);z-index:-1}
+/* regalos */
+.regalos{background:radial-gradient(70% 50% at 50% 0%,rgba(194,24,91,.2),transparent 70%),var(--bg2);border-block:1px solid var(--line)}
+.regs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.reg{position:relative;padding:34px 20px 22px;border-radius:var(--r1);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line);overflow:hidden;text-align:center}
+.reg .escen{height:270px;display:grid;place-items:center;position:relative}
+.reg .escen:after{content:"";position:absolute;left:10%;right:10%;bottom:6px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,138,91,.25),transparent);z-index:0}
+.reg .escen>*{z-index:1}
+.cinta-g{position:absolute;top:18px;right:-34px;transform:rotate(38deg);background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--acTx);font-weight:800;font-size:12px;letter-spacing:.16em;padding:6px 40px;box-shadow:0 6px 18px -6px rgba(255,90,60,.8);z-index:3}
+.reg h3{font-size:21px;letter-spacing:-.015em;line-height:1.15;margin:18px 0 6px}
+.reg p{font-size:14.5px;color:var(--tx2)}
+.valor{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 12px;border-radius:99px;background:rgba(111,224,168,.1);font-size:13px;font-weight:700;color:var(--ok)}
+.valor s{color:var(--tx3);font-weight:600;text-decoration-thickness:2px;text-decoration-color:rgba(255,90,60,.8)}
+/* bundle */
+.bundle{position:relative;max-width:920px;margin:36px auto 0;height:460px}
+.bundle .esc-b{position:absolute;left:0;top:0;width:920px;height:460px;transform-origin:top left}
+.bundle .suelo{position:absolute;left:4%;right:4%;bottom:20px;height:150px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,138,91,.22),rgba(194,24,91,.10) 55%,transparent 75%);filter:blur(6px)}
+.bundle .luz{position:absolute;left:50%;top:-40px;width:520px;height:420px;margin-left:-260px;background:radial-gradient(closest-side,rgba(255,200,170,.18),transparent 70%);filter:blur(20px)}
+.bundle .it{position:absolute;-webkit-box-reflect:below 2px linear-gradient(transparent 72%,rgba(255,255,255,.14))}
+.bundle .movil-b{position:absolute;width:170px;padding:7px;border-radius:30px;background:linear-gradient(160deg,#3b2440,#120913);box-shadow:0 40px 70px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12),0 0 60px -10px rgba(255,90,60,.45)}
+.bundle .movil-b img{border-radius:24px}
+.bundle .chip{z-index:20}
+@media(max-width:920px){.regs{grid-template-columns:1fr 1fr}.reg .escen{height:230px}}
+@media(max-width:560px){.regs{grid-template-columns:1fr}.reg{padding-top:30px}}
+/* oferta: valores */
+.pila li b.v{margin-left:auto;font-weight:700;color:var(--tx3);font-size:14px;white-space:nowrap}
+.pila li b.v s{text-decoration-color:rgba(255,90,60,.8);text-decoration-thickness:2px}
+.pila li em{margin-left:10px}
+.pila li{opacity:0;transform:translateX(-10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.oferta.on .pila li{opacity:1;transform:none}
+.total{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin:-10px 0 18px;border-radius:14px;background:rgba(255,90,60,.08);border:1px dashed rgba(255,90,60,.35);font-weight:700}
+.total s{font-family:'Bricolage Grotesque';font-size:28px;color:var(--tx2);text-decoration-color:var(--ac);text-decoration-thickness:3px;font-variant-numeric:tabular-nums}
+.ahorro{display:inline-block;margin-left:6px;padding:4px 10px;border-radius:99px;background:var(--ok);color:#0b2318;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.btn.brilla{overflow:hidden}
+.btn.brilla:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:barrido 3.2s var(--ease) infinite}
+@keyframes barrido{0%,55%{left:-60%}100%{left:130%}}
+.pagos{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pagos span{font-size:12px;font-weight:700;color:var(--tx2);padding:6px 11px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+/* ===== fotos ===== */
+.foto{position:absolute;right:0;top:0;width:78%;height:560px;border-radius:32px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(21,11,23,.75)),linear-gradient(90deg,rgba(21,11,23,.35),transparent 40%)}
+.escena .movil{left:0;top:auto;bottom:0;margin-left:0;width:220px;padding:7px;border-radius:36px}
+.escena .movil img{border-radius:30px}
+.dolor{grid-template-columns:260px 1fr 1fr}
+.dolor .ph{position:relative;overflow:hidden;min-height:200px}
+.dolor .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.dolor .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,rgba(34,20,39,.9))}
+.anhelo{display:grid;grid-template-columns:1.1fr .9fr;gap:0;overflow:hidden;margin-top:56px;border-color:rgba(255,90,60,.35)}
+.anhelo .ph{position:relative;min-height:420px}
+.anhelo .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.anhelo .tx{padding:44px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,rgba(255,90,60,.16),transparent 70%)}
+.anhelo h3{font-size:clamp(32px,4vw,48px);margin:12px 0 14px}
+.anhelo .burbuja{background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--acTx);border:0;border-radius:20px 20px 6px 20px;align-self:flex-start}
+.demo .foto-ej{grid-column:1/-1;margin:-24px -24px 6px;aspect-ratio:16/10;overflow:hidden;position:relative}
+.demo .foto-ej img{width:100%;height:100%;object-fit:cover;transition:opacity .35s var(--ease)}
+.demo .foto-ej:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,var(--card2))}
+.esc-foto{margin-top:34px;border-radius:var(--r1);overflow:hidden;aspect-ratio:21/8;position:relative;border:1px solid var(--line)}
+.esc-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.esc-foto:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,11,23,.65),transparent 50%)}
+.esc-foto>span{position:absolute;left:28px;bottom:24px;z-index:2}
+.mama .vis{position:relative;max-width:520px;margin:0 auto;width:100%}
+.mama .vis .ph{border-radius:var(--r1);overflow:hidden;aspect-ratio:4/3.4;box-shadow:var(--sh);border:1px solid var(--line)}
+.mama .vis .ph img{width:100%;height:100%;object-fit:cover}
+.mama .vis .movil{position:absolute;left:auto;right:-14px;bottom:-40px;top:auto;margin:0;width:150px;padding:6px;border-radius:26px;transform:rotate(4deg);animation:none}
+.mama .vis .movil img{border-radius:21px}
+.final{background:linear-gradient(90deg,rgba(21,11,23,.95) 25%,rgba(21,11,23,.55)),url(img/f-final.webp) center/cover no-repeat}
+.final:after{display:none}
+/* ===== responsive ===== */
+@media(max-width:920px){
+ section{padding:84px 0}
+ .hero{padding:30px 0 60px}
+ .hero .g,.app .g,.incl .g,.mama .g{grid-template-columns:1fr;gap:34px}
+ .escena{height:500px;max-width:420px;margin:0 auto;width:100%}
+ .chip.c1{right:0;top:24px}.chip.c2{right:0;top:auto;bottom:120px;left:auto}.chip.c3{right:0;bottom:40px}
+ .cifras .wrap{grid-template-columns:repeat(3,1fr)}
+ .cif:nth-child(4){border-left:0}.cif:nth-child(n+4){border-top:1px solid var(--line)}.cif:last-child{grid-column:span 2}
+ .dolor{grid-template-columns:1fr}.dolor .yo{border-right:0;border-bottom:1px solid var(--line)}
+ .dolor .ph{min-height:0;aspect-ratio:16/9}.dolor .ph:after{background:linear-gradient(180deg,transparent 55%,rgba(34,20,39,.95))}
+ .anhelo{grid-template-columns:1fr}.anhelo .ph{min-height:0;aspect-ratio:4/3}.anhelo .tx{padding:28px}
+ .foto{width:86%;height:440px}.escena .movil{width:170px;border-radius:28px;padding:6px}.escena .movil img{border-radius:23px}
+ .esc-foto{aspect-ratio:4/3}
+ .final{background:linear-gradient(180deg,rgba(21,11,23,.6),rgba(21,11,23,.92) 55%),url(img/f-final.webp) 70% center/cover no-repeat}
+ .trio{height:460px;max-width:390px;margin:0 auto;width:100%}
+ .trio .t{width:180px;border-radius:30px;padding:6px}.trio .t img{border-radius:25px}.trio .t2{margin-left:-90px}
+ .esc{grid-template-columns:1fr 1fr}
+ .plan{grid-template-columns:1fr 1fr}
+ .sem:nth-child(n){min-height:0}
+ .abanico{height:360px;max-width:390px;margin:0 auto;width:100%}
+ .abanico img{width:130px}.abanico .a3{width:150px;margin-left:-75px}
+ .vs{grid-template-columns:1fr}
+ .notar{grid-template-columns:1fr}
+ .fijo{display:block}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .h1{font-size:clamp(44px,12.6vw,60px)}
+ .h2{font-size:clamp(36px,10.4vw,48px)}
+ .esc{grid-template-columns:1fr}
+ .plan{grid-template-columns:1fr}
+ .cif{padding:20px 8px}.cif span{font-size:12.5px}
+ .demo{grid-template-columns:1fr;justify-items:center;text-align:center}
+ .oferta .in{padding:24px 20px}
+ .acc details p,.acc details ul{padding-left:18px}
+ .ctas .btn{width:100%}
+ .ctas .ghost{width:100%;justify-content:center}
+ .escena{height:470px}
+ .foto{height:430px}
+}
+</style>
+</head>
+<body>
+<!-- iconos (un solo set, trazo 1.8) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5b"/><stop offset="1" stop-color="#ff5a3c"/></linearGradient></defs>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+ <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15l2 2 4-4"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18M6 17v-4M11 17V9M16 17v-7M21 5l-5 5-4-3-6 6"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 4s-1 4 4 4zm0 0s1.5-5 4-4 1 4-4 4z"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.3 3.6 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8C19.5 15.4 12 20 12 20z"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+ <symbol id="i-ear" viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7"/><path d="M12 3a7 7 0 0 1 7 7c0 3-2 4-3 5.5S15 19 13 20.5 9 21 9 19"/><path d="M9 10a3 3 0 0 1 6 0c0 2-2 2.5-2 4"/></symbol>
+ <symbol id="i-steps" viewBox="0 0 24 24"><path d="M4 20h4v-4h4v-4h4V8h4V4"/></symbol>
+ <symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></symbol>
+</svg>
+
+<div class="cinta"><b>Pago único</b><i>·</i>sin suscripción ni cuotas<i>·</i>acceso al momento</div>
+
+<!-- ===== 1. HERO ===== -->
+<header class="hero grain">
+ <div class="aur2"></div>
+ <div class="wrap g">
+  <div>
+   <span class="pill"><b id="hKick">Reto 28 días</b> En casa · 25 minutos al día</span>
+   <h1 class="h1" id="hTit">Vuelve a <em>reconocerte</em> en el espejo. 28 días, desde el salón.</h1>
+   <p class="lead" id="hSub">Para la que lo cuida todo y lleva años dejándose para el lunes. 25 minutos, sin pesas ni gimnasio: cada día sabes <b>exactamente qué toca</b> y una voz te guía. Esta vez lo terminas.</p>
+   <div class="ctas">
+    <a class="btn" data-checkout href="#oferta">Esta vez lo termino <span class="p">· <span data-precio></span></span></a>
+    <a class="ghost" href="test/"><svg class="i"><use href="#i-bolt"/></svg>¿Tu nivel? Test de 1 minuto</a>
+   </div>
+   <div class="micro"><span><svg class="i"><use href="#i-check"/></svg>Pago único</span><span><svg class="i"><use href="#i-check"/></svg>Acceso al momento</span><span data-garantia><svg class="i"><use href="#i-check"/></svg>Garantía de 7 días</span></div>
+  </div>
+  <div class="escena" aria-hidden="true">
+   <div class="foto"><img id="hFoto" src="img/f-hero.webp" alt="" width="720" height="960" fetchpriority="high"></div>
+   <div class="movil"><img src="img/app-temporizador.webp" alt="Temporizador del reto diciendo el ejercicio" width="390" height="844"></div>
+   <div class="chip c1"><span class="ico"><svg class="i"><use href="#i-vol"/></svg></span><div>Te canta cada ejercicio<small><span class="onda"><i></i><i></i><i></i><i></i><i></i></span></small></div></div>
+   <div class="chip c2"><span class="ico"><svg class="i"><use href="#i-steps"/></svg></span><div>3 niveles<small>+ Ruta Mamá</small></div></div>
+   <div class="chip c3"><span class="ico"><svg class="i"><use href="#i-clock"/></svg></span><div>25 min<small>sin saltos</small></div></div>
+  </div>
+ </div>
+</header>
+
+<!-- ===== 2. CIFRAS REALES ===== -->
+<div class="cifras">
+ <div class="wrap">
+  <div class="cif"><b data-n="28">28</b><span>días con plan</span></div>
+  <div class="cif"><b data-n="24">24</b><span>ejercicios × 3 versiones</span></div>
+  <div class="cif"><b data-n="25">25</b><span>minutos al día</span></div>
+  <div class="cif"><b data-n="30">30</b><span>páginas en PDF</span></div>
+  <div class="cif"><b data-n="0">0</b><span>cuotas mensuales</span></div>
+ </div>
+</div>
+
+<!-- ===== 3. TESTIMONIOS (solo se muestra con datos reales en assets/testimonios.js) ===== -->
+<section id="testimonios" hidden>
+ <div class="wrap">
+  <div class="tst-top">
+   <div><span class="kick">Mensajes de alumnas</span>
+   <h2 class="h2">Lo que nos escriben <em>a mitad del reto</em></h2></div>
+   <div class="avs" id="avs"></div>
+  </div>
+  <div class="chats" id="dms"></div>
+  <p class="desliza">Desliza para ver más →</p>
+  <div class="tarjs" id="tarjs"></div>
+ </div>
+</section>
+
+<!-- ===== 4. ESCALERA DE DOLORES ===== -->
+<section>
+ <div class="wrap">
+  <span class="kick rv">¿Te suena alguna?</span>
+  <h2 class="h2 rv">Lo que no le cuentas <em>a nadie</em></h2>
+  <p class="sub rv">No es falta de fuerza de voluntad. Es que llevas años poniéndote la última. Si alguna de estas frases es tuya, sigue leyendo.</p>
+  <div class="dolores">
+   <div class="card dolor rv">
+    <div class="ph"><img src="img/f-d1-lunes.webp" alt="Mujer en la cama un lunes mirando unas zapatillas" width="800" height="600" loading="lazy"></div>
+    <div class="yo"><span class="n">01</span><small>Tú, un lunes</small><span class="burbuja">"Este lunes empiezo en serio."</span><br><span class="burbuja">"…y el jueves ya sé que lo voy a dejar. Como siempre."</span></div>
+    <div class="sol"><small>Por eso el reto</small><h3>Tiene principio y final: 28 días</h3><p>Cada día ves tu cadena crecer y sabes cuánto te queda. Una meta cercana se cumple; un "a partir de ahora" no.</p></div>
+   </div>
+   <div class="card dolor rv">
+    <div class="ph"><img src="img/f-d2-gym.webp" alt="Mujer incómoda en un gimnasio" width="800" height="600" loading="lazy"></div>
+    <div class="yo"><span class="n">02</span><small>Tú, en el gimnasio</small><span class="burbuja">"Me siento la más torpe y la más mayor de la sala. Pago la cuota y no vuelvo."</span></div>
+    <div class="sol"><small>Por eso el reto</small><h3>Es en tu salón, con una voz que te guía</h3><p>Sin espejos ni miradas. El temporizador te dice qué ejercicio toca, cuánto queda y cuál viene después.</p></div>
+   </div>
+   <div class="card dolor rv">
+    <div class="ph"><img src="img/f-d3-cocina.webp" alt="Mujer cansada en la cocina por la noche" width="800" height="600" loading="lazy"></div>
+    <div class="yo"><span class="n">03</span><small>Tú, a las 21:30</small><span class="burbuja">"Todos han cenado y tienen su rato. Yo pico de pie lo que sobra y, si me cojo media hora, siento que se la quito a ellos."</span></div>
+    <div class="sol"><small>Por eso el reto</small><h3>25 minutos y cero desplazamientos</h3><p>Sin ir y volver ni dejar a nadie colgado. Esterilla, silla y pared, mientras se hace la cena. Media hora tuya que no le quita nada a nadie.</p></div>
+   </div>
+   <div class="card dolor rv">
+    <div class="ph"><img src="img/f-d4-rodilla.webp" alt="Mujer con la mano en la rodilla mirando un vídeo" width="800" height="600" loading="lazy"></div>
+    <div class="yo"><span class="n">04</span><small>Tú, agachándote</small><span class="burbuja">"Me agacho a recoger un juguete y me cruje todo. Tengo cuarenta y me siento de sesenta. ¿Y si encima me hago daño?"</span></div>
+    <div class="sol"><small>Por eso el reto</small><h3>Cada ejercicio tiene 3 versiones</h3><p>Cómo se hace, el fallo típico y qué hacer si molesta. Si algo cuesta, hay una versión más fácil al lado.</p></div>
+   </div>
+   <div class="card dolor rv">
+    <div class="ph"><img src="img/f-d5-banco.webp" alt="Mujer mirando un cobro en el móvil" width="800" height="600" loading="lazy"></div>
+    <div class="yo"><span class="n">05</span><small>Tú, mirando el banco</small><span class="burbuja">"Otra app que no abro desde marzo. Y lo que duele no es el dinero: es ver otra vez que no cumplo nada de lo que me prometo."</span></div>
+    <div class="sol"><small>Por eso el reto</small><h3>Lo pagas una vez y es tuyo</h3><p>Sin cuotas ni renovaciones que te recuerden lo que dejaste. Un reto con final que sí terminas, y que puedes repetir cuando quieras.</p></div>
+   </div>
+  </div>
+  <div class="card anhelo rv">
+   <div class="ph"><img src="img/f-anhelo.webp" alt="Mujer sonriendo en su salón tras entrenar" width="800" height="600" loading="lazy"></div>
+   <div class="tx"><span class="kick">Y ahora, el día 28</span><h3>Lo que te vas a decir <em style="font-style:normal;color:var(--ac2)">ese día</em></h3><span class="burbuja">"Lo he terminado. Yo. Los 28 días."</span><p style="margin-top:16px;color:var(--tx2)">Te pones el vaquero que tenías guardado «para cuando», te miras al pasar por el espejo sin apartar la vista y sales en la foto sin esconderte detrás de los críos. Y en casa alguien te dice: <i>«te veo distinta»</i>. Lo mejor no se ve: vuelves a fiarte de ti.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 5. NO ES UN PDF + DEMO ===== -->
+<section class="app" style="background:var(--bg2);border-block:1px solid var(--line)">
+ <div class="wrap g">
+  <div>
+   <span class="kick rv">No es un PDF</span>
+   <h2 class="h2 rv">Es tu entrenadora <em>en el bolsillo</em></h2>
+   <p class="sub rv">Un área privada que abres en el navegador del móvil, sin instalar nada. Hoy toca, tu progreso y el temporizador, todo en una pantalla.</p>
+   <div class="card demo rv" id="demo">
+    <div class="foto-ej"><img id="dFoto" src="img/f-ej-sentadilla.webp" alt="Sentadilla en el salón" width="640" height="640" loading="lazy"></div>
+    <div class="anillo"><svg viewBox="0 0 132 132"><circle class="bgc" cx="66" cy="66" r="56"/><circle class="fg" id="dRing" cx="66" cy="66" r="56" stroke-dasharray="351.86" stroke-dashoffset="0"/></svg><div class="num" id="dNum">10</div></div>
+    <div>
+     <div class="est" id="dEst">Escúchalo ahora · 30 s</div>
+     <h3 id="dEj">Sentadilla</h3>
+     <p class="sig" id="dSig">Después: puente de glúteo</p>
+     <button class="btn" id="dBtn" type="button"><svg class="i"><use href="#i-play"/></svg><span>Dale al play</span></button>
+    </div>
+    <p class="nota">Sube el volumen: es el mismo temporizador por voz que tendrás en tu área del reto.</p>
+   </div>
+  </div>
+  <div class="trio" aria-hidden="true">
+   <div class="t t1 rv"><img src="img/app-inicio.webp" alt="" width="390" height="844" loading="lazy"></div>
+   <div class="t t2 rv"><img src="img/app-dia.webp" alt="" width="390" height="844" loading="lazy"></div>
+   <div class="t t3 rv"><img src="img/app-temporizador.webp" alt="" width="390" height="844" loading="lazy"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 6. ESCENARIO ===== -->
+<section>
+ <div class="wrap">
+  <span class="kick rv">Imagina tu día 1</span>
+  <h2 class="h2 rv">Un martes cualquiera, <em>con el reto</em></h2>
+  <div class="esc-foto rv"><img src="img/f-play.webp" alt="Mujer dándole al play en su móvil antes de entrenar" width="800" height="600" loading="lazy"><span class="chip"><span class="ico"><svg class="i"><use href="#i-play"/></svg></span><div>19:42 · le das al play<small>y la voz hace el resto</small></div></span></div>
+  <div class="esc">
+   <div class="card rv"><span class="h">19:40</span><h3>Abres el área</h3><p>"Hoy toca: piernas y glúteos." Eliges tu nivel una vez y ya no tienes que decidir nada más.</p></div>
+   <div class="card rv"><span class="h">19:42</span><h3>Le das al play</h3><p>Calentamiento guiado. La voz dice "sentadilla, 30 segundos" y tú solo sigues.</p></div>
+   <div class="card rv"><span class="h">20:05</span><h3>Marcas el día</h3><p>Día 1 de 28 hecho. Apuntas tu test de sentadillas para compararlo el día 14.</p></div>
+   <div class="card rv"><span class="h">20:06</span><h3>Y a cenar</h3><p>Sin ducha de vestuario, sin coche, sin aparcar. Mañana sabes qué toca.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 7. PLAN ===== -->
+<section class="grain" style="background:radial-gradient(60% 60% at 100% 100%,rgba(255,90,60,.16),transparent 70%),var(--bg2);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <span class="kick rv">El plan</span>
+  <h2 class="h2 rv">4 semanas que suben <em>poco a poco</em></h2>
+  <p class="sub rv">Cada semana: 5 días de entreno, 1 de movilidad y 1 de descanso. El trabajo crece y el descanso baja, sin que lo notes de golpe.</p>
+  <div class="plan">
+   <div class="sem rv"><small>Semana 1</small><h3>Adaptación</h3><p>Aprendes los movimientos sin machacarte.</p><span class="tm">30 s · descanso 30 s</span></div>
+   <div class="sem rv"><small>Semana 2</small><h3>Base</h3><p>Más vueltas. El hábito ya va solo.</p><span class="tm">30 s · descanso 30 s · 3 vueltas</span></div>
+   <div class="sem rv"><small>Semana 3</small><h3>Progresión</h3><p>Ejercicios nuevos y menos descanso.</p><span class="tm">35 s · descanso 25 s</span></div>
+   <div class="sem rv"><small>Semana 4</small><h3>Intensidad</h3><p>Tu mejor versión de los 28 días.</p><span class="tm">40 s · descanso 20 s</span></div>
+  </div>
+  <p class="rv" style="margin-top:14px;font-size:13.5px;color:var(--tx3)">Tiempos del nivel inicial. El intermedio y el avanzado llegan hasta 50 s de trabajo y 4 vueltas.</p>
+  <div class="material rv"><span><svg class="i"><use href="#i-home"/></svg>Una esterilla o toalla gruesa</span><span><svg class="i"><use href="#i-check"/></svg>Una silla firme</span><span><svg class="i"><use href="#i-check"/></svg>Una pared</span><span><svg class="i"><use href="#i-check"/></svg>Cardio sin saltos: tus vecinos ni se enteran</span></div>
+ </div>
+</section>
+
+<!-- ===== 8. QUÉ INCLUYE ===== -->
+<section class="incl">
+ <div class="wrap g">
+  <div class="trio3d rv" aria-hidden="true">
+   <div class="t3a"><div class="libro tilt " style="--w:170px;--h:240px;--d:26px"><div class="lb3"><img class="cara" src="img/cv-mama.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
+   <div class="t3b"><div class="libro tilt " style="--w:220px;--h:311px;--d:34px"><div class="lb3"><img class="cara" src="img/cv-plan.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
+   <div class="t3c tablet tilt" style="--w:210px;--h:290px"><div class="lb3"><img src="img/pdf-semana.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i></div></div>
+   <span class="chip sello"><span class="ico"><svg class="i"><use href="#i-file"/></svg></span><div>Páginas reales del reto<small>6 PDF · 30 páginas</small></div></span>
+  </div>
+  <div>
+   <span class="kick rv">Todo incluido</span>
+   <h2 class="h2 rv">Qué hay <em>dentro</em></h2>
+   <div class="acc rv">
+    <details open><summary><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span>El Reto Firme 28<span class="tg">Incluido</span></summary><ul><li>28 días de entreno en 3 niveles: inicial, intermedio y avanzado</li><li>24 ejercicios, cada uno en 3 versiones, con cómo se hace, el fallo típico y qué hacer si molesta</li><li>Calentamiento y vuelta a la calma en cada sesión</li></ul></details>
+    <details><summary><span class="ic"><svg class="i"><use href="#i-vol"/></svg></span>Temporizador por voz<span class="tg">Incluido</span></summary><p>Te dice cada ejercicio, los descansos y lo que viene, con pitidos de aviso. Funciona en el navegador del móvil y mantiene la pantalla encendida mientras entrenas.</p></details>
+    <details><summary><span class="ic"><svg class="i"><use href="#i-heart"/></svg></span>Ruta Mamá 28<span class="tg">Incluida</span></summary><p>Para después del parto: respiración, abdomen profundo y suelo pélvico primero; sin crunch, sin saltos y sin impacto. 18 ejercicios propios y su PDF de 9 páginas.</p></details>
+    <details><summary><span class="ic"><svg class="i"><use href="#i-chart"/></svg></span>Tests de avance y certificado<span class="tg">Incluido</span></summary><p>Días 1, 14 y 28: sentadillas, plancha y flexiones. Números reales para ver lo que has mejorado. Al completar los 28 días se desbloquea tu certificado.</p></details>
+    <details><summary><span class="ic"><svg class="i"><use href="#i-gift"/></svg></span>4 regalos en PDF<span class="tg rg">Regalo</span></summary><ul><li>Calendario de 28 días para la nevera</li><li>Movilidad para los días de descanso</li><li>Empieza sin lesionarte</li><li>Después del día 28: cómo seguir sin perder lo ganado</li></ul></details>
+    <details><summary><span class="ic"><svg class="i"><use href="#i-file"/></svg></span>Menú de 14 días<span class="tg op">Opcional</span></summary><p>Después de pagar puedes añadir, si quieres, un menú de 14 días con comida de aquí y la lista de la compra por <span data-precio-menu></span>. No hace falta para hacer el reto.</p></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 8b. REGALOS ===== -->
+<section class="regalos" id="regalos">
+ <div class="wrap center">
+  <span class="kick rv">Regalos incluidos</span>
+  <h2 class="h2 rv">4 guías que <em>te llevas gratis</em></h2>
+  <p class="sub rv">Entran con tu reto, en PDF para leer en el móvil o imprimir. Toca una para girarla.</p>
+  <div class="regs">
+   <div class="reg rv"><span class="cinta-g">GRATIS</span><div class="escen"><div class="libro tilt " style="--w:150px;--h:212px;--d:24px"><div class="lb3"><img class="cara" src="img/cv-calcover.webp" alt="Calendario de 28 días" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div><h3>Calendario de 28 días</h3><p>Para la nevera: marca cada día y apunta tus tests del 1, 14 y 28.</p><span class="valor">Valor <s>9 €</s> · hoy gratis</span></div>
+   <div class="reg rv"><span class="cinta-g">GRATIS</span><div class="escen"><div class="libro tilt " style="--w:150px;--h:212px;--d:24px"><div class="lb3"><img class="cara" src="img/cv-movilidad.webp" alt="Movilidad para los días de descanso" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div><h3>Movilidad para los días de descanso</h3><p>10 minutos que sueltan cadera, espalda y hombros para llegar fresca al día siguiente.</p><span class="valor">Valor <s>9 €</s> · hoy gratis</span></div>
+   <div class="reg rv"><span class="cinta-g">GRATIS</span><div class="escen"><div class="libro tilt " style="--w:150px;--h:212px;--d:24px"><div class="lb3"><img class="cara" src="img/cv-lesion.webp" alt="Empieza sin lesionarte" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div><h3>Empieza sin lesionarte</h3><p>Cómo calentar, qué molestia es normal y cuándo parar. Para hacer los 28 días con cabeza.</p><span class="valor">Valor <s>9 €</s> · hoy gratis</span></div>
+   <div class="reg rv"><span class="cinta-g">GRATIS</span><div class="escen"><div class="libro tilt " style="--w:150px;--h:212px;--d:24px"><div class="lb3"><img class="cara" src="img/cv-despues.webp" alt="Después del día 28" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div><h3>Después del día 28</h3><p>Cómo seguir sin perder lo ganado: tu semana tipo para el mes 2.</p><span class="valor">Valor <s>9 €</s> · hoy gratis</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 9. MAMÁ ===== -->
+<section class="mama" id="mama">
+ <div class="wrap g">
+  <div class="vis rv"><div class="ph"><img src="img/f-mama.webp" alt="Mamá haciendo respiración en la esterilla junto a su bebé" width="800" height="600" loading="lazy"></div><div class="movil"><img src="img/app-mama.webp" alt="Ruta Mamá dentro del área del reto" width="390" height="844" loading="lazy"></div></div>
+  <div>
+   <span class="kick rv">Si has sido mamá</span>
+   <h2 class="h2 rv">La barriga del embarazo no se va <em>a base de abdominales</em></h2>
+   <p class="sub rv">El embarazo cambia tu abdomen y tu postura. Por eso la Ruta Mamá empieza por dentro, por la respiración, el abdomen profundo y el suelo pélvico, y va sumando fuerza semana a semana.</p>
+   <ul class="lista rv">
+    <li><svg class="i"><use href="#i-check"/></svg><span><b>15-20 minutos</b>, para hacer mientras el bebé duerme</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span><b>Sin crunch, sin saltos</b> y sin impacto</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Gestos de tu día: <b>coger al bebé, agacharte a por la sillita</b></span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Con las señales para parar y cuándo ir a tu <b>fisio de suelo pélvico</b></span></li>
+   </ul>
+   <p class="rv" style="margin-top:18px;font-size:14px;color:var(--tx3)">Empieza cuando tu médico o matrona te haya dado el visto bueno tras la revisión posparto. Si estás embarazada, este reto no es para ti ahora.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 10. COMPARATIVA ===== -->
+<section>
+ <div class="wrap">
+  <span class="kick rv">La diferencia</span>
+  <h2 class="h2 rv">No es otra app que te cobra <em>cada mes</em></h2>
+  <div class="vs">
+   <div class="card col yo rv"><span class="badge">Reto Firme 28</span><h3>Un reto que terminas</h3><ul><li><svg class="i"><use href="#i-check"/></svg><span>Pagas una vez</span></li><li><svg class="i"><use href="#i-check"/></svg>Un plan día a día con final</li><li><svg class="i"><use href="#i-check"/></svg>25 min en casa</li><li><svg class="i"><use href="#i-check"/></svg>Cero renovaciones</li></ul></div>
+   <div class="card col no rv"><h3>Apps de suscripción</h3><ul><li><svg class="i"><use href="#i-x"/></svg>Cuota cada mes o cada año</li><li><svg class="i"><use href="#i-x"/></svg>Cientos de clases y tú eliges</li><li><svg class="i"><use href="#i-x"/></svg>Si se te olvida cancelar, pagas</li></ul></div>
+   <div class="card col no rv"><h3>Gimnasio</h3><ul><li><svg class="i"><use href="#i-x"/></svg>Cuota y, a veces, matrícula</li><li><svg class="i"><use href="#i-x"/></svg>Ir, aparcar y volver</li><li><svg class="i"><use href="#i-x"/></svg>Qué hacer allí depende de ti</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 11. LO QUE VAS A NOTAR ===== -->
+<section style="padding-top:0">
+ <div class="wrap center">
+  <span class="kick rv">Sin promesas mágicas</span>
+  <h2 class="h2 rv">Lo que vas a <em>notar</em></h2>
+  <div class="notar">
+   <div class="card rv"><small>Semana 1-2</small><h3>Vuelves a cumplirte</h3><p>Por primera vez en mucho tiempo haces lo que te prometiste. Duermes mejor y la cadena de días tira de ti.</p></div>
+   <div class="card rv"><small>Semana 3-4</small><h3>Más firme</h3><p>Piernas, glúteos y abdomen más firmes. Subes la compra sin resoplar y te agachas sin crujidos.</p></div>
+   <div class="card rv"><small>Día 28</small><h3>Tus números</h3><p>Comparas tus tests del día 1 y del 28. No prometemos kilos: te damos un plan que se puede cumplir.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 12. OFERTA ===== -->
+<section class="oferta-s grain" id="oferta">
+ <div class="wrap center">
+  <span class="kick rv">Empieza hoy</span>
+  <h2 class="h2 rv">Todo lo que <em>te llevas hoy</em></h2>
+  <div class="bundle rv" aria-hidden="true"><div class="esc-b" id="escB">
+   <div class="luz"></div><div class="suelo"></div>
+   <div class="it" style="left:60px;top:60px"><div class="tablet tilt" style="--w:250px;--h:330px;--ry:22deg"><div class="lb3"><img src="img/app-inicio.webp" alt="" width="390" height="844" loading="lazy"><i class="brillo"></i></div></div></div>
+   <div class="it" style="left:250px;top:30px"><div class="libro tilt " style="--w:230px;--h:326px;--d:36px"><div class="lb3"><img class="cara" src="img/cv-plan.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
+   <div class="it" style="left:560px;top:70px"><div class="libro tilt "  style="--w:190px;--h:269px;--d:30px;--ry:-24deg"><div class="lb3"><img class="cara" src="img/cv-mama.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
+   <div class="movil-b it" style="left:450px;top:110px;z-index:8"><img src="img/app-temporizador.webp" alt="" width="390" height="844" loading="lazy"></div>
+   <div class="it" style="left:40px;top:300px;z-index:9"><div class="libro tilt " style="--w:92px;--h:130px;--d:14px"><div class="lb3"><img class="cara" src="img/cv-calcover.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
+   <div class="it" style="left:160px;top:318px;z-index:9"><div class="libro tilt " style="--w:92px;--h:130px;--d:14px"><div class="lb3"><img class="cara" src="img/cv-movilidad.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
+   <div class="it" style="left:660px;top:318px;z-index:9"><div class="libro tilt " style="--w:92px;--h:130px;--d:14px;--ry:-24deg"><div class="lb3"><img class="cara" src="img/cv-lesion.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
+   <div class="it" style="left:780px;top:300px;z-index:9"><div class="libro tilt " style="--w:92px;--h:130px;--d:14px;--ry:-24deg"><div class="lb3"><img class="cara" src="img/cv-despues.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
+   <span class="chip" style="left:690px;top:40px"><span class="ico"><svg class="i"><use href="#i-gift"/></svg></span><div>+4 regalos<small>incluidos</small></div></span>
+   <span class="chip" style="left:30px;top:20px"><span class="ico"><svg class="i"><use href="#i-vol"/></svg></span><div>Temporizador por voz<small>en tu móvil</small></div></span>
+  </div></div>
+  <div class="oferta rv">
+   <div class="in">
+    <div class="top"><h3>Reto Firme 28</h3><span class="tag">Todo incluido</span></div>
+    <ul class="pila">
+     <li><svg class="i"><use href="#i-check"/></svg>28 días en 3 niveles<b class="v"><s>29 €</s></b></li>
+     <li><svg class="i"><use href="#i-check"/></svg>Temporizador por voz<b class="v"><s>9 €</s></b></li>
+     <li><svg class="i"><use href="#i-check"/></svg>Ruta Mamá 28<b class="v"><s>19 €</s></b></li>
+     <li><svg class="i"><use href="#i-check"/></svg>Tests 1-14-28 y certificado<b class="v"><s>7 €</s></b></li>
+     <li><svg class="i"><use href="#i-check"/></svg>Plan en PDF para imprimir<b class="v"><s>9 €</s></b></li>
+     <li><svg class="i"><use href="#i-gift"/></svg>4 guías de regalo<b class="v"><s>36 €</s></b><em class="rg">Gratis</em></li>
+    </ul>
+    <div class="total"><span>Valor total</span><s><span id="tot" data-to="109">109</span> €</s></div>
+    <div class="precio"><b data-precio></b><span>hoy, pago único <span class="ahorro">Ahorras 92 €</span><br>sin cuotas ni renovaciones</span></div>
+    <a class="btn full brilla" data-checkout href="#oferta">Sí, esta vez me elijo a mí</a>
+    <div class="seg"><span><svg class="i"><use href="#i-lock"/></svg>Pago seguro con Whop</span><span><svg class="i"><use href="#i-bolt"/></svg>Acceso inmediato</span></div>
+    <div class="pagos"><span>Tarjeta</span><span>Apple Pay</span><span>Google Pay</span></div>
+    <div class="gar" data-garantia>
+     <div class="sel"><svg viewBox="0 0 76 76"><defs><path id="circ" d="M38 38m-30 0a30 30 0 1 1 60 0a30 30 0 1 1-60 0"/></defs><text font-size="8.2" font-weight="800" letter-spacing="2.2" fill="#ff8a5b"><textPath href="#circ">GARANTÍA · 7 DÍAS · GARANTÍA · 7 DÍAS ·</textPath></text></svg><b>7</b></div>
+     <p><b>Garantía de 7 días.</b> Si en la primera semana sientes que no es para ti, nos escribes y te devolvemos el dinero. Sin preguntas raras.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 13. OBJECIONES + FAQ ===== -->
+<section style="padding-top:40px">
+ <div class="wrap">
+  <div class="card obj rv">
+   <h3>Si todavía lo estás pensando, casi siempre es por una de estas</h3>
+   <ul>
+    <li><b>"Ya lo he intentado mil veces":</b> antes tenías ganas; ahora tienes un plan cerrado, una voz que te guía y una meta a 28 días, no a "algún día".</li>
+    <li><b>"No tengo tiempo":</b> son 25 minutos en tu salón. Sin ir, sin volver, sin cambiarte para salir.</li>
+    <li><b>"No sé si es mi nivel":</b> hay 3 niveles y cada ejercicio tiene una versión más fácil. Si dudas, <a href="test/" style="color:var(--ac2);font-weight:700">haz el test de 1 minuto</a>.</li>
+   </ul>
+  </div>
+  <h2 class="h2 center rv" style="margin-top:80px">Preguntas <em>frecuentes</em></h2>
+  <div class="faq rv">
+   <details><summary>¿Cómo lo recibo?</summary><p>Pagas en el checkout seguro de Whop y te lleva directo a tu área del reto. Ábrela desde el móvil y empieza ese mismo día. Guarda el enlace en favoritos o en la pantalla de inicio.</p></details>
+   <details><summary>¿Es una suscripción?</summary><p>No. Pagas una sola vez y no se te cobra nada más. No hay renovaciones automáticas.</p></details>
+   <details><summary>¿Necesito material o ir al gimnasio?</summary><p>No. Basta con una esterilla (o una toalla gruesa), una silla firme y una pared.</p></details>
+   <details><summary>¿Sirve si empiezo de cero?</summary><p>Sí. El nivel inicial está pensado para quien hace mucho que no entrena o no ha entrenado nunca, y cada ejercicio tiene una versión más fácil.</p></details>
+   <details><summary>¿Hay saltos? Vivo en un piso.</summary><p>El cardio es sin saltos: siempre hay un pie en el suelo. Tus vecinos de abajo ni se enteran.</p></details>
+   <details><summary>Acabo de tener un bebé, ¿puedo hacerlo?</summary><p>Para eso está la Ruta Mamá, incluida. Empieza cuando tu médico o matrona te haya dado el visto bueno tras la revisión posparto. Si estás embarazada, este reto no es para ti ahora: consulta con tu matrona.</p></details>
+   <details><summary>¿Voy a ver resultados en 28 días?</summary><p>Vas a notar más energía, más fuerza y el hábito hecho, y hacia la semana 3 y 4 el cuerpo más firme. No prometemos kilos: depende también de cómo comas y descanses.</p></details>
+   <details data-garantia><summary>¿Y si no es para mí?</summary><p>Tienes 7 días de garantía: nos escribes y te devolvemos el dinero.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 14. CIERRE ===== -->
+<section class="final center grain">
+ <div class="wrap">
+  <h2 class="h2 rv">Dentro de 28 días puedes seguir diciendo «el lunes empiezo»… <em>o «lo he hecho yo»</em></h2>
+  <p class="sub rv">Llevas años cuidando de todos. Estos 25 minutos son tuyos: tu salón, una voz que te dice qué toca y un final que esta vez sí vas a ver.</p>
+  <div class="ctas rv" style="justify-content:center"><a class="btn" data-checkout href="#oferta">Esta vez lo termino <span class="p">· <span data-precio></span></span></a></div>
+  <div class="micro rv" style="justify-content:center"><span><svg class="i"><use href="#i-check"/></svg>Pago único</span><span><svg class="i"><use href="#i-check"/></svg>Acceso al momento</span><span data-garantia><svg class="i"><use href="#i-check"/></svg>Garantía de 7 días</span></div>
+ </div>
+</section>
+
+<footer><div class="wrap">Reto Firme 28 · Producto digital · Pago procesado por Whop<br><span>Soporte: <span data-soporte></span></span><br>Este reto es ejercicio general para personas sanas y no sustituye el consejo de un profesional de la salud.</div></footer>
+
+<div class="fijo" id="fijo"><a class="btn" data-checkout href="#oferta">Esta vez lo termino <span class="p">· <span data-precio></span></span></a></div>
+
+<!-- ===== CHECKOUT (bumps) ===== -->
+<div class="capa" id="co" role="dialog" aria-modal="true" aria-labelledby="coT">
+ <div class="hoja">
+  <button class="x" type="button" aria-label="Cerrar" data-cierra>×</button>
+  <h3 id="coT">Hoy empiezas tú</h3>
+  <div class="pasos-co" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <div class="item-p"><div class="libro mini" style="--w:58px;--h:82px;--d:10px"><div class="lb3"><img class="cara" src="img/cv-plan.webp" alt="" width="420" height="603" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div><div class="tx"><b>Reto Firme 28 · todo incluido</b><small>28 días en 3 niveles, temporizador por voz, Ruta Mamá y 4 regalos</small></div><div class="pr" id="coPrin"></div></div>
+  <p class="solo">Añade a tu pedido · solo ahora</p>
+  <div id="coBumps"></div>
+  <div class="co-tot"><span>Total hoy</span><b id="coTot"></b></div>
+  <a class="btn full brilla" id="coPagar" href="#">Pagar y empezar</a>
+  <div class="co-sellos"><span><svg class="i"><use href="#i-lock"/></svg>Pago seguro con Whop</span><span><svg class="i"><use href="#i-shield"/></svg>Garantía de 7 días</span><span><svg class="i"><use href="#i-bolt"/></svg>Acceso inmediato</span></div>
+  <div class="pagos"><span>Tarjeta</span><span>Apple Pay</span><span>Google Pay</span></div>
+ </div>
+</div>
+
+<!-- ===== DOWNSELL de salida ===== -->
+<div class="capa" id="down" role="dialog" aria-modal="true" aria-labelledby="downT">
+ <div class="hoja down">
+  <button class="x" type="button" aria-label="Cerrar" data-cierra>×</button>
+  <span class="kick">Antes de que te vayas…</span>
+  <h3 id="downT">Mañana a las 21:30 <em style="font-style:normal;color:var(--ac2)">vuelve a ser lunes</em></h3>
+  <div class="lb-c"><div class="libro " style="--w:120px;--h:172px;--d:18px"><div class="lb3"><img class="cara" src="img/cv-plan.webp" alt="" width="420" height="603" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
+  <p>Si cierras ahora, mañana vuelve lo de siempre: el «ya empezaré», el vaquero que no sale del armario y otra vez la última de la lista. Quédate y empieza esta noche: el reto completo, con la Ruta Mamá y los 4 regalos, por menos.</p>
+  <div class="precios"><s id="downAntes"></s><b id="downAhora"></b></div>
+  <div class="reloj"><svg class="i"><use href="#i-clock"/></svg>Termina en <span id="downReloj">10:00</span></div>
+  <button class="btn full brilla" type="button" id="downSi">Empiezo esta noche por <span id="downBtn"></span></button>
+  <button class="no" type="button" data-cierra>No, gracias, hoy no</button>
+ </div>
+</div>
+
+<script>
+(function(){
+ var d=document,p=new URLSearchParams(location.search);
+ // Variantes de anuncio: ?r=mama y ?nivel=
+ if(p.get("r")==="mama"){
+  d.getElementById("hKick").textContent="Ruta Mamá";
+  d.getElementById("hTit").innerHTML="Vuelve a sentirte <em>tú</em>, no solo «la mamá de»";
+  d.getElementById("hSub").innerHTML="Te miras y no encuentras a la de antes del parto. 25 minutos mientras el bebé duerme: <b>respiración y abdomen profundo</b>, sin crunch y sin saltos, para volver a sentirte en tu cuerpo.";
+  var m=d.querySelector(".escena .movil img");m.src="img/app-mama.webp";d.getElementById("hFoto").src="img/f-mama.webp";d.getElementById("hFoto").style.objectPosition="70% 50%";
+ }
+ var n=p.get("nivel");if(n){d.getElementById("hKick").textContent="Tu nivel: "+n;}
+
+ // Testimonios (vacío = sección oculta). En la rama demo-testimonios llevan datos de MUESTRA.
+ var T=window.TESTIMONIOS||[];
+ if(T.length){
+  var esc=function(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var chk='<svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6.5 4.5 10 11 2M7 9l1 1 6.5-8"/></svg>';
+  var ola=function(){var o="",k=0;for(var j=0;j<34;j++){var hh=[30,55,80,45,95,60,35,70,90,50,40,75][j%12];o+='<i class="'+(j<11?"p":"")+'" style="height:'+hh+'%"></i>'}return o};
+  var chats=T.filter(function(t){return t.tipo==="chat"}),tarj=T.filter(function(t){return t.tipo==="tarjeta"});
+  d.getElementById("dms").innerHTML=chats.map(function(t){
+   var hs=t.hilo.map(function(m){var h='<span class="h">'+esc(m.h)+(m.de==="yo"?chk:"")+'</span>',re=m.r?'<span class="re">'+esc(m.r)+'</span>':'';
+    if(m.audio)return '<div class="bb ella audio"><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></span><span class="wave">'+ola()+'</span><img src="'+esc(t.foto)+'" alt="" loading="lazy"><span class="dur">'+esc(m.audio)+'</span>'+h+'</div>';
+    if(m.img)return '<div class="bb ella bimg"><img src="'+esc(m.img)+'" alt="Foto enviada por '+esc(t.nombre)+'" loading="lazy">'+h+'</div>';
+    return '<div class="bb '+(m.de==="yo"?"yo":"ella")+(m.r?" r":"")+'">'+esc(m.t)+h+re+'</div>'}).join("");
+   return '<figure class="chat"><figcaption class="bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg><img src="'+esc(t.foto)+'" alt="" loading="lazy"><span><b>'+esc(t.nombre)+' · '+esc(t.ciudad)+'</b><small class="'+(/línea|escrib/.test(t.visto)?"":"off")+'">'+esc(t.visto)+'</small></span></figcaption><div class="cuerpo"><span class="dia">Hoy</span>'+hs+'</div></figure>'}).join("");
+  d.getElementById("tarjs").innerHTML=tarj.map(function(t){
+   return '<figure class="tarj">'+(t.escena?'<div class="tesc"><img src="'+esc(t.escena)+'" alt="Foto de '+esc(t.nombre)+' entrenando" loading="lazy"></div>':'')+'<span class="est">★★★★★</span><p>“'+esc(t.t)+'”</p><figcaption class="quien"><img src="'+esc(t.foto)+'" alt="" loading="lazy"><span><b>'+esc(t.nombre)+'</b><small>'+esc(t.ciudad)+' · '+esc(t.nivel)+'</small></span><span class="ok"><svg class="i"><use href="#i-check"/></svg>Alumna</span></figcaption></figure>'}).join("");
+  var fotos=[];T.forEach(function(t){if(fotos.indexOf(t.foto)<0)fotos.push(t.foto)});
+  d.getElementById("avs").innerHTML='<span class="fila">'+fotos.slice(0,6).map(function(f){return '<img src="'+esc(f)+'" alt="" loading="lazy">'}).join("")+'</span><span><span class="est">★★★★★</span><small>Lo que dicen las alumnas</small></span>';
+  d.getElementById("testimonios").hidden=false;
+ }
+
+ // Revelado al hacer scroll (solo transform/opacity)
+ var rv=[].slice.call(d.querySelectorAll(".rv"));
+ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var sib=[].slice.call(e.target.parentNode.children).filter(function(x){return x.classList.contains("rv")});e.target.style.transitionDelay=Math.min(sib.indexOf(e.target),5)*70+"ms";e.target.classList.add("on");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});rv.forEach(function(e){io.observe(e)})}else rv.forEach(function(e){e.classList.add("on")});
+
+ // Contadores
+ var red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var cifs=[].slice.call(d.querySelectorAll("[data-n]"));
+ if(!red&&"IntersectionObserver" in window){var ic=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;ic.unobserve(e.target);var el=e.target,to=+el.dataset.n,t0=performance.now();if(!to)return;(function f(t){var k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.6});cifs.forEach(function(c){ic.observe(c)})}
+
+ // CTA fijo en móvil: aparece al pasar el hero, se esconde sobre la oferta
+ var fijo=d.getElementById("fijo"),hero=d.querySelector(".hero"),of=d.getElementById("oferta"),hv=true,ov=false;
+ function upd(){fijo.classList.toggle("on",!hv&&!ov)}
+ if("IntersectionObserver" in window){new IntersectionObserver(function(e){hv=e[0].isIntersecting;upd()}).observe(hero);new IntersectionObserver(function(e){ov=e[0].isIntersecting;upd()},{threshold:.2}).observe(of)}
+
+ // Demo del temporizador por voz
+ var EJ=[["Sentadilla","Baja como si te sentaras en una silla","sentadilla"],["Puente de glúteo","Aprieta el glúteo arriba","puente"],["Plancha de rodillas","Abdomen firme, respira","plancha"]],foto=d.getElementById("dFoto"),DUR=10,R=351.86;
+ var btn=d.getElementById("dBtn"),num=d.getElementById("dNum"),ring=d.getElementById("dRing"),ejEl=d.getElementById("dEj"),sig=d.getElementById("dSig"),est=d.getElementById("dEst"),timer=null,i=0,left=DUR,ctx=null;
+ function voz(t){try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="es-ES";u.rate=1.02;var v=speechSynthesis.getVoices().filter(function(x){return/^es(-|_)ES/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+ function bip(f){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f||880;g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2)}catch(e){}}
+ function pinta(){num.textContent=left;ring.style.strokeDashoffset=R*(1-left/DUR)}
+ function ponEj(){ejEl.textContent=EJ[i][0];foto.src="img/f-ej-"+EJ[i][2]+".webp";foto.alt=EJ[i][0];sig.textContent=i<EJ.length-1?"Después: "+EJ[i+1][0].toLowerCase():"Último ejercicio";est.textContent="Ejercicio "+(i+1)+" de "+EJ.length;voz(EJ[i][0]+". "+EJ[i][1]+".")}
+ function para(fin){clearInterval(timer);timer=null;btn.querySelector("span").textContent=fin?"Otra vez":"Seguir";btn.querySelector("use").setAttribute("href","#i-play")}
+ function tic(){left--;if(left<=3&&left>0)bip(660);if(left<=0){bip(990);i++;if(i>=EJ.length){left=0;pinta();ejEl.textContent="¡Hecho!";sig.textContent="En el reto son unos 25 minutos así, cada día.";est.textContent="Así de fácil";voz("¡Muy bien! Así es cada día del reto.");para(true);i=0;return}left=DUR;ponEj()}pinta()}
+ EJ.forEach(function(e){new Image().src="img/f-ej-"+e[2]+".webp"});
+ btn.addEventListener("click",function(){if(timer){para(false);try{speechSynthesis.cancel()}catch(e){}return}if(left<=0||(i===0&&left===DUR)){i=0;left=DUR;ponEj()}pinta();btn.querySelector("span").textContent="Pausa";btn.querySelector("use").setAttribute("href","#i-pause");timer=setInterval(tic,1000)});
+
+ // Mockups 3D: inclinación con el puntero / toque
+ [].slice.call(d.querySelectorAll(".tilt")).forEach(function(el){
+  var base=getComputedStyle(el).getPropertyValue("--ry")||"24deg",b0=parseFloat(base);
+  function mv(e){var r=el.getBoundingClientRect(),x=((e.clientX-r.left)/r.width)-.5,y=((e.clientY-r.top)/r.height)-.5;el.style.setProperty("--ry",(b0+x*26)+"deg");el.style.setProperty("--rx",(4-y*16)+"deg");el.style.setProperty("--gx",(30+x*90)+"%")}
+  function out(){el.style.removeProperty("--ry");el.style.removeProperty("--rx");el.style.removeProperty("--gx")}
+  el.addEventListener("pointermove",mv);el.addEventListener("pointerleave",out);
+  el.addEventListener("click",function(){if(el.dataset.g){out();delete el.dataset.g}else{el.style.setProperty("--ry",(b0>0?-b0:Math.abs(b0)*1.4)+"deg");el.dataset.g=1}});
+ });
+ // Escena del bundle: escala a su contenedor
+ var eb=d.getElementById("escB");
+ function escalaB(){var w=eb.parentNode.clientWidth,k=Math.min(1,w/920);eb.style.transform="scale("+k+")";eb.parentNode.style.height=(460*k)+"px"}
+ escalaB();addEventListener("resize",escalaB);
+ // Oferta: lista escalonada + contador del valor total
+ var ofc=d.querySelector(".oferta"),tot=d.getElementById("tot");
+ [].slice.call(ofc.querySelectorAll(".pila li")).forEach(function(li,k){li.style.transitionDelay=(120+k*90)+"ms"});
+ if("IntersectionObserver" in window){var io2=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io2.disconnect();ofc.classList.add("on");if(red)return;var to=+tot.dataset.to,t0=performance.now()+300;(function f(t){var k=Math.max(0,Math.min(1,(t-t0)/1200));tot.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.25});io2.observe(ofc)}else ofc.classList.add("on");
+
+ // ===== CONFIG de ofertas (PROPUESTA: precios pendientes del OK de Juan) =====
+ var CONFIG={moneda:"€",principal:17,downsell:12,checkout:"oferta-unica/",
+  bumps:[
+   {id:"menu",img:"cv-menu",tit:"Sí, añade el Menú de 14 días: se acabó cenar de pie lo que sobra",v:["Las 21:30, la sartén de los críos y tú picando: eso se queda atrás","Una sola comida para toda la familia y la lista de la compra hecha"],valor:15,precio:5},
+   {id:"gluteos",img:"cv-gluteos",tit:"Sí, añade Glúteos exprés: 12 rutinas de 10 min",v:["Para ese vestido o ese bikini que llevas veranos dejando en el cajón","10 minutos los días que todo se tuerce, sin romper tu cadena"],valor:19,precio:6},
+   {id:"espalda",img:"cv-espalda",tit:"Sí, añade Espalda sin dolor: 7 rutinas",v:["Para cuando coges al peque o la compra y te da ese pinchazo","5-8 minutos para acostarte sin el nudo en el cuello"],valor:15,precio:5}
+  ]};
+ var eur=function(n){return n+" "+CONFIG.moneda};
+ var co=d.getElementById("co"),coB=d.getElementById("coBumps"),coTot=d.getElementById("coTot"),coPrin=d.getElementById("coPrin"),coPagar=d.getElementById("coPagar"),modoDown=false,ultimoFoco=null;
+ coB.innerHTML=CONFIG.bumps.map(function(b){return '<label class="bump"><input type="checkbox" value="'+b.id+'"><span class="ck">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'+'</span><div class="libro mini" style="--w:58px;--h:82px;--d:10px"><div class="lb3"><img class="cara" src="img/'+b.img+'.webp" alt="" width="420" height="603" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div><div class="tx"><b>'+b.tit+'</b><ul>'+b.v.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul><div class="pr"><s>'+eur(b.valor)+'</s>+'+eur(b.precio)+'</div></div></label>'}).join("");
+ var totPrev=0;
+ function base(){return modoDown?CONFIG.downsell:CONFIG.principal}
+ function sel(){return [].slice.call(coB.querySelectorAll("input:checked")).map(function(i){return i.value})}
+ function total(){var t=base();sel().forEach(function(id){CONFIG.bumps.forEach(function(b){if(b.id===id)t+=b.precio})});return t}
+ function pintaCo(anim){var t=total();coPrin.innerHTML=modoDown?'<s>'+eur(CONFIG.principal)+'</s>'+eur(CONFIG.downsell):eur(CONFIG.principal);
+  coPagar.textContent="Pagar y empezar · "+eur(t);var q=[];if(sel().length)q.push("b="+sel().join(","));if(modoDown)q.push("d=1");coPagar.href=CONFIG.checkout+(q.length?"?"+q.join("&"):"");
+  if(anim&&!red&&t!==totPrev){var a=totPrev,t0=performance.now();coTot.classList.add("pulso");(function f(n){var k=Math.min(1,(n-t0)/350);coTot.textContent=eur(Math.round(a+(t-a)*k));if(k<1)requestAnimationFrame(f);else setTimeout(function(){coTot.classList.remove("pulso")},150)})(t0)}else coTot.textContent=eur(t);totPrev=t}
+ coB.addEventListener("change",function(){pintaCo(true)});
+ // Pago: en esta versión se simula (1,5 s) y se guarda el pedido; el checkout real de Whop va en CONFIG.checkout
+ coPagar.addEventListener("click",function(e){e.preventDefault();var dest=coPagar.getAttribute("href");
+  try{localStorage.setItem("rf28_compra",JSON.stringify({b:sel(),d:modoDown,t:Date.now()}))}catch(er){}
+  coPagar.innerHTML='<span class="spin" aria-hidden="true"></span>Procesando pago seguro…';coPagar.setAttribute("aria-busy","true");coPagar.style.pointerEvents="none";
+  setTimeout(function(){location.href=dest},1500)});
+ function abre(c){ultimoFoco=d.activeElement;c.classList.add("on");d.body.style.overflow="hidden";setTimeout(function(){var f=c.querySelector(".x");f&&f.focus()},60)}
+ function cierra(c){c.classList.remove("on");d.body.style.overflow="";ultimoFoco&&ultimoFoco.focus&&ultimoFoco.focus()}
+ function abreCo(){pintaCo(false);abre(co)}
+ [].slice.call(d.querySelectorAll("[data-checkout]")).forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();abreCo()})});
+ [co,d.getElementById("down")].forEach(function(c){c.addEventListener("click",function(e){if(e.target===c||e.target.hasAttribute("data-cierra"))cierra(c)})});
+ d.addEventListener("keydown",function(e){if(e.key!=="Escape")return;[co,d.getElementById("down")].forEach(function(c){if(c.classList.contains("on"))cierra(c)})});
+
+ // ===== Downsell de salida (1 vez por visita; nunca antes de 20 s; no si el checkout está abierto) =====
+ var down=d.getElementById("down"),t0p=Date.now(),KEY="rf28_down",vistoPrecio=false,relojT=null;
+ d.getElementById("downAntes").textContent=eur(CONFIG.principal);d.getElementById("downAhora").textContent=eur(CONFIG.downsell);d.getElementById("downBtn").textContent=eur(CONFIG.downsell);
+ function reloj(){var fin=+localStorage.getItem(KEY+"_fin")||0;if(!fin){fin=Date.now()+600000;localStorage.setItem(KEY+"_fin",fin)}clearInterval(relojT);
+  (function tick(){var r=Math.max(0,fin-Date.now()),m=Math.floor(r/60000),s2=Math.floor(r/1000)%60;d.getElementById("downReloj").textContent=m+":"+(s2<10?"0":"")+s2})();relojT=setInterval(function(){var r=Math.max(0,fin-Date.now()),m=Math.floor(r/60000),s2=Math.floor(r/1000)%60;d.getElementById("downReloj").textContent=m+":"+(s2<10?"0":"")+s2},1000)}
+ function lanzaDown(){if(Date.now()-t0p<20000||co.classList.contains("on")||down.classList.contains("on"))return;try{if(localStorage.getItem(KEY))return;localStorage.setItem(KEY,"1")}catch(e){}reloj();abre(down)}
+ window.rf28Downsell=function(){t0p=0;try{localStorage.removeItem(KEY)}catch(e){}lanzaDown()};
+ d.getElementById("downSi").addEventListener("click",function(){modoDown=true;cierra(down);abreCo()});
+ d.addEventListener("mouseout",function(e){if(e.clientY<=0&&!e.relatedTarget)lanzaDown()});
+ var oculto=0;d.addEventListener("visibilitychange",function(){if(d.hidden)oculto=Date.now();else if(oculto&&Date.now()-oculto>8000)lanzaDown()});
+ if("IntersectionObserver" in window)new IntersectionObserver(function(e){if(e[0].isIntersecting)vistoPrecio=true}).observe(d.getElementById("oferta"));
+ var picoY=0,picoT=0;addEventListener("scroll",function(){var y=scrollY,n=Date.now();if(y>picoY||n-picoT>1500){picoY=y;picoT=n}if(vistoPrecio&&picoY-y>1100&&n-picoT<1500){picoY=y;lanzaDown()}},{passive:true});
+})();
+</script>
+</body>
+</html>

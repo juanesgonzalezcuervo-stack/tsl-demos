@@ -1,0 +1,802 @@
+[
+  {
+    "id": "JD-001",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "pergunta",
+    "texto": "Qual foi a primeira coisa que você reparou em mim quando a gente se conheceu?"
+  },
+  {
+    "id": "JD-002",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "desafio",
+    "texto": "Olhe nos meus olhos por 30 segundos sem falar nada. Quem rir primeiro paga um beijo."
+  },
+  {
+    "id": "JD-003",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "pergunta",
+    "texto": "Qual música a gente ouve e você já pensa em mim?"
+  },
+  {
+    "id": "JD-004",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "escolha",
+    "texto": "Escolha: um jantar à luz de velas em casa ou uma dança lenta na sala?"
+  },
+  {
+    "id": "JD-005",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "desafio",
+    "texto": "Conte, em voz baixa, três coisas que você acha irresistíveis em mim."
+  },
+  {
+    "id": "JD-006",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "pergunta",
+    "texto": "Qual foi o nosso encontro mais divertido até hoje?"
+  },
+  {
+    "id": "JD-007",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "desafio",
+    "texto": "Dê um elogio diferente do que já me deu, daqueles que a gente guarda."
+  },
+  {
+    "id": "JD-008",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "pergunta",
+    "texto": "Que cheiro seu favorito em mim te faz querer ficar pertinho?"
+  },
+  {
+    "id": "JD-009",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "desafio",
+    "texto": "Troquem de lugar no sofá e fiquem a um palmo de distância por um minuto."
+  },
+  {
+    "id": "JD-010",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "escolha",
+    "texto": "Escolha: um beijo demorado agora ou um abraço de um minuto inteiro?"
+  },
+  {
+    "id": "JD-011",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "pergunta",
+    "texto": "Qual foi a melhor mensagem que eu já te mandei?"
+  },
+  {
+    "id": "JD-012",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "desafio",
+    "texto": "Imite como eu falo quando estou animado(a). Vale exagerar e rir juntos."
+  },
+  {
+    "id": "JD-013",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "pergunta",
+    "texto": "Se a gente pudesse viajar amanhã, para onde você me levaria?"
+  },
+  {
+    "id": "JD-014",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "desafio",
+    "texto": "Passe a ponta dos dedos pela minha mão, bem devagar, por meio minuto."
+  },
+  {
+    "id": "JD-015",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "quebrar-o-gelo",
+    "tipo": "escolha",
+    "texto": "Escolha: massagem nos pés ou cinco minutos de cafuné. Quem escolhe recebe."
+  },
+  {
+    "id": "JD-016",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "pergunta",
+    "texto": "Em que momento você sentiu que a gente estava mais conectado?"
+  },
+  {
+    "id": "JD-017",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "pergunta",
+    "texto": "O que eu faço que faz você se sentir mais amado(a)?"
+  },
+  {
+    "id": "JD-018",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "desafio",
+    "texto": "Diga uma coisa que nunca teve coragem de dizer, mas que seria bom eu saber."
+  },
+  {
+    "id": "JD-019",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "pergunta",
+    "texto": "Qual lembrança nossa te dá um sorriso na hora?"
+  },
+  {
+    "id": "JD-020",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "desafio",
+    "texto": "Segure meu rosto com as duas mãos e diga o que mais admira em mim."
+  },
+  {
+    "id": "JD-021",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "pergunta",
+    "texto": "O que você gostaria que a gente fizesse mais vezes, só nós dois?"
+  },
+  {
+    "id": "JD-022",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "pergunta",
+    "texto": "Quando foi a última vez que você se sentiu desejado(a) por mim?"
+  },
+  {
+    "id": "JD-023",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "desafio",
+    "texto": "Abrace-me por trás e fiquem em silêncio, respirando juntos, por um minuto."
+  },
+  {
+    "id": "JD-024",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "pergunta",
+    "texto": "O que te deixa à vontade para ser 100% você ao meu lado?"
+  },
+  {
+    "id": "JD-025",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "escolha",
+    "texto": "Escolha: lembrar nosso primeiro beijo ou imaginar nossa próxima aventura?"
+  },
+  {
+    "id": "JD-026",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "desafio",
+    "texto": "Escreva num papel um desejo para esta noite e entregue sem ler em voz alta."
+  },
+  {
+    "id": "JD-027",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "pergunta",
+    "texto": "Qual gesto meu, mesmo pequeno, aquece o seu coração?"
+  },
+  {
+    "id": "JD-028",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "pergunta",
+    "texto": "Que tipo de carinho você mais gostaria de receber hoje?"
+  },
+  {
+    "id": "JD-029",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "desafio",
+    "texto": "Agradeça por algo que eu fiz e que você nunca agradeceu direito."
+  },
+  {
+    "id": "JD-030",
+    "baralho": "Esquenta",
+    "nivel": "Esquenta",
+    "categoria": "conexao",
+    "tipo": "pergunta",
+    "texto": "Do que você sente mais falta na nossa intimidade e gostaria de retomar?"
+  },
+  {
+    "id": "JD-031",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Dê três beijos lentos no meu pescoço, sem pressa e sem dizer uma palavra."
+  },
+  {
+    "id": "JD-032",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Sussurre no meu ouvido o que você pensa em fazer comigo mais tarde."
+  },
+  {
+    "id": "JD-033",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Dance comigo por uma música inteira, bem colados, sem soltar a cintura."
+  },
+  {
+    "id": "JD-034",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "subir-temperatura",
+    "tipo": "escolha",
+    "texto": "Escolha: beijo na nuca ou beijo atrás da orelha? Eu escolho o outro."
+  },
+  {
+    "id": "JD-035",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Desabotoe devagar um botão da minha roupa. Só um. Vale olhar nos olhos."
+  },
+  {
+    "id": "JD-036",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Passe os lábios de leve pelo meu ombro e me diga o que sentiu."
+  },
+  {
+    "id": "JD-037",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "subir-temperatura",
+    "tipo": "pergunta",
+    "texto": "Qual parte do meu corpo você mais gosta de abraçar? Mostre com um abraço."
+  },
+  {
+    "id": "JD-038",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Faça uma massagem de dois minutos nos meus ombros, com óleo ou hidratante."
+  },
+  {
+    "id": "JD-039",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Beije minha mão, depois o pulso, depois o braço, até onde eu deixar."
+  },
+  {
+    "id": "JD-040",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "subir-temperatura",
+    "tipo": "escolha",
+    "texto": "Escolha: um beijo bem demorado agora ou três beijinhos provocantes?"
+  },
+  {
+    "id": "JD-041",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "fantasias",
+    "tipo": "pergunta",
+    "texto": "Se a gente fosse desconhecidos num bar, como você tentaria me conquistar?"
+  },
+  {
+    "id": "JD-042",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "fantasias",
+    "tipo": "desafio",
+    "texto": "Finja que acabamos de nos conhecer e me convide para dançar."
+  },
+  {
+    "id": "JD-043",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "fantasias",
+    "tipo": "pergunta",
+    "texto": "Em que lugar bonito do mundo você gostaria de me beijar pela primeira vez de novo?"
+  },
+  {
+    "id": "JD-044",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "fantasias",
+    "tipo": "desafio",
+    "texto": "Escolha um sotaque ou personagem e me dê boa-noite como se fosse um encontro às cegas."
+  },
+  {
+    "id": "JD-045",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "fantasias",
+    "tipo": "escolha",
+    "texto": "Escolha: um encontro num hotel de charme ou um piquenique à meia-noite?"
+  },
+  {
+    "id": "JD-046",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "fantasias",
+    "tipo": "pergunta",
+    "texto": "Qual cena de filme romântico você gostaria de reproduzir comigo?"
+  },
+  {
+    "id": "JD-047",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "fantasias",
+    "tipo": "desafio",
+    "texto": "Escreva um bilhete misterioso para mim, como se fosse um admirador secreto."
+  },
+  {
+    "id": "JD-048",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "fantasias",
+    "tipo": "pergunta",
+    "texto": "Se eu aparecesse com uma roupa que você adora, qual seria?"
+  },
+  {
+    "id": "JD-049",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "surpresa",
+    "tipo": "desafio",
+    "texto": "Surpresa: feche os olhos e deixe eu escolher onde vai ser o próximo beijo."
+  },
+  {
+    "id": "JD-050",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "surpresa",
+    "tipo": "escolha",
+    "texto": "Surpresa: jogue uma moeda. Cara, você manda um beijo; coroa, eu mando dois."
+  },
+  {
+    "id": "JD-051",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "surpresa",
+    "tipo": "desafio",
+    "texto": "Surpresa: fique em silêncio por um minuto enquanto eu te faço carinho no cabelo."
+  },
+  {
+    "id": "JD-052",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "surpresa",
+    "tipo": "desafio",
+    "texto": "Surpresa: pegue um cubo de gelo e me provoque de leve no braço."
+  },
+  {
+    "id": "JD-053",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "surpresa",
+    "tipo": "pergunta",
+    "texto": "Surpresa: me diga um segredo bom que você guardou só para esta noite."
+  },
+  {
+    "id": "JD-054",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "surpresa",
+    "tipo": "desafio",
+    "texto": "Surpresa: me dê um beijo de olhos fechados e adivinhe qual parte eu escolhi."
+  },
+  {
+    "id": "JD-055",
+    "baralho": "Ação",
+    "nivel": "Morno",
+    "categoria": "surpresa",
+    "tipo": "escolha",
+    "texto": "Surpresa: troquem de camiseta. Cada um fica com o cheiro do outro."
+  },
+  {
+    "id": "JD-056",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Venda meus olhos e beije o que eu deixar você encontrar, por dois minutos."
+  },
+  {
+    "id": "JD-057",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Tire uma peça de roupa minha, bem devagar, como quem abre um presente."
+  },
+  {
+    "id": "JD-058",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Faça um caminho de beijos do meu pescoço até a barriga, sem pressa."
+  },
+  {
+    "id": "JD-059",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "subir-temperatura",
+    "tipo": "escolha",
+    "texto": "Escolha: massagem com óleo morno nas costas ou beijos pela clavícula?"
+  },
+  {
+    "id": "JD-060",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Deixe suas mãos explorarem as minhas costas enquanto eu fico de olhos fechados."
+  },
+  {
+    "id": "JD-061",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Sente no meu colo, de frente, e beije-me como na época em que a gente se conheceu."
+  },
+  {
+    "id": "JD-062",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "subir-temperatura",
+    "tipo": "pergunta",
+    "texto": "Qual toque meu faz você perder o fôlego? Mostre agora, em mim."
+  },
+  {
+    "id": "JD-063",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Sopre devagar na minha pele, do pescoço ao ombro, e observe o que acontece."
+  },
+  {
+    "id": "JD-064",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Deixe as luzes baixas e tire a sua própria camisa olhando para mim."
+  },
+  {
+    "id": "JD-065",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "subir-temperatura",
+    "tipo": "escolha",
+    "texto": "Escolha: eu fico parado(a) e você conduz, ou você fica parado(a) e eu conduzo?"
+  },
+  {
+    "id": "JD-066",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "fantasias",
+    "tipo": "desafio",
+    "texto": "Roleplay: somos dois estranhos em um elevador. Quem dá o primeiro passo?"
+  },
+  {
+    "id": "JD-067",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "fantasias",
+    "tipo": "desafio",
+    "texto": "Faça de conta que sou o(a) seu(sua) chefe e você veio pedir um favor especial."
+  },
+  {
+    "id": "JD-068",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "fantasias",
+    "tipo": "pergunta",
+    "texto": "Qual personagem de filme você gostaria que eu interpretasse esta noite?"
+  },
+  {
+    "id": "JD-069",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "fantasias",
+    "tipo": "desafio",
+    "texto": "Receba-me à porta como num hotel cinco estrelas, com uma taça e um beijo."
+  },
+  {
+    "id": "JD-070",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "fantasias",
+    "tipo": "escolha",
+    "texto": "Escolha: o(a) viajante misterioso(a) ou o(a) vizinho(a) sedutor(a)?"
+  },
+  {
+    "id": "JD-071",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "fantasias",
+    "tipo": "desafio",
+    "texto": "Seja o(a) fotógrafo(a) e eu o modelo. Dirija cada pose com carinho e malícia."
+  },
+  {
+    "id": "JD-072",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "fantasias",
+    "tipo": "pergunta",
+    "texto": "Qual lugar da casa você gostaria de transformar no nosso cenário secreto?"
+  },
+  {
+    "id": "JD-073",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "fantasias",
+    "tipo": "desafio",
+    "texto": "Uma noite de gala: vistam-se bem, brindem e depois se ajudem a desvestir."
+  },
+  {
+    "id": "JD-074",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "surpresa",
+    "tipo": "desafio",
+    "texto": "Surpresa: eu escolho uma música e você dança só para mim, sem tirar os olhos."
+  },
+  {
+    "id": "JD-075",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "surpresa",
+    "tipo": "desafio",
+    "texto": "Surpresa: use uma pena ou um tecido macio para me provocar por um minuto."
+  },
+  {
+    "id": "JD-076",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "surpresa",
+    "tipo": "escolha",
+    "texto": "Surpresa: cara, eu escolho a próxima ousadia; coroa, é você quem escolhe."
+  },
+  {
+    "id": "JD-077",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "surpresa",
+    "tipo": "desafio",
+    "texto": "Surpresa: beije-me em três lugares que eu nunca imaginaria. Dica: sem pressa."
+  },
+  {
+    "id": "JD-078",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "surpresa",
+    "tipo": "desafio",
+    "texto": "Surpresa: amarre de leve meus pulsos com um lenço de seda. Eu confio em você."
+  },
+  {
+    "id": "JD-079",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "surpresa",
+    "tipo": "pergunta",
+    "texto": "Surpresa: conte o que você estava imaginando agora e me deixe adivinhar o resto."
+  },
+  {
+    "id": "JD-080",
+    "baralho": "Ação",
+    "nivel": "Quente",
+    "categoria": "surpresa",
+    "tipo": "desafio",
+    "texto": "Surpresa: apague as luzes e me guie pela casa só com as mãos e a voz."
+  },
+  {
+    "id": "JD-081",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Faça um striptease lento, de música e luz baixa, só para me enlouquecer."
+  },
+  {
+    "id": "JD-082",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Massagem sensual com óleo por dez minutos. Eu só devo pedir mais."
+  },
+  {
+    "id": "JD-083",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Seja a(o) condutor(a) agora: eu fico quieto(a) e você decide o ritmo."
+  },
+  {
+    "id": "JD-084",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "subir-temperatura",
+    "tipo": "pergunta",
+    "texto": "Diga em voz alta o que você mais deseja agora. Eu escuto sem interromper."
+  },
+  {
+    "id": "JD-085",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Beijos sem parar, por cinco minutos, do pescoço aos pés. Sem pular nada."
+  },
+  {
+    "id": "JD-086",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Faça com que eu implore por um beijo, só com olhares e provocações."
+  },
+  {
+    "id": "JD-087",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "subir-temperatura",
+    "tipo": "escolha",
+    "texto": "Escolha: lençóis de seda e velas, ou chuveiro quente juntos?"
+  },
+  {
+    "id": "JD-088",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "subir-temperatura",
+    "tipo": "desafio",
+    "texto": "Ordem do dia: fique exatamente como estiver e eu me aproximo bem devagar."
+  },
+  {
+    "id": "JD-089",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "fantasias",
+    "tipo": "desafio",
+    "texto": "Roleplay: um encontro proibido no último dia de férias. Improvise a cena."
+  },
+  {
+    "id": "JD-090",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "fantasias",
+    "tipo": "desafio",
+    "texto": "Escolham papéis opostos ao do dia a dia e vivam a noite assim, sem sair do personagem."
+  },
+  {
+    "id": "JD-091",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "fantasias",
+    "tipo": "pergunta",
+    "texto": "Qual fantasia você nunca contou? Conte só o que se sentir à vontade."
+  },
+  {
+    "id": "JD-092",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "fantasias",
+    "tipo": "desafio",
+    "texto": "Passe uma noite como se fosse a primeira vez que a gente se tocou."
+  },
+  {
+    "id": "JD-093",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "fantasias",
+    "tipo": "escolha",
+    "texto": "Escolha: sedução em silêncio total ou sedução só com sussurros?"
+  },
+  {
+    "id": "JD-094",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "fantasias",
+    "tipo": "desafio",
+    "texto": "Escreva um roteiro de três linhas para esta noite e encenem juntos."
+  },
+  {
+    "id": "JD-095",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "fantasias",
+    "tipo": "desafio",
+    "texto": "Fantasia livre: um de vocês escolhe o tema e o outro aceita ou salta a carta."
+  },
+  {
+    "id": "JD-096",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "surpresa",
+    "tipo": "desafio",
+    "texto": "Surpresa: olhos vendados e mãos livres. Descubra quem sou só pelo toque."
+  },
+  {
+    "id": "JD-097",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "surpresa",
+    "tipo": "desafio",
+    "texto": "Surpresa: eu conduzo por dez minutos e você apenas sente. Depois trocamos."
+  },
+  {
+    "id": "JD-098",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "surpresa",
+    "tipo": "escolha",
+    "texto": "Surpresa: jogue o dado. Quanto sair, esse é o número de beijos em lugares inusitados."
+  },
+  {
+    "id": "JD-099",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "surpresa",
+    "tipo": "desafio",
+    "texto": "Surpresa: sem roupa de cima, só a luz de uma vela. Quem toca primeiro?"
+  },
+  {
+    "id": "JD-100",
+    "baralho": "Ação",
+    "nivel": "Pegando Fogo",
+    "categoria": "surpresa",
+    "tipo": "desafio",
+    "texto": "Surpresa: a noite é toda sua. Peça o que quiser, dentro do que nos faz bem."
+  }
+]

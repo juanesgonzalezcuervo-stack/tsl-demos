@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Mi área · Reto Firme 28</title>
+<meta name="theme-color" content="#150b17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23ff5a3c%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%23150b17%22 font-family=%22sans-serif%22%3E28%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/premium.css">
+<script src="../assets/config.js"></script>
+<script src="../assets/ofertas.js"></script>
+<style>
+.wrap{max-width:1080px}
+.hero{text-align:center;padding:54px 0 20px}
+.hero h1{font-size:clamp(38px,6.4vw,68px);margin-top:14px;text-wrap:balance}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--ac2),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:16px auto 0;color:var(--tx2);font-size:18px}
+.card{border-radius:24px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line)}
+.sec{margin-top:44px}.sec>h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}.sec>p.s{color:var(--tx2);margin-bottom:18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.pills span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;background:rgba(111,224,168,.1);color:var(--ok);border:1px solid rgba(111,224,168,.25)}
+.pills svg{width:15px;height:15px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.prod{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 18px 20px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012));border:1px solid var(--line);overflow:hidden}
+.prod .esc{height:190px;display:grid;place-items:center;margin-bottom:12px;position:relative}
+.prod .esc:after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,138,91,.28),transparent);z-index:-1}
+.prod h3{font-size:19px;line-height:1.15}.prod p{font-size:14px;color:var(--tx2);margin:6px 0 14px;flex:1}
+.prod .btn{min-height:48px;font-size:15px;padding:12px 18px}
+.prod .tag{position:absolute;top:14px;left:14px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:rgba(255,90,60,.15);color:var(--ac2)}
+.prod .tag.ok{background:rgba(111,224,168,.12);color:var(--ok)}
+.prod.lock .libro{filter:grayscale(.85) brightness(.55)}
+.prod.lock .cand{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(21,11,23,.85);border:1px solid var(--line2);z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.prod.lock .cand svg{width:26px;height:26px;color:var(--ac2)}
+.prod .pr{font-weight:800;margin-bottom:10px}.prod .pr s{color:var(--tx3);font-weight:600;margin-right:6px}
+.ghost{background:transparent;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:99px;border:1px solid var(--line2);font-weight:700;font-size:15px;color:var(--tx);width:100%}
+.ghost:hover{background:rgba(255,255,255,.05)}
+.prod .libro{--w:118px;--h:170px;--d:18px}
+footer{text-align:center;color:var(--tx3);font-size:13px;padding:50px 0 40px}
+@media(max-width:560px){.hero{padding-top:36px}.prods{grid-template-columns:1fr}.card{padding:20px}}
+.top{position:sticky;top:0;z-index:10;background:rgba(21,11,23,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
+.logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:20px}.logo b{color:var(--ac2)}
+.top a.sm{font-size:14px;font-weight:700;color:var(--tx2)}
+.hoy{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;margin-top:36px;padding:30px;border-radius:30px;background:radial-gradient(70% 90% at 100% 0%,rgba(255,90,60,.28),transparent 60%),linear-gradient(180deg,#2a1830,#1a0e1d);border:1px solid var(--line2);overflow:hidden}
+.hoy h1{font-size:clamp(32px,5vw,54px);margin:10px 0 10px}.hoy h1 em{font-style:normal;color:var(--ac2)}
+.hoy p{color:var(--tx2)}
+.barra{height:10px;border-radius:10px;background:rgba(255,255,255,.1);overflow:hidden;margin:18px 0 8px}.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:10px;transition:width .8s var(--ease)}
+.hoy .mut{font-size:14px;color:var(--tx3)}
+.hoy .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hoy .ctas .btn{width:auto}
+.movil{justify-self:center;width:200px;padding:8px;border-radius:34px;background:linear-gradient(160deg,#3b2440,#120913);box-shadow:0 40px 70px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12),0 0 80px -10px rgba(255,90,60,.5);transform:rotate(4deg)}
+.movil img{border-radius:27px}
+.emp{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.emp li{position:relative;padding:18px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s}
+.emp li:hover{background:rgba(255,255,255,.06)}
+.emp li .ck{position:absolute;top:16px;right:16px;width:26px;height:26px;border-radius:8px;border:2px solid rgba(255,138,91,.6);display:grid;place-items:center}
+.emp li .ck svg{width:15px;height:15px;color:var(--acTx);opacity:0}
+.emp li.ok{border-color:rgba(111,224,168,.4);background:rgba(111,224,168,.06)}.emp li.ok .ck{background:var(--ok);border-color:transparent}.emp li.ok .ck svg{opacity:1}
+.emp b{display:block;font-size:16px;padding-right:34px}.emp span{display:block;color:var(--tx2);font-size:14px;margin:4px 0 10px}.emp a{font-size:14px;font-weight:800;color:var(--ac2)}
+.emp small{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+.f2{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:26px;border-radius:26px;background:linear-gradient(135deg,rgba(106,63,200,.25),rgba(194,24,91,.15));border:1px solid rgba(160,120,255,.3)}
+.f2 .libro{--w:120px;--h:172px;--d:18px}
+.f2 h3{font-size:26px}.f2 p{color:var(--tx2);margin:6px 0 14px}.f2 .ctas{display:flex;gap:10px;flex-wrap:wrap}.f2 .btn,.f2 .ghost{width:auto}
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,5,12,.74);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.on{opacity:1;pointer-events:auto}
+.modal .hj{position:relative;width:100%;max-width:440px;border-radius:26px;padding:26px;background:linear-gradient(180deg,#2a1830,#1a0e1d);border:1px solid var(--line2);text-align:center}
+.modal .x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;color:var(--tx3);font-size:28px;cursor:pointer}
+.modal .libro{--w:110px;--h:158px;--d:16px;margin:8px auto 16px}
+.modal h3{font-size:24px}.modal p{color:var(--tx2);margin:8px 0 14px;font-size:15px}
+.modal .pr{font-family:'Bricolage Grotesque';font-size:44px;font-weight:800}.modal .pr s{font-size:20px;color:var(--tx3);margin-right:10px}
+.modal .seg{font-size:13px;color:var(--tx3);margin-top:10px}
+@media(max-width:860px){.hoy{grid-template-columns:1fr}.movil{display:none}.emp{grid-template-columns:1fr}}
+@media(max-width:560px){.hoy{padding:22px}.f2{grid-template-columns:1fr;text-align:center;justify-items:center}.f2 .ctas{justify-content:center}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5b"/><stop offset="1" stop-color="#ff5a3c"/></linearGradient></defs>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+ <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15l2 2 4-4"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18M6 17v-4M11 17V9M16 17v-7M21 5l-5 5-4-3-6 6"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 4s-1 4 4 4zm0 0s1.5-5 4-4 1 4-4 4z"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.3 3.6 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.8C19.5 15.4 12 20 12 20z"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+ <symbol id="i-ear" viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7"/><path d="M12 3a7 7 0 0 1 7 7c0 3-2 4-3 5.5S15 19 13 20.5 9 21 9 19"/><path d="M9 10a3 3 0 0 1 6 0c0 2-2 2.5-2 4"/></symbol>
+ <symbol id="i-steps" viewBox="0 0 24 24"><path d="M4 20h4v-4h4v-4h4V8h4V4"/></symbol>
+ <symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></symbol>
+</svg>
+<header class="top"><div class="wrap"><div class="logo">Reto <b>Firme</b> 28</div><a class="sm" href="../area-r28k9q/">Abrir mi reto →</a></div></header>
+<main class="wrap">
+ <section class="hoy">
+  <div>
+   <span class="kick" id="kHoy">Tu área</span>
+   <h1 id="hHoy">Esto es tuyo. <em>Y este rato también.</em></h1>
+   <p>Durante años has sido la última de tu propia lista. Aquí no: 25 minutos al día, en tu salón, con una voz que te dice qué toca.</p>
+   <div class="barra"><i id="barra"></i></div>
+   <div class="mut" id="ptxt">0 de 28 días hechos</div>
+   <div class="ctas"><a class="btn brilla" href="../area-r28k9q/" id="bHoy">▶ Hacer el día 1</a></div>
+  </div>
+  <div class="movil" aria-hidden="true"><img src="../img/app-temporizador.webp" alt="" width="390" height="844"></div>
+ </section>
+ <section class="sec">
+  <h2>Empieza por aquí</h2><p class="s">Tres pasos y ya estás dentro. Márcalos cuando los hagas.</p>
+  <ol class="emp" id="emp">
+   <li data-k="test"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><small>Paso 1</small><b>Haz el test de nivel</b><span>1 minuto para empezar en tu nivel.</span><a href="../test/">Hacer el test →</a></li>
+   <li data-k="plan"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><small>Paso 2</small><b>Descarga tu plan y el calendario</b><span>Pégalo en la nevera: verlo cada día es la mitad del trabajo.</span><a href="../descargas/regalo-calendario-28.pdf" download>Descargar calendario →</a></li>
+   <li data-k="dia1"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><small>Paso 3</small><b>Haz tu día 1 con la voz</b><span>Dale al play. Hoy, aunque sea tarde.</span><a href="../area-r28k9q/">Abrir el temporizador →</a></li>
+  </ol>
+ </section>
+ <section class="sec" id="secF2" hidden></section>
+ <section class="sec"><h2>Tus PDF</h2><p class="s">Para leer en el móvil o imprimir. Son tuyos para siempre.</p><div class="prods" id="mios"></div></section>
+ <section class="sec"><h2>Tus regalos</h2><p class="s">Entraron con tu reto.</p><div class="prods" id="regalos"></div></section>
+ <section class="sec" id="secLock"><h2>Desbloquea más</h2><p class="s">Complementos pensados para lo que te pasa entre semana. Pago único, se añaden al momento a tu área.</p><div class="prods" id="lock"></div></section>
+ <footer><span>Reto Firme 28 · Soporte: <span data-soporte></span></span><br>Este reto es ejercicio general para personas sanas y no sustituye el consejo de un profesional de la salud.</footer>
+</main>
+<div class="modal" id="mod" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="hj">
+ <button class="x" type="button" aria-label="Cerrar" id="mX">×</button>
+ <div id="mLib"></div><h3 id="mT"></h3><p id="mD"></p><div class="pr" id="mP"></div>
+ <a class="btn brilla" href="#" id="mPagar" style="margin-top:14px">Desbloquear</a>
+ <div class="seg">Pago único · Acceso inmediato · Garantía de 7 días</div>
+</div></div>
+<script>
+(function(){var d=document,c=RF28.lee();RF28.guarda(c);var $=function(i){return d.getElementById(i)};
+ function libro(p,cl){return '<div class="libro tilt'+(cl||"")+'"><div class="lb3"><img class="cara" src="../img/'+p.img+'.webp" alt="" width="420" height="603" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div>'}
+ function nombreArchivo(p){return p.pdf.split("/").pop()}
+ function card(p){var t={principal:"Incluido",regalo:"Regalo",bump:"Añadido",upsell:"Fase 2"}[p.g];
+  return '<div class="prod"><span class="tag ok">'+t+'</span><div class="esc">'+libro(p)+'</div><h3>'+p.tit+'</h3><p>'+p.desc+'</p><a class="btn" href="../'+p.pdf+'" download="'+nombreArchivo(p)+'" data-dl="'+p.id+'">Descargar PDF</a></div>'}
+ function lockCard(p){return '<div class="prod lock"><span class="tag">'+(p.g==="upsell"?"Fase 2":"Extra")+'</span><span class="cand"><svg class="i"><use href="#i-lock"/></svg></span><div class="esc">'+libro(p)+'</div><h3>'+p.tit+'</h3><p>'+p.desc+'</p><div class="pr"><s>'+RF28.eur(p.valor)+'</s>'+RF28.eur(p.precio)+'</div><button class="ghost" type="button" data-un="'+p.id+'">Desbloquear</button></div>'}
+ function pinta(){
+  var P=RF28.productos;
+  $("mios").innerHTML=P.filter(function(p){return (p.g==="principal"||p.g==="bump")&&RF28.tiene(c,p.id)}).map(card).join("");
+  $("regalos").innerHTML=P.filter(function(p){return p.g==="regalo"}).map(card).join("");
+  var lk=P.filter(function(p){return (p.g==="bump"||p.g==="upsell")&&!RF28.tiene(c,p.id)});
+  $("lock").innerHTML=lk.map(lockCard).join("");$("secLock").hidden=!lk.length;
+  var f2=P.filter(function(p){return p.id==="fase2"})[0];
+  if(RF28.tiene(c,"fase2")){$("secF2").hidden=false;$("secF2").innerHTML='<div class="f2">'+libro(f2)+'<div><span class="kick">Desbloqueado</span><h3>Tu Fase 2: días 29 a 56</h3><p>El día 29 es donde siempre lo dejabas. Esta vez ya tienes los 28 días siguientes listos, también en el temporizador por voz.</p><div class="ctas"><a class="btn" href="../area-r28k9q/#fase2">▶ Abrir Fase 2</a><a class="ghost" href="../'+f2.pdf+'" download="'+nombreArchivo(f2)+'">Descargar PDF</a></div></div></div>'}else $("secF2").hidden=true;
+  var est={};try{est=JSON.parse(localStorage.getItem("rf28_estado")||"{}")}catch(e){}
+  var h=(est.hechos&&est.hechos.reto)||{},n=Object.keys(h).length;
+  $("barra").style.width=(n/28*100)+"%";$("ptxt").textContent=n+" de 28 días hechos";
+  var sig=Math.min(28,n+1);$("bHoy").textContent=n>=28?"▶ Ver mi reto":"▶ Hacer el día "+sig;if(n>0)$("kHoy").textContent="Vas por el día "+sig;
+  var pasos=c.pasos||{};if(n>0)pasos.dia1=1;
+  [].forEach.call($("emp").children,function(li){li.classList.toggle("ok",!!pasos[li.dataset.k])});
+ }
+ $("emp").addEventListener("click",function(e){var li=e.target.closest("li");if(!li)return;c.pasos=c.pasos||{};if(e.target.closest("a"))c.pasos[li.dataset.k]=1;else c.pasos[li.dataset.k]=c.pasos[li.dataset.k]?0:1;RF28.guarda(c);pinta()});
+ // Desbloquear: otra oportunidad de venta (en esta versión el pago se simula)
+ var mod=$("mod"),act=null,foco=null;
+ d.addEventListener("click",function(e){var b=e.target.closest("[data-un]");if(!b)return;act=RF28.productos.filter(function(p){return p.id===b.dataset.un})[0];foco=b;
+  $("mLib").innerHTML=libro(act);$("mT").textContent=act.tit;$("mD").textContent=act.desc;$("mP").innerHTML="<s>"+RF28.eur(act.valor)+"</s>"+RF28.eur(act.precio);$("mPagar").textContent="Desbloquear por "+RF28.eur(act.precio);$("mPagar").style.pointerEvents="";
+  mod.classList.add("on");setTimeout(function(){$("mX").focus()},50)});
+ function cierra(){mod.classList.remove("on");foco&&foco.focus()}
+ $("mX").onclick=cierra;mod.addEventListener("click",function(e){if(e.target===mod)cierra()});d.addEventListener("keydown",function(e){if(e.key==="Escape"&&mod.classList.contains("on"))cierra()});
+ $("mPagar").addEventListener("click",function(e){e.preventDefault();RF28.procesa(this,"Procesando pago seguro…",function(){if(act.g==="bump"){if(c.b.indexOf(act.id)<0)c.b.push(act.id)}else c.up=1;RF28.guarda(c);cierra();pinta();var el=d.querySelector('[data-dl="'+act.id+'"]')||$("secF2");el&&el.scrollIntoView({behavior:"smooth",block:"center"})})});
+ // Inclinación 3D
+ d.addEventListener("pointermove",function(e){var el=e.target.closest&&e.target.closest(".tilt");if(!el)return;var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty("--ry",(24+x*26)+"deg");el.style.setProperty("--rx",(4-y*16)+"deg");el.style.setProperty("--gx",(30+x*90)+"%")});
+ d.addEventListener("pointerout",function(e){var el=e.target.closest&&e.target.closest(".tilt");if(el&&!el.contains(e.relatedTarget)){["--ry","--rx","--gx"].forEach(function(p){el.style.removeProperty(p)})}});
+ pinta();
+ var s=d.querySelector("[data-soporte]");if(s&&window.CONFIG)s.textContent=CONFIG.SOPORTE||"";
+})();
+</script>
+</body>
+</html>

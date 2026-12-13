@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0e13">
+<title>¡Bienvenido al taller! · El Cuaderno Visual del Soldador</title>
+<link rel="stylesheet" href="../assets/tsl.css">
+<link rel="stylesheet" href="../assets/ofertas.css">
+<style>
+.wel{min-height:100vh;display:grid;align-items:center;padding:40px 0;background:radial-gradient(700px 420px at 50% 0,rgba(255,106,26,.22),transparent 70%)}
+.wel .wrap{max-width:720px;text-align:center}
+.wel h1{font-size:clamp(38px,7vw,64px);line-height:1;margin:14px 0 16px}
+.okb{display:inline-flex;gap:8px;align-items:center;background:rgba(52,200,112,.14);color:var(--ok);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.rec{margin:26px auto 0;max-width:520px;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.rec h3{font-size:15px;margin-bottom:8px}.rec li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+.rec li:first-child{border-top:0}.rec li span:last-child{color:var(--ok);font-weight:800;white-space:nowrap}
+.mis{margin:22px auto 0;max-width:520px;text-align:left;border-left:3px solid var(--sun);padding:6px 0 6px 14px;color:var(--txt2)}
+</style>
+</head>
+<body>
+<main class="wel"><div class="wrap">
+  <div class="logo" style="justify-content:center;margin-bottom:22px"><b>OV</b>Oficios a la Vista</div>
+  <span class="okb">✓ Pago confirmado</span>
+  <h1>Hoy dejaste de ser <em class="w">el ayudante</em></h1>
+  <p class="lead" style="margin:0 auto">Lo que antes aprendías a regaños y viendo de lejos, ahora lo tienes dibujado, en orden y en tu bolsillo. Tu taller ya está abierto.</p>
+  <div class="rec"><h3>Lo que ya es tuyo</h3><ul id="lista"></ul></div>
+  <p class="mis"><b>Tu misión de hoy:</b> abre el tema 1 del cuaderno esta noche y pega la lámina de amperaje junto a tu máquina. Mañana ya no llegas al taller igual.</p>
+  <a class="btn shine" href="../area/" style="margin-top:24px">Entrar a mi área de alumno →</a>
+  <p class="trust" style="justify-content:center">Guarda esta página en favoritos: tu acceso también te llega a tu correo.</p>
+</div></main>
+<script src="../assets/compra.js"></script>
+<script>
+(function(){
+  var c=CSMX_COMPRA.leer()||{bumps:[]};
+  var N={b1:"40 diseños listos para vender",b2:"Calculadora de material y cotización",b3:"Herrería decorativa paso a paso"};
+  var it=["El Cuaderno Visual del Soldador","5 bonos y 6 láminas para el taller"].concat((c.bumps||[]).map(function(b){return N[b]}).filter(Boolean));
+  if(c.pro) it.push("Taller Pro: de aprendiz a herrero");
+  document.getElementById("lista").innerHTML=it.map(function(x){return "<li><span>"+x+"</span><span>✓ Listo</span></li>"}).join("");
+})();
+</script>
+</body>
+</html>

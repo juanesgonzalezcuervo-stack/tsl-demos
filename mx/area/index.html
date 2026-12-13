@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0e13">
+<title>Mi taller · Área de alumno · El Cuaderno Visual del Soldador</title>
+<link rel="stylesheet" href="../assets/tsl.css">
+<link rel="stylesheet" href="../assets/ofertas.css">
+<style>
+.ar{max-width:1080px;margin:0 auto;padding:22px 18px 70px}
+.ar-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.ar-top small{color:var(--mut);font-weight:700}
+.ar-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;margin:28px 0 8px}
+.ar-hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.02;margin:8px 0 10px}
+.prog{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:18px}
+.prog b{font-family:'Archivo Black';font-weight:400;font-size:34px;color:var(--sun)}
+.prog .trk{height:10px;border-radius:9px;background:var(--s2);overflow:hidden;margin:10px 0 8px}.prog .trk i{display:block;height:100%;background:linear-gradient(90deg,var(--arc),var(--sun));border-radius:9px;transition:width .6s var(--ease)}
+.prog small{color:var(--mut)}
+.start{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:22px 0 6px;padding:14px 16px;border-radius:18px;background:linear-gradient(90deg,rgba(255,194,26,.14),rgba(255,106,26,.06));border:1px solid rgba(255,194,26,.4)}
+.start i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sun);color:#111;font-family:'Archivo Black'}
+.start p{margin:0;font-size:14.5px;color:var(--txt2)}.start b{color:var(--txt)}
+.grp{margin-top:34px}.grp h2{font-size:22px;margin-bottom:4px}.grp>p{color:var(--mut);margin-bottom:14px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.it{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column}
+.it .stage{padding:20px 26px 24px}.it .stage .book{width:52%}
+.it h3{font-size:17px;margin:12px 2px 4px}.it p{color:var(--mut);font-size:13.5px;margin:0 2px 12px;flex:1}
+.it .acts{display:flex;gap:8px;flex-wrap:wrap}
+.it .acts a,.it .acts button{flex:1;min-width:120px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;font-weight:800;font-size:14.5px;text-decoration:none;cursor:pointer;border:0}
+.dl{background:linear-gradient(180deg,var(--arc2),var(--arc));color:#fff}
+.sec2{background:var(--s2);color:var(--txt);border:1px solid var(--line2)!important}
+.it.done:after{content:"✓ Abierto";position:absolute;top:22px;left:22px;z-index:3;background:var(--ok);color:#06210f;font-weight:800;font-size:11.5px;padding:4px 8px;border-radius:7px}
+.it.lock .stage{filter:grayscale(.85) brightness(.6)}
+.it.lock .padl{position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:4;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(11,14,19,.85);border:1px solid var(--line2);font-size:26px}
+.it.lock .unl{background:linear-gradient(180deg,#ffd65a,var(--sun));color:#111}
+.it .pz{font-size:12px;color:var(--sun);font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0 2px}
+.items.uno{grid-template-columns:1fr}.it.wide{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:center;max-width:760px}.it.wide h3{font-size:22px;margin-top:0}.it.wide p{flex:none}
+@media(max-width:600px){.it.wide{grid-template-columns:1fr}}
+.cert{margin-top:34px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:18px;border-radius:20px;background:var(--s1);border:1px dashed var(--line2)}
+.cert b{font-size:36px}.cert p{margin:0;color:var(--txt2)}
+@media(max-width:800px){.ar-hero{grid-template-columns:1fr}.start{grid-template-columns:auto 1fr}.start a{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main class="ar">
+  <div class="ar-top"><div class="logo"><b>OV</b>Oficios a la Vista</div><small>Mi taller · área de alumno</small></div>
+  <section class="ar-hero">
+    <div><span class="kick">Bienvenido a tu taller</span><h1>Aquí empieza el <em class="w">maestro</em> que vas a ser</h1>
+      <p class="lead">Nadie te va a regañar aquí. Abre un tema, practícalo en un sobrante y vuelve por el siguiente. Cada guía que abres se marca sola.</p></div>
+    <div class="prog"><small>Tu avance</small><div><b id="pct">0%</b></div><div class="trk"><i id="bar" style="width:0"></i></div><small id="cnt">0 de 0 guías abiertas</small></div>
+  </section>
+  <div class="start"><i>1</i><p><b>Empieza por aquí:</b> abre el cuaderno, lee la Parte I (herramientas y seguridad) y pega la lámina de amperaje junto a tu máquina. Es lo que separa al que improvisa del que sabe.</p><a class="btn" href="#" data-first style="min-height:46px;padding:10px 18px;font-size:15px">Abrir el cuaderno</a></div>
+  <div id="grupos"></div>
+  <div class="cert"><b>🏅</b><p id="certp"><b>Constancia de estudio.</b> Se activa cuando abras todas tus guías. Imprímela y ponla en tu taller.</p></div>
+</main>
+<script src="../assets/compra.js"></script>
+<script>
+(function(){
+var D="../descargas/";
+var P=[
+ {g:"main",id:"cuaderno",t:"El Cuaderno Visual del Soldador",d:"60 temas, uno por página, con dibujo, pasos y el error marcado en rojo.",pdf:"cuaderno-visual-del-soldador.pdf",c:"cuaderno"},
+ {g:"reg",id:"bono-1",t:"Bono 1 · Listas de corte",d:"5 trabajos con cada pieza, su perfil y cuántos tramos comprar.",pdf:"bono-1-listas-de-corte.pdf",c:"bono-1"},
+ {g:"reg",id:"bono-2",t:"Bono 2 · Diagnóstico rápido",d:"35 problemas: qué pasa, la causa probable y qué hacer.",pdf:"bono-2-diagnostico-rapido.pdf",c:"bono-2"},
+ {g:"reg",id:"bono-3",t:"Bono 3 · Guía de la casa de aceros",d:"Perfiles, tubos, láminas y herrajes: cómo pedir cada uno.",pdf:"bono-3-guia-casa-de-aceros.pdf",c:"bono-3"},
+ {g:"reg",id:"bono-4",t:"Bono 4 · Cobrar y chambear",d:"Cotiza por metro, kilo o pieza, con plantilla y recibo.",pdf:"bono-4-cobrar-y-chambear.pdf",c:"bono-4"},
+ {g:"reg",id:"bono-5",t:"Bono 5 · Elige bien tu equipo",d:"Máquina, electrodos, discos y careta en 3 niveles.",pdf:"bono-5-elige-tu-equipo.pdf",c:"bono-5"},
+ {g:"reg",id:"laminas",t:"6 láminas para el taller",d:"Amperaje, electrodos, perfiles, defectos y checklists para imprimir.",pdf:"laminas-para-el-taller.pdf",c:"laminas"},
+ {g:"ext",id:"b1",t:"40 diseños listos para vender",d:"Para que nunca más te quedes en blanco cuando te pidan algo bonito.",pdf:"bump-40-disenos-listos-para-vender.pdf",c:"bump-1",precio:79},
+ {g:"ext",id:"b2",t:"Calculadora de material y cotización",d:"Tramos, kilos, costo y tu precio en 5 minutos. Para no volver a trabajar gratis.",pdf:"bump-calculadora-de-material-y-cotizacion.pdf",c:"bump-2",precio:59,app:"../calculadora/"},
+ {g:"ext",id:"b3",t:"Herrería decorativa paso a paso",d:"Volutas, lanzas y canastas con 6 plantillas a tamaño real. El trabajo que se cobra el doble.",pdf:"bump-herreria-decorativa-paso-a-paso.pdf",c:"bump-3",precio:69},
+ {g:"pro",id:"pro",t:"Taller Pro: de aprendiz a herrero",d:"Plan de 30 días, 12 proyectos guiados y el kit para tus primeros 5 clientes.",pdf:"taller-pro-de-aprendiz-a-herrero.pdf",c:"upsell",precio:297}
+];
+var G={main:["Tu cuaderno","El corazón de todo: empieza aquí."],reg:["Tus 6 regalos","Para comprar bien, cobrar bien y no echar a perder material."],ext:["Tus extras","Lo que agregaste a tu pedido, y lo que todavía puedes desbloquear."],pro:["Taller Pro","El plan para pasar de aprendiz a herrero que cobra."]};
+var c=CSMX_COMPRA.leer()||{bumps:[],pro:false};
+var K="csmx_abiertos",ab={};try{ab=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+function tiene(p){return p.g=="main"||p.g=="reg"||(p.g=="ext"&&(c.bumps||[]).indexOf(p.id)>-1)||(p.g=="pro"&&c.pro)}
+function book(cv){return '<div class="stage"><div class="book" data-tilt><div class="b3"><img class="cv" src="../assets/portadas/'+cv+'.webp" alt="" width="600" height="840"><i class="spine"></i><i class="edge"></i><i class="glare"></i></div><span class="floor"></span></div></div>'}
+function pinta(){
+  var h="";
+  Object.keys(G).forEach(function(g){
+    var ps=P.filter(function(p){return p.g==g});
+    h+='<section class="grp"><h2>'+G[g][0]+'</h2><p>'+G[g][1]+'</p><div class="items'+(ps.length==1?' uno':'')+'">';
+    ps.forEach(function(p){
+      var own=tiene(p),cls="it"+(ps.length==1?" wide":"")+(own?(ab[p.id]?" done":""):" lock");
+      h+='<article class="'+cls+'">'+(own?"":'<span class="padl" aria-hidden="true">🔒</span>')+book(p.c)+'<div><h3>'+p.t+'</h3><p>'+p.d+'</p>'+
+        (own?'<div class="acts"><a class="dl" data-k="'+p.id+'" href="'+D+p.pdf+'" download>Descargar PDF</a><a class="sec2" data-k="'+p.id+'" href="'+D+p.pdf+'" target="_blank" rel="noopener">Ver</a>'+(p.app?'<a class="sec2" href="'+p.app+'">Abrir calculadora</a>':"")+'</div>'
+            :'<span class="pz">Solo para alumnos · $'+p.precio+' MXN</span><div class="acts" style="margin-top:8px"><button class="unl" data-u="'+p.id+'">Desbloquear</button></div>')+'</div></article>';
+    });
+    h+='</div></section>';
+  });
+  document.getElementById("grupos").innerHTML=h;
+  var mine=P.filter(tiene),n=mine.filter(function(p){return ab[p.id]}).length,pct=Math.round(n/mine.length*100);
+  document.getElementById("pct").textContent=pct+"%";document.getElementById("bar").style.width=pct+"%";
+  document.getElementById("cnt").textContent=n+" de "+mine.length+" guías abiertas";
+  if(n===mine.length) document.getElementById("certp").innerHTML="<b>¡Constancia activada!</b> Abriste todas tus guías. Eso ya habla de ti: el que termina lo que empieza.";
+  document.querySelectorAll("[data-k]").forEach(function(a){a.addEventListener("click",function(){ab[a.dataset.k]=1;try{localStorage.setItem(K,JSON.stringify(ab))}catch(e){};setTimeout(pinta,400);});});
+  document.querySelectorAll("[data-u]").forEach(function(b){b.addEventListener("click",function(){var id=b.dataset.u;
+    CSMX_COMPRA.procesar("Desbloqueando tu guía…",function(){ if(id=="pro")c.pro=true; else {c.bumps=c.bumps||[]; if(c.bumps.indexOf(id)<0)c.bumps.push(id);} CSMX_COMPRA.guardar(c); location.reload(); });});});
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("[data-tilt]").forEach(function(b){var b3=b.querySelector(".b3");
+    b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;b3.style.transform="rotateY("+(-26+(px-.5)*24)+"deg) rotateX("+(4-(py-.5)*14)+"deg)";b3.style.setProperty("--gx",px*100+"%");});
+    b.addEventListener("pointerleave",function(){b3.style.transform="";b3.style.removeProperty("--gx");});});
+}
+pinta();
+var f=document.querySelector("[data-first]");f.href=D+P[0].pdf;f.target="_blank";f.addEventListener("click",function(){ab.cuaderno=1;try{localStorage.setItem(K,JSON.stringify(ab))}catch(e){};setTimeout(pinta,400);});
+})();
+</script>
+</body>
+</html>

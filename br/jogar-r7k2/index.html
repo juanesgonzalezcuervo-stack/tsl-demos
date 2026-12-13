@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>O Jogo do Desejo — Jogar</title>
+<meta name="theme-color" content="#0D0A0B">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .app{max-width:520px;margin:0 auto;padding:22px 18px 40px;min-height:100vh;display:flex;flex-direction:column}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1.5rem;text-decoration:none}
+  .seg{display:grid;grid-auto-flow:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-top:16px}
+  .seg button{border:0;background:none;color:var(--mut);font:600 .9rem var(--sans);padding:10px 6px;border-radius:10px;cursor:pointer}
+  .seg button.on{background:linear-gradient(180deg,#3a1520,#24101a);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(201,164,92,.45)}
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;perspective:1400px;padding:26px 0}
+  .big{width:min(78vw,320px);height:min(112vw,460px)}
+  .big .front p{font-size:clamp(1.25rem,5.4vw,1.6rem)}
+  .big .back b{font-size:4rem}
+  .meta{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+  .chip{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);padding:5px 10px;border-radius:99px;color:var(--gold2)}
+  .row{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+  .ghost{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:14px;font:700 1rem var(--sans);cursor:pointer;padding:16px}
+  .prog{margin-top:18px;font-size:.85rem;color:var(--mut);text-align:center}
+  .track{height:6px;background:var(--card);border-radius:99px;overflow:hidden;margin-top:8px;border:1px solid var(--line)}
+  .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wine2),var(--gold));transition:width .5s}
+  .reset{background:none;border:0;color:var(--mut);text-decoration:underline;margin-top:12px;cursor:pointer;font-size:.8rem}
+  .note{font-size:.8rem;color:var(--mut);text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><a class="logo" href="../bem-vindo/">JD</a><span class="chip" id="cnt">100 cartas</span></div>
+
+  <div class="seg" id="deck">
+    <button data-v="esquenta" class="on">🎴 Esquenta</button>
+    <button data-v="acao">🔥 Ação</button>
+  </div>
+  <div class="seg" id="lvl" style="display:none">
+    <button data-v="todos" class="on">Todos</button>
+    <button data-v="morno">Morno</button>
+    <button data-v="quente">Quente</button>
+    <button data-v="fogo">Pegando fogo</button>
+  </div>
+
+  <div class="stage">
+    <button class="flip big" id="card" aria-label="Virar carta">
+      <div class="face back"><b>JD</b><small>Toque para tirar uma carta</small></div>
+      <div class="face front"><div class="meta"><span class="chip" id="cLvl"></span></div><p id="cTxt"></p></div>
+    </button>
+  </div>
+
+  <div class="row">
+    <button class="ghost" id="skip">Pular ↷</button>
+    <button class="btn" id="next">Próxima carta →</button>
+  </div>
+  <div class="prog"><span id="pTxt">0 de 100 cartas descobertas</span><div class="track"><i id="pBar"></i></div></div>
+  <p class="note">Qualquer carta pode ser pulada, sem explicação. O jogo só vale se os dois estiverem curtindo. 💛</p>
+  <button class="reset" id="reset">Recomeçar do zero</button>
+</div>
+
+<script>
+(function(){
+  var cards=[], deck="esquenta", lvl="todos", cur=null;
+  var seen=JSON.parse(localStorage.getItem("jd_seen")||"[]");
+  var $=function(id){return document.getElementById(id)};
+  var card=$("card");
+  function norm(s){return (s||"").toString().normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
+  function isAcao(c){return norm(c.baralho).indexOf("acao")>-1}
+  function lvOf(c){var n=norm(c.nivel); if(n.indexOf("fogo")>-1)return "fogo"; if(n.indexOf("quente")>-1)return "quente"; if(n.indexOf("morno")>-1)return "morno"; return "leve"}
+  function label(c){return isAcao(c)?({morno:"Morno",quente:"Quente",fogo:"Pegando fogo"}[lvOf(c)]||"Ação"):"Esquenta"}
+  function pool(){return cards.filter(function(c){return (deck==="acao")===isAcao(c) && (deck!=="acao"||lvl==="todos"||lvOf(c)===lvl)})}
+  function prog(){var n=seen.length,t=cards.length||100;$("pTxt").textContent=n+" de "+t+" cartas descobertas";$("pBar").style.width=Math.min(100,n/t*100)+"%";
+    if(t&&n>=t){$("pTxt").textContent="🏆 Vocês descobriram as "+t+" cartas! Que tal recomeçar?"}}
+  function draw(){
+    var p=pool(); if(!p.length)return;
+    var fresh=p.filter(function(c){return seen.indexOf(c.id)<0}); var src=fresh.length?fresh:p;
+    var c=src[Math.floor(Math.random()*src.length)];
+    if(cur&&src.length>1&&c.id===cur.id){c=src[(src.indexOf(c)+1)%src.length]}
+    cur=c;
+    var show=function(){$("cTxt").textContent=c.texto;$("cLvl").textContent=label(c)+" · "+String(c.id).padStart(2,"0");card.classList.add("on");
+      if(seen.indexOf(c.id)<0){seen.push(c.id);localStorage.setItem("jd_seen",JSON.stringify(seen))} prog()};
+    if(card.classList.contains("on")){card.classList.remove("on");setTimeout(show,380)}else show();
+  }
+  function seg(id,cb){var el=$(id);el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+    el.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});cb(b.dataset.v)})}
+  seg("deck",function(v){deck=v;$("lvl").style.display=v==="acao"?"grid":"none";card.classList.remove("on")});
+  seg("lvl",function(v){lvl=v;card.classList.remove("on")});
+  card.addEventListener("click",draw);$("next").addEventListener("click",draw);$("skip").addEventListener("click",draw);
+  $("reset").addEventListener("click",function(){seen=[];localStorage.removeItem("jd_seen");card.classList.remove("on");prog()});
+  fetch("cartas.json").then(function(r){return r.json()}).then(function(d){cards=Array.isArray(d)?d:(d.cartas||[]);$("cnt").textContent=cards.length+" cartas";prog()});
+})();
+</script>
+</body>
+</html>

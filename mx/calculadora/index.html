@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0e13">
+<title>Calculadora de material y cotización · Oficios a la Vista</title>
+<link rel="stylesheet" href="../assets/tsl.css">
+<style>
+.cz{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+.cz h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:8px 0 6px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.card h2{font-size:17px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.card h2 b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--arc);color:#fff;font-size:13px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--txt2)}
+input,select{width:100%;margin-top:5px;background:var(--s2);border:1px solid var(--line2);color:var(--txt);border-radius:10px;padding:11px 12px;font:600 16px Inter,sans-serif;min-height:46px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:7px 4px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.res div{background:var(--s2);border-radius:12px;padding:12px}
+.res small{display:block;color:var(--mut);font-size:12px;font-weight:700}
+.res b{font-family:'Archivo Black';font-weight:400;font-size:21px}
+.res .big{grid-column:1/-1;background:linear-gradient(180deg,rgba(255,194,26,.16),rgba(255,106,26,.08));border:1px solid rgba(255,194,26,.4)}
+.res .big b{font-size:34px;color:var(--sun)}
+.ok{color:var(--ok);font-size:13px;font-weight:700;min-height:18px;margin-top:8px;text-align:center}
+.back{color:var(--mut);font-size:14px;text-decoration:none}
+@media(max-width:420px){.g{grid-template-columns:1fr 1fr}.res b{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="cz">
+  <a class="back" href="../area/">← Mi área de alumno</a>
+  <span class="kick" style="display:block;margin-top:16px">Calculadora de material y cotización</span>
+  <h1>Cuánto material, cuánto cuesta y <em class="w">cuánto cobrar</em></h1>
+  <p class="mut">Tus precios se guardan en este celular. Toca "Agregar a pantalla de inicio" en el menú del navegador para tenerla como app.</p>
+
+  <section class="card"><h2><b>1</b>El trabajo</h2>
+    <div class="g">
+      <label>Tipo<select id="tipo"><option value="prot">Protección de ventana</option><option value="puerta">Puerta peatonal</option><option value="zag">Zaguán de dos hojas</option><option value="bar">Barandal</option><option value="reja">Módulo de reja</option></select></label>
+      <label>Relleno<select id="rel"><option value="vert">Barrotes verticales</option><option value="cuadri">Cuadrícula</option><option value="horiz">Horizontal</option><option value="lam">Lámina completa</option><option value="media">Barrotes con media lámina</option></select></label>
+      <label>Ancho (cm)<input id="W" type="number" inputmode="decimal" value="120"></label>
+      <label>Alto (cm)<input id="H" type="number" inputmode="decimal" value="100"></label>
+      <label>Marco<select id="marco"><option value="ptr1">PTR 1"</option><option value="ptr15">PTR 1 1/2"</option><option value="ptr2">PTR 2"</option></select></label>
+      <label>Relleno de<select id="inner"><option value="cua12">Cuadrado macizo 1/2"</option><option value="ptr34">PTR 3/4"</option><option value="red12">Redondo 1/2"</option></select></label>
+      <label>Espacio libre entre barrotes (cm)<input id="sep" type="number" inputmode="decimal" value="10"></label>
+      <label>Hojas<input id="hojas" type="number" inputmode="numeric" value="1" min="1" max="4"></label>
+    </div>
+  </section>
+
+  <section class="card"><h2><b>2</b>Cortes y tramos</h2>
+    <table><thead><tr><th>Pieza</th><th>Corte</th><th>Cant.</th></tr></thead><tbody id="cortes"></tbody></table>
+    <table><thead><tr><th>Perfil</th><th>Metros</th><th>Tramos de 6 m</th></tr></thead><tbody id="tramos"></tbody></table>
+  </section>
+
+  <section class="card"><h2><b>3</b>Tus precios</h2>
+    <div class="g" id="precios"></div>
+    <div class="g" style="margin-top:10px">
+      <label>Hoja de lámina cal. 18 (1.22 x 2.44 m)<input id="p_lam" type="number" inputmode="decimal" placeholder="$"></label>
+      <label>Consumibles (% del material)<input id="cons" type="number" inputmode="decimal" value="12"></label>
+      <label>Horas de trabajo<input id="horas" type="number" inputmode="decimal" value="6"></label>
+      <label>Tu hora vale ($)<input id="hora" type="number" inputmode="decimal" placeholder="$"></label>
+      <label>Ganancia que quieres (%)<input id="margen" type="number" inputmode="decimal" value="35"></label>
+      <label>Anticipo (%)<input id="ant" type="number" inputmode="decimal" value="50"></label>
+    </div>
+  </section>
+
+  <section class="card"><h2><b>4</b>Tu precio</h2>
+    <div class="res">
+      <div><small>Material</small><b id="r_mat">$0</b></div>
+      <div><small>Peso aprox.</small><b id="r_kg">0 kg</b></div>
+      <div><small>Consumibles</small><b id="r_cons">$0</b></div>
+      <div><small>Mano de obra</small><b id="r_mo">$0</b></div>
+      <div class="big"><small>Cobra (costo ÷ (1 − ganancia))</small><b id="r_precio">$0</b></div>
+      <div><small>Anticipo</small><b id="r_ant">$0</b></div>
+      <div><small>Por m²</small><b id="r_m2">$0</b></div>
+    </div>
+    <button class="btn full shine" id="copiar" style="margin-top:14px;border:0;cursor:pointer">Copiar cotización para WhatsApp</button>
+    <p class="ok" id="okmsg"></p>
+  </section>
+</main>
+<script>
+(function(){
+var P={ptr1:[25.4,'PTR 1" cal. 14',1.40],ptr15:[38.1,'PTR 1 1/2" cal. 14',2.17],ptr2:[50.8,'PTR 2" cal. 14',2.92],cua12:[12.7,'Cuadrado macizo 1/2"',1.27],ptr34:[19.05,'PTR 3/4" cal. 16',0.83],red12:[12.7,'Redondo liso 1/2"',0.99]};
+var DEF={prot:[120,100,'ptr1','vert',1],puerta:[90,210,'ptr15','media',1],zag:[300,220,'ptr2','media',2],bar:[300,90,'ptr15','vert',1],reja:[240,150,'ptr15','vert',1]};
+var $=function(i){return document.getElementById(i)},mx=function(n){return "$"+Math.round(n).toLocaleString("es-MX")};
+var LS="csmx_calc";var guard={};try{guard=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){}
+$("precios").innerHTML=Object.keys(P).map(function(k){return '<label>Tramo '+P[k][1]+'<input data-p="'+k+'" type="number" inputmode="decimal" placeholder="$"></label>'}).join("");
+document.querySelectorAll("input").forEach(function(i){var id=i.id||("p_"+i.dataset.p);if(guard[id]!=null&&(i.dataset.p||/^p_|hora|cons|margen|ant/.test(id)))i.value=guard[id];});
+function v(id){return parseFloat($(id).value)||0}
+var txt="";
+function calc(){
+  var W=v("W")*10,H=v("H")*10,m=$("marco").value,inn=$("inner").value,rel=$("rel").value,n=Math.max(1,Math.round(v("hojas"))),sep=v("sep")*10||100;
+  var pw=P[m][0],tw=P[inn][0],hw=(W-10*(n-1))/n,iw=hw-2*pw,ih=H-2*pw,cortes=[],tot={},lam=0;
+  function c(nom,perf,mm,q){if(q<=0||mm<=0)return;cortes.push([nom,perf,mm,q]);tot[perf]=(tot[perf]||0)+mm*q;}
+  c("Marco horizontal",m,hw,2*n);c("Marco vertical",m,ih,2*n);
+  var zona=ih;
+  if(rel=="lam"){lam=iw*ih*n;c("Travesaño de refuerzo",m,iw,n);zona=0}
+  if(rel=="media"){lam=iw*ih*.45*n;c("Travesaño sobre lámina",m,iw,n);zona=ih*.55}
+  if(zona>0&&(rel=="vert"||rel=="cuadri"||rel=="media")){var k=Math.max(1,Math.ceil((iw+tw)/(sep+tw))-1);c("Barrote",inn,zona,k*n);
+    if(rel=="cuadri"){var h=Math.max(1,Math.ceil((zona+tw)/(sep*1.4+tw))-1);c("Horizontal de cuadrícula",inn,iw,h*n);}}
+  if(rel=="horiz"){var h2=Math.max(1,Math.ceil((zona+tw)/(sep+tw))-1);c("Horizontal",inn,iw,h2*n);}
+  $("cortes").innerHTML=cortes.map(function(x){return "<tr><td>"+x[0]+"<br><small class='mut'>"+P[x[1]][1]+"</small></td><td>"+(x[2]/10).toFixed(1)+" cm</td><td>"+x[3]+"</td></tr>"}).join("");
+  var mat=0,kg=0,rows="";
+  Object.keys(tot).forEach(function(k){var mt=tot[k]/1000,tr=Math.ceil(mt/6);if(tr*6-mt<.6)tr++;kg+=mt*P[k][2];var pr=parseFloat((document.querySelector('[data-p="'+k+'"]')||{}).value)||0;mat+=tr*pr;
+    rows+="<tr><td>"+P[k][1]+"</td><td>"+mt.toFixed(2)+" m</td><td>"+tr+"</td></tr>";});
+  if(lam){var hojasLam=Math.ceil(lam/1e6/2.97);kg+=lam/1e6*9.4;mat+=hojasLam*v("p_lam");rows+="<tr><td>Lámina cal. 18</td><td>"+(lam/1e6).toFixed(2)+" m²</td><td>"+hojasLam+" hoja(s)</td></tr>";}
+  $("tramos").innerHTML=rows;
+  var cons=mat*v("cons")/100,mo=v("horas")*v("hora"),costo=mat+cons+mo,mg=Math.min(90,v("margen"))/100,precio=costo/(1-mg),m2=W*H/1e6;
+  precio=Math.round(precio/50)*50;
+  $("r_mat").textContent=mx(mat);$("r_kg").textContent=Math.round(kg*1.05)+" kg";$("r_cons").textContent=mx(cons);$("r_mo").textContent=mx(mo);
+  $("r_precio").textContent=mx(precio);$("r_ant").textContent=mx(precio*v("ant")/100);$("r_m2").textContent=m2?mx(precio/m2):"$0";
+  txt=$("tipo").selectedOptions[0].text+" de "+(W/1000).toFixed(2)+" x "+(H/1000).toFixed(2)+" m, marco "+P[m][1]+", con primer y esmalte.\nTotal: "+mx(precio)+" MXN.\nAnticipo para material: "+mx(precio*v("ant")/100)+"; el resto al entregar.\nPrecio válido 7 días.";
+  var g={};document.querySelectorAll("input").forEach(function(i){g[i.id||("p_"+i.dataset.p)]=i.value});try{localStorage.setItem(LS,JSON.stringify(g))}catch(e){}
+}
+$("tipo").addEventListener("change",function(){var d=DEF[this.value];$("W").value=d[0];$("H").value=d[1];$("marco").value=d[2];$("rel").value=d[3];$("hojas").value=d[4];calc();});
+document.querySelectorAll("input,select").forEach(function(i){i.addEventListener("input",calc)});
+$("copiar").addEventListener("click",function(){var ok=function(){$("okmsg").textContent="Copiado. Pégalo en el chat de tu cliente.";};
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){$("okmsg").textContent=txt}); else $("okmsg").textContent=txt;});
+calc();
+})();
+</script>
+</body>
+</html>

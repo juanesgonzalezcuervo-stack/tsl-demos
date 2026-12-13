@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mi área de alumno · El Cuaderno Visual del Soldador</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.prog{height:14px;background:#0b0e13;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--arc));transition:width .5s}
+.item{display:flex;gap:16px;align-items:center}
+.item .n{flex:none;font-family:'Archivo Black';width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#222a37;color:var(--mut);font-size:18px}
+.item.done .n{background:linear-gradient(135deg,var(--sun),var(--arc));color:#111}
+.item .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.sm{font-size:14px;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid var(--line);color:var(--txt);background:#1e2531}
+.sm.o{background:var(--arc);border-color:var(--arc);color:#fff}
+.cert{opacity:.45;pointer-events:none}
+.cert.on{opacity:1;pointer-events:auto}
+@media(max-width:700px){.item{flex-wrap:wrap}.item .acts{margin-left:0;width:100%;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header class="hero" style="padding-bottom:30px">
+  <div class="wrap">
+    <div class="topbar"><div class="logo"><b>OV</b>Oficios a la Vista</div><span>Área de alumno</span></div>
+    <span class="kicker">Tu taller</span>
+    <h1 style="font-size:clamp(34px,5vw,54px)">El Cuaderno Visual <em>del Soldador</em></h1>
+    <div class="prog"><i id="bar"></i></div>
+    <p class="mut" id="ptxt">0 de 7 abiertos</p>
+  </div>
+</header>
+<section style="padding-top:20px">
+  <div class="wrap" id="lista" style="display:grid;gap:12px"></div>
+  <div class="wrap" style="margin-top:26px">
+    <div class="card item cert" id="cert">
+      <div class="n">🏅</div>
+      <div><h3>Tu constancia de finalización</h3><p class="mut">Se activa cuando abres los 7 materiales.</p></div>
+      <div class="acts"><input id="nom" placeholder="Tu nombre" style="padding:10px;border-radius:10px;border:1px solid var(--line);background:#0b0e13;color:var(--txt)"><a class="sm o" href="#" id="gen">Descargar</a></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">Material de estudio: no sustituye una formación oficial. Lo que carga personas lo calcula un ingeniero o arquitecto.</div></footer>
+<script>
+var M=[
+ ["01","El Cuaderno Visual del Soldador","60 temas en 7 partes · el material principal","pdf/cuaderno-visual-del-soldador.pdf"],
+ ["B1","Bono 1 · Listas de corte","5 trabajos con piezas, perfiles y tramos","pdf/bono-1-listas-de-corte.pdf"],
+ ["B2","Bono 2 · Diagnóstico rápido","35 problemas: causa y solución","pdf/bono-2-diagnostico-rapido.pdf"],
+ ["B3","Bono 3 · Guía de la casa de aceros","Cómo pedir cada material","pdf/bono-3-guia-casa-de-aceros.pdf"],
+ ["B4","Bono 4 · Cobrar y chambear","Cotización, recibo, garantía y mensajes","pdf/bono-4-cobrar-y-chambear.pdf"],
+ ["B5","Bono 5 · Elige bien tu equipo","Tu taller en 3 niveles","pdf/bono-5-elige-tu-equipo.pdf"],
+ ["L","6 láminas para el taller","Para imprimir y pegar en la pared","pdf/laminas-para-el-taller.pdf"]];
+var K="csmx_abiertos",ab=JSON.parse(localStorage.getItem(K)||"{}");
+function pinta(){
+ var h="",n=0;M.forEach(function(m){var d=ab[m[0]];if(d)n++;
+  h+='<div class="card item'+(d?' done':'')+'"><div class="n">'+(d?'✓':m[0])+'</div><div><h3>'+m[1]+'</h3><p class="mut">'+m[2]+'</p></div><div class="acts"><a class="sm o" target="_blank" rel="noopener" href="'+m[3]+'" data-k="'+m[0]+'">Ver</a><a class="sm" download href="'+m[3]+'" data-k="'+m[0]+'">Descargar</a></div></div>';});
+ document.getElementById("lista").innerHTML=h;
+ document.getElementById("bar").style.width=(n/M.length*100)+"%";
+ document.getElementById("ptxt").textContent=n+" de "+M.length+" abiertos";
+ document.getElementById("cert").classList.toggle("on",n===M.length);
+ document.querySelectorAll("[data-k]").forEach(function(a){a.onclick=function(){ab[a.dataset.k]=1;localStorage.setItem(K,JSON.stringify(ab));setTimeout(pinta,300);};});
+}
+pinta();
+document.getElementById("gen").onclick=function(e){e.preventDefault();
+ var nom=(document.getElementById("nom").value||"Alumno").slice(0,40),c=document.createElement("canvas");c.width=1600;c.height=1130;var x=c.getContext("2d");
+ var g=x.createRadialGradient(1200,200,50,1200,200,900);g.addColorStop(0,"#3a1d0c");g.addColorStop(1,"#0d1015");x.fillStyle=g;x.fillRect(0,0,1600,1130);
+ x.strokeStyle="#ffc21a";x.lineWidth=6;x.strokeRect(50,50,1500,1030);x.textAlign="center";
+ x.fillStyle="#ffc21a";x.font="700 34px Inter, sans-serif";x.fillText("OFICIOS A LA VISTA · CONSTANCIA DE FINALIZACIÓN",800,210);
+ x.fillStyle="#f3efe8";x.font="400 72px 'Archivo Black', sans-serif";x.fillText(nom,800,470);
+ x.font="500 36px Inter, sans-serif";x.fillStyle="#c9c3ba";x.fillText("completó El Cuaderno Visual del Soldador",800,570);x.fillText("60 temas de soldadura y herrería, 5 bonos y 6 láminas",800,625);
+ x.fillStyle="#ff6a1a";x.fillRect(650,700,300,6);x.fillStyle="#9aa4b5";x.font="500 28px Inter, sans-serif";x.fillText(new Date().toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"}),800,790);
+ x.font="400 22px Inter, sans-serif";x.fillText("Constancia de estudio personal. No es un título ni una certificación oficial.",800,1000);
+ var a=document.createElement("a");a.download="constancia-soldador.png";a.href=c.toDataURL("image/png");a.click();};
+</script>
+</body>
+</html>
