@@ -6,6 +6,9 @@ window.WHOP = {
   principal: "https://whop.com/checkout/plan_SoM8JDLSIzSml/",
   downsell: "https://whop.com/checkout/plan_MlKamoaqjO9Yk/",
   upsell: "https://whop.com/checkout/plan_ZzNVfSeZQYTId/",
+  // Escalones del PRIMER pago (selector de 4 opciones). Plan IDs de Whop; t0 = plan base actual.
+  // PENDIENTE_T*: los reemplaza quien publique (ver TIERS-WHOP.md). Mientras falten, esas opciones no se muestran (salvo ?qa=1).
+  tiers: { t0: "plan_SoM8JDLSIzSml", t1: "plan_gZKLvNCbMvIwO", t2: "plan_iQV1qpxMYNfxY", t3: "plan_fO3RIUYVmppXY" },
   bumps: { batch: "https://whop.com/checkout/plan_5kTe7xYbILbGD/", encas: "https://whop.com/checkout/plan_grYbeHIjHGB1I/", famille: "https://whop.com/checkout/plan_tTU3vj0Ldu4ws/" }
 };
 window.RS = {
