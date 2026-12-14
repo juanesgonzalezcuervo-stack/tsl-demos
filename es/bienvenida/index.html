@@ -90,7 +90,7 @@ footer{text-align:center;color:var(--tx3);font-size:13px;padding:50px 0 40px}
   <div class="prods" id="pedido"></div>
  </section>
  <section class="sec" id="secExtras">
-  <h2>Completa tu reto</h2><p class="s">Pensados para lo que te pasa entre semana. Pago único y se añaden al momento a tu área.</p>
+  <h2 style="font-size:clamp(22px,4vw,28px)">Completa tu pack</h2><p class="s">Te faltan estos bonos. Pago único y se añaden al momento a tu área.</p>
   <div class="prods" id="extras"></div>
  </section>
  <section class="sec card carta">
@@ -115,7 +115,7 @@ footer{text-align:center;color:var(--tx3);font-size:13px;padding:50px 0 40px}
  html+='<div class="prod"><span class="tag ok">Regalo</span><div class="esc">'+libro(RF28.productos[2])+'</div><h3>+4 guías de regalo</h3><p>Calendario, movilidad, empieza sin lesionarte y después del día 28.</p></div>';
  document.getElementById("pedido").innerHTML=html;
  var ex=RF28.productos.filter(function(p){return p.g==="bump"});
- document.getElementById("extras").innerHTML=ex.map(function(p){var t=RF28.pitch[p.id],ya=RF28.tiene(c,p.id);
+ document.getElementById("extras").innerHTML=ex.filter(function(p){return !RF28.tiene(c,p.id)}).map(function(p){var t=RF28.pitch[p.id],ya=RF28.tiene(c,p.id);
   return '<div class="prod"><span class="tag'+(ya?' ok':'')+'">'+(ya?'Añadido':'Extra')+'</span><div class="esc">'+libro(p)+'</div><h3>'+t.tit+'</h3><p class="escena">'+t.v[0]+'</p><ul>'+t.v.slice(1).map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="pr"><s>'+RF28.eur(p.valor)+'</s>'+RF28.eur(p.precio)+'</div>'+(ya?'<span class="ya"><svg class="i"><use href="#i-check"/></svg>Ya es tuyo</span>':'<a class="btn" href="'+RF28.bumpUrl(p.id)+'">Añadir por '+RF28.eur(p.precio)+'</a>')+'</div>'}).join("");
  if(ex.every(function(p){return RF28.tiene(c,p.id)}))document.getElementById("secExtras").hidden=true;
  var s=document.querySelector("[data-soporte]");if(s&&window.CONFIG)s.textContent=CONFIG.SOPORTE||"";

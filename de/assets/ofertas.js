@@ -14,6 +14,18 @@ window.WS_OFERTAS = {
       escena: "An der Theke beim Stahlhändler, hinter dir zwei Profis. „Was brauchst du?“ Und dir fehlt das richtige Wort.",
       puntos: ["Profile, Maße und kg pro Meter auf einen Blick", "Bestellen wie ein Profi: „Vierkantrohr 40 × 40 × 3, zwei Stangen“ und ein Nicken zurück", "Bestellvorlage und Schnittlisten-Formular zum Ausdrucken"] }
   ],
+  // Escalones del primer pago (precios aprobados por Juan, 13-dic). dolor = viñeta corta en palabras del avatar.
+  escalones: [
+    { t: 0, nombre: "Nur die Pläne", precio: 19, bumps: [] },
+    { t: 1, nombre: "Pläne + Poster", precio: 24, bumps: ["ob1"] },
+    { t: 2, nombre: "Pläne + 2 Extras", precio: 29, bumps: ["ob1", "ob2"] },
+    { t: 3, nombre: "Komplett: alle 3 Extras", precio: 34, bumps: ["ob1", "ob2", "ob3"], tag: "Empfohlen" }
+  ],
+  dolor: {
+    ob1: "Nie wieder mit Handschuhen am Handy zoomen: der Plan hängt an der Wand.",
+    ob2: "Möbel, die auch ins Wohnzimmer dürfen: Stahl mit Eiche und Lärche.",
+    ob3: "An der Theke beim Stahlhändler nie mehr nach dem richtigen Wort suchen."
+  },
   upsell: { nombre: "Werkstatt-Business: 25 Verkaufsschlager-Pläne", precio: 27, wert: 79, img: "assets/img/cover-up.webp" },
   downsell: { precio: 13, minutos: 10 },
   checkout: WHOP.principal,
@@ -47,6 +59,58 @@ window.WS_OFERTAS = {
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     }
+  });
+
+  // ---------- selector de escalones (primer pago) ----------
+  var TI = (window.WHOP && window.WHOP.tiers) || {}, BM = {};
+  C.bumps.forEach(function (b) { BM[b.id] = b; });
+  var urlT = function (t) { var id = TI["t" + t]; return id ? "https://whop.com/checkout/" + id + "/" : C.checkout; };
+  var suelto = function (e) { return e.bumps.reduce(function (a, id) { return a + BM[id].precio; }, C.principal.precio); };
+  var ck = document.createElement("div");
+  ck.className = "ov"; ck.id = "checkout"; ck.hidden = true;
+  ck.innerHTML =
+    '<div class="sheet tsel" role="dialog" aria-modal="true" aria-labelledby="ckT" tabindex="-1">' +
+    '<button class="x" type="button" aria-label="Schließen">×</button>' +
+    '<div class="costeps"><span class="on">1 · Paket wählen</span><span>2 · Zahlung</span><span>3 · Zugang</span></div>' +
+    '<h3 id="ckT">Wähle dein <span>Paket</span></h3>' +
+    '<p class="tsub">Alle Optionen: 40 Baupläne, 7 Boni und Mitgliederbereich. Einmal zahlen, kein Abo.</p>' +
+    '<div class="tiers" role="radiogroup" aria-label="Paket wählen">' +
+    C.escalones.slice().reverse().map(function (e) {
+      var books = '<div class="tb tb0">' + book("assets/img/cover-main.webp") + '</div>' +
+        e.bumps.map(function (id, i) { return '<div class="tb tb' + (i + 1) + '">' + book(BM[id].img) + '</div>'; }).join("");
+      var lis = (e.bumps.length ? '<li class="base">Alles aus „Nur die Pläne“</li>' : '<li class="base">40 Baupläne + 7 Boni + Mitgliederbereich</li>') +
+        e.bumps.map(function (id) { return '<li><b>' + BM[id].nombre + '</b><span>' + C.dolor[id] + '</span></li>'; }).join("");
+      var v = suelto(e);
+      return '<label class="tier' + (e.tag ? ' rec' : '') + '" data-t="' + e.t + '">' +
+        (e.tag ? '<span class="ttag">' + e.tag + '</span>' : '') +
+        '<input type="radio" name="tier" value="' + e.t + '">' +
+        '<span class="rd" aria-hidden="true"></span>' +
+        '<div class="tstack n' + e.bumps.length + '">' + books + '</div>' +
+        '<div class="tinfo"><b class="tn">' + e.nombre + '</b><ul>' + lis + '</ul></div>' +
+        '<div class="tpr">' + (v > e.precio ? '<s>' + eur(v) + '</s>' : '') + '<strong>' + eur(e.precio) + '</strong>' +
+        (v > e.precio ? '<em>Du sparst ' + eur(v - e.precio) + '</em>' : '<em>einmalig</em>') + '</div>' +
+        '</label>';
+    }).join("") +
+    '</div>' +
+    '<a class="btn shine" id="ckPay" href="#"><span>Weiter zur Zahlung · <b id="ckAmt"></b> <span class="ar">→</span></span><small>Sichere Zahlung bei Whop · sofortiger Zugang</small></a>' +
+    '<div class="seals"><span>Karte</span><span>Apple Pay</span><span>Google Pay</span><span>14 Tage Garantie</span></div>' +
+    '</div>';
+  document.body.appendChild(ck);
+  var pay = $("#ckPay", ck), amt = $("#ckAmt", ck);
+  function elegir(t) {
+    var e = C.escalones[t];
+    ck.querySelectorAll(".tier").forEach(function (l) {
+      var on = +l.getAttribute("data-t") === t; l.classList.toggle("on", on); $("input", l).checked = on;
+    });
+    pay.href = urlT(t); pay.setAttribute("data-t", t);
+    amt.textContent = eur(e.precio); amt.classList.remove("pop"); void amt.offsetWidth; amt.classList.add("pop");
+  }
+  ck.addEventListener("change", function (e) { if (e.target.name === "tier") elegir(+e.target.value); });
+  ck.addEventListener("click", function (e) { if (e.target === ck || e.target.closest(".x")) cerrar(ck); });
+  elegir(3);
+  window.wsSelector = function () { abrir(ck); };
+  document.querySelectorAll("[data-checkout]").forEach(function (a) {
+    a.addEventListener("click", function (ev) { ev.preventDefault(); abrir(ck); });
   });
 
   // ---------- downsell de salida ----------

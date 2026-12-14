@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="preload" as="image" href="img/f-hero.webp">
 <script src="assets/config.js"></script>
+<script src="assets/ofertas.js"></script>
 <script src="assets/testimonios.js"></script>
 <style>
 /* ===== Dirección de arte "Brasa de salón": oscuro ciruela tintado + un acento coral vivo ===== */
@@ -383,6 +384,34 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
 .co-sellos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:12px;font-size:12.5px;color:var(--tx2);font-weight:600}
 .co-sellos span{display:inline-flex;align-items:center;gap:5px}.co-sellos svg{width:15px;height:15px;color:var(--ok)}
 @media(max-width:560px){.capa{align-items:flex-end;padding:0}.hoja{border-radius:26px 26px 0 0;max-height:92dvh;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}.capa.on .hoja{transform:none}.hoja{transform:translateY(100%)}}
+/* selector de escalones (primer pago) */
+.esc-sel{max-width:620px}
+.esc-sel .esc-sub{color:var(--tx2);font-size:14.5px;margin-top:6px}
+.opts{display:grid;gap:12px;margin:18px 0 4px}
+.opt{position:relative;display:flex;gap:14px;align-items:center;padding:16px 14px;border-radius:18px;background:rgba(255,255,255,.035);border:1.5px solid var(--line);cursor:pointer;transition:background .25s,border-color .25s,box-shadow .25s,transform .25s var(--ease)}
+.opt:hover{background:rgba(255,255,255,.06)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt:has(input:checked){border-color:rgba(255,90,60,.85);background:linear-gradient(135deg,rgba(255,90,60,.14),rgba(194,24,91,.08));box-shadow:0 0 0 4px rgba(255,90,60,.12),0 18px 40px -22px rgba(255,90,60,.6)}
+.opt input:focus-visible~.rd{outline:3px solid #ffc2a8;outline-offset:2px}
+.opt .rd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,138,91,.7);display:grid;place-items:center;transition:border-color .2s}
+.opt .rd:after{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--ac2),var(--ac));transform:scale(0);transition:transform .25s var(--ease)}
+.opt input:checked~.rd:after{transform:none}
+.fan{flex:none;position:relative;width:84px;height:66px;perspective:700px}
+.fan img{position:absolute;bottom:2px;left:calc(var(--k)*14px);width:42px;height:60px;object-fit:cover;border-radius:2px 6px 6px 2px;transform:rotateY(24deg) rotateX(3deg);box-shadow:-6px 10px 18px -6px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08)}
+.fan:after{content:"";position:absolute;left:6px;right:2px;bottom:-4px;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);filter:blur(2px)}
+.opt .tx{flex:1;min-width:0}
+.opt .n{display:block;font-size:15.5px;font-weight:800;line-height:1.2}
+.opt .inc{display:block;font-size:12.5px;color:var(--tx3);margin-top:3px}
+.opt ul{list-style:none;margin:6px 0 0;display:grid;gap:3px}
+.opt li{font-size:12.8px;color:var(--tx2);line-height:1.35}.opt li:before{content:"+ ";color:var(--ac2);font-weight:800}
+.opt .pr{flex:none;text-align:right;white-space:nowrap;font-family:'Bricolage Grotesque';font-weight:800;font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.opt .pr s{display:block;font-family:inherit;font-size:13px;font-weight:600;color:var(--tx3);letter-spacing:0}
+.opt .bdg{position:absolute;top:-10px;right:14px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:linear-gradient(90deg,var(--ac2),var(--ac));color:var(--acTx);box-shadow:0 6px 16px -6px rgba(255,90,60,.7)}
+.opt .bdg.v{background:#2a1830;color:var(--ac2);border:1px solid rgba(255,138,91,.5);box-shadow:none}
+.co-fin{position:sticky;bottom:-26px;margin:0 -26px -26px;padding:0 26px 26px;background:linear-gradient(180deg,rgba(26,14,29,0),#1a0e1d 22%)}
+.co-fin .co-tot{margin-top:12px}
+.co-tot s{font-size:15px;color:var(--tx3);font-weight:600;margin-right:8px}
+@media(max-width:560px){.co-fin{bottom:calc(-18px - env(safe-area-inset-bottom));margin:0 -18px calc(-18px - env(safe-area-inset-bottom));padding:0 18px calc(18px + env(safe-area-inset-bottom))}.co-fin .co-tot{margin:8px 0 10px;padding-top:12px}.opt{gap:10px;padding:16px 12px;align-items:flex-start}.fan{width:60px;height:52px}.fan img{width:32px;height:46px;left:calc(var(--k)*9px)}.opt .pr{font-size:20px}.opt .rd{margin-top:2px}}
 /* downsell */
 .down{max-width:460px;text-align:center}
 .down .lb-c{display:flex;justify-content:center;margin:12px 0 18px}
@@ -720,7 +749,7 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
     <details><summary><span class="ic"><svg class="i"><use href="#i-heart"/></svg></span>Ruta Mamá 28<span class="tg">Incluida</span></summary><p>Para después del parto: respiración, abdomen profundo y suelo pélvico primero; sin crunch, sin saltos y sin impacto. 18 ejercicios propios y su PDF de 9 páginas.</p></details>
     <details><summary><span class="ic"><svg class="i"><use href="#i-chart"/></svg></span>Tests de avance y certificado<span class="tg">Incluido</span></summary><p>Días 1, 14 y 28: sentadillas, plancha y flexiones. Números reales para ver lo que has mejorado. Al completar los 28 días se desbloquea tu certificado.</p></details>
     <details><summary><span class="ic"><svg class="i"><use href="#i-gift"/></svg></span>4 regalos en PDF<span class="tg rg">Regalo</span></summary><ul><li>Calendario de 28 días para la nevera</li><li>Movilidad para los días de descanso</li><li>Empieza sin lesionarte</li><li>Después del día 28: cómo seguir sin perder lo ganado</li></ul></details>
-    <details><summary><span class="ic"><svg class="i"><use href="#i-file"/></svg></span>Menú de 14 días<span class="tg op">Opcional</span></summary><p>Después de pagar puedes añadir, si quieres, un menú de 14 días con comida de aquí y la lista de la compra por <span data-precio-menu></span>. No hace falta para hacer el reto.</p></details>
+    <details><summary><span class="ic"><svg class="i"><use href="#i-file"/></svg></span>Menú de 14 días<span class="tg op">Opcional</span></summary><p>Al elegir tu pack puedes añadir, si quieres, un menú de 14 días con comida de aquí y la lista de la compra por <span data-precio-menu></span>. No hace falta para hacer el reto.</p></details>
    </div>
   </div>
  </div>
@@ -868,6 +897,20 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
 
 <div class="fijo" id="fijo"><a class="btn" data-checkout href="#oferta">Esta vez lo termino <span class="p">· <span data-precio></span></span></a></div>
 
+<!-- ===== SELECTOR DE ESCALONES (primer pago) ===== -->
+<div class="capa" id="co" role="dialog" aria-modal="true" aria-labelledby="coT">
+ <div class="hoja esc-sel">
+  <button class="x" type="button" aria-label="Cerrar" data-cierra>×</button>
+  <span class="kick">Elige tu pack</span>
+  <h3 id="coT">¿Con qué empiezas esta noche?</h3>
+  <p class="esc-sub">El reto completo, la Ruta Mamá y los 4 regalos van en todas. Los bonos son para lo que te pasa entre semana.</p>
+  <div class="opts" id="opts" role="radiogroup" aria-label="Opciones de compra"></div>
+  <div class="co-fin"><div class="co-tot"><span>Total · pago único</span><span><s id="coAntes"></s><b id="coTot"></b></span></div>
+  <a class="btn full brilla" id="coPagar" href="#">Pagar <span id="coBtnP"></span></a></div>
+  <div class="co-sellos"><span><svg class="i"><use href="#i-lock"/></svg>Pago seguro con Whop</span><span><svg class="i"><use href="#i-bolt"/></svg>Acceso inmediato</span><span data-garantia><svg class="i"><use href="#i-check"/></svg>Garantía de 7 días</span></div>
+ </div>
+</div>
+
 <!-- ===== DOWNSELL de salida ===== -->
 <div class="capa" id="down" role="dialog" aria-modal="true" aria-labelledby="downT">
  <div class="hoja down">
@@ -964,10 +1007,28 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
  var eur=function(n){return n+" "+CONFIG.moneda};
  function abre(c){ultimoFoco=d.activeElement;c.classList.add("on");d.body.style.overflow="hidden";setTimeout(function(){var f=c.querySelector(".x");f&&f.focus()},60)}
  function cierra(c){c.classList.remove("on");d.body.style.overflow="";ultimoFoco&&ultimoFoco.focus&&ultimoFoco.focus()}
- // Botones de compra: navegación normal al checkout de Whop (principal; downsell si ya aceptó la oferta de salida)
- d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-checkout]");if(!a)return;var ok=false;try{ok=sessionStorage.getItem(DSK)==="1"}catch(er){}a.href=ok?(W.downsell||"#"):(W.principal||"#")},true);
- [d.getElementById("down")].forEach(function(c){c.addEventListener("click",function(e){if(e.target===c||e.target.hasAttribute("data-cierra"))cierra(c)})});
- d.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var c=d.getElementById("down");if(c.classList.contains("on"))cierra(c)});
+ // ===== Selector de escalones: base / +1 bono / +2 bonos / completo =====
+ var ES=window.ESCALONES||{precios:[17,22,27,32],bonos:["menu","gluteos","espalda"]},RP=(window.RF28||{}).productos||[],PI=(window.RF28||{}).pitch||{};
+ var prod=function(id){return RP.filter(function(x){return x.id===id})[0]||{}};
+ var CORTO={menu:"Menú de 14 días",gluteos:"Glúteos exprés",espalda:"Espalda sin dolor"};
+ var NOM=["Solo el reto","Reto + Menú de 14 días","Reto + Menú + Glúteos exprés","Pack completo: reto + 3 bonos"];
+ var co=d.getElementById("co"),opts=d.getElementById("opts"),sel=3;
+ opts.innerHTML=ES.precios.map(function(pr,t){return [pr,t]}).reverse().map(function(a){var pr=a[0],t=a[1];
+  var bs=ES.bonos.slice(0,t),suelto=CONFIG.principal+bs.reduce(function(s,b){return s+(prod(b).precio||0)},0);
+  var fan=["cv-plan"].concat(bs.map(function(b){return prod(b).img})).map(function(im,k){return '<img src="img/'+im+'.webp" alt="" width="42" height="60" loading="lazy" style="--k:'+k+';z-index:'+(k+1)+'">'}).join("");
+  var bdg=t===3?'<span class="bdg">Recomendada</span>':(t===2?'<span class="bdg v">Mejor valor</span>':'');
+  var li=bs.map(function(b){return '<li><b>'+CORTO[b]+':</b> '+((PI[b]||{}).v||[""])[0]+'</li>'}).join("");
+  return '<label class="opt">'+bdg+'<input type="radio" name="esc" value="'+t+'"'+(t===sel?' checked':'')+'><span class="rd"></span><span class="fan">'+fan+'</span><span class="tx"><span class="n">'+NOM[t]+'</span><span class="inc">'+(t?'Reto Firme 28 + 4 regalos + '+t+(t>1?' bonos':' bono'):'Reto Firme 28, Ruta Mamá y 4 regalos')+'</span>'+(li?'<ul>'+li+'</ul>':'')+'</span><span class="pr">'+(suelto>pr?'<s>'+eur(suelto)+'</s>':'')+eur(pr)+'</span></label>'}).join("");
+ function pintaSel(){var pr=ES.precios[sel],bs=ES.bonos.slice(0,sel),suelto=CONFIG.principal+bs.reduce(function(s,b){return s+(prod(b).precio||0)},0),tb=d.getElementById("coTot");
+  tb.textContent=eur(pr);d.getElementById("coAntes").textContent=suelto>pr?eur(suelto):"";d.getElementById("coBtnP").textContent=eur(pr);
+  d.getElementById("coPagar").href=W["t"+sel]||(sel===0?W.principal:"#");
+  if(!red){tb.classList.remove("pulso");void tb.offsetWidth;tb.classList.add("pulso");setTimeout(function(){tb.classList.remove("pulso")},260)}}
+ opts.addEventListener("change",function(e){if(e.target.name==="esc"){sel=+e.target.value;pintaSel()}});
+ pintaSel();
+ // Botones de compra: abren el selector (o van al downsell si ya aceptó la oferta de salida)
+ d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-checkout]");if(!a)return;var ok=false;try{ok=sessionStorage.getItem(DSK)==="1"}catch(er){}if(ok){a.href=W.downsell||"#";return}e.preventDefault();abre(co)},true);
+ [co,d.getElementById("down")].forEach(function(c){c.addEventListener("click",function(e){if(e.target===c||e.target.hasAttribute("data-cierra"))cierra(c)})});
+ d.addEventListener("keydown",function(e){if(e.key!=="Escape")return;[co,d.getElementById("down")].forEach(function(c){if(c.classList.contains("on"))cierra(c)})});
 
  // ===== Downsell de salida (1 vez por visita; nunca antes de 20 s; no si el checkout está abierto) =====
  var down=d.getElementById("down"),t0p=Date.now(),KEY="rf28_down",vistoPrecio=false,relojT=null;

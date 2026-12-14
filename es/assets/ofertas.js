@@ -20,6 +20,9 @@
   var q=new URLSearchParams(location.search),id=(q.get("bump")||"").toLowerCase();
   if(id&&P.some(function(x){return x.id===id&&x.g==="bump"})){if(c.b.indexOf(id)<0)c.b.push(id);c.principal=1}
   if(q.get("up")==="1"){c.up=1;c.principal=1}
+  var t=q.get("t");if(t!==null&&/^[0-3]$/.test(t)){t=+t;c.t=t;c.principal=1;
+   ((window.ESCALONES||{}).bonos||["menu","gluteos","espalda"]).slice(0,t).forEach(function(b){if(c.b.indexOf(b)<0)c.b.push(b)});
+   try{localStorage.setItem("escalon",String(t))}catch(e){}}
   return c}
  function guarda(c){try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}}
  function tiene(c,id){var p=P.filter(function(x){return x.id===id})[0];if(!p)return false;

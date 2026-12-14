@@ -52,10 +52,10 @@ var CONFIG = {
   var t0 = Date.now(), visto = false;
   try { visto = !!localStorage.getItem("csmx_ds"); } catch (e) {}
   var lanzar = function () {
-    if (visto || abierto || Date.now() - t0 < CONFIG.downsell.esperaSeg * 1000) return;
+    if (visto || abierto || (document.getElementById("escalones") && !document.getElementById("escalones").hidden) || Date.now() - t0 < CONFIG.downsell.esperaSeg * 1000) return;
     visto = true; try { localStorage.setItem("csmx_ds", "1"); } catch (e) {}
     fin = Date.now() + CONFIG.downsell.minutos * 60000; abrir(ds);
   };
   window.CSMX_DOWNSELL = function () { t0 = 0; visto = false; lanzar(); };
-  ExitIntent(lanzar, "#oferta", "#downsell", "#checkout-none");
+  ExitIntent(lanzar, "#oferta", "#downsell", "#escalones");
 })();

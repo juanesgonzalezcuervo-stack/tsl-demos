@@ -28,6 +28,7 @@
 .bi .btn{min-height:46px;padding:10px 16px;font-size:14.5px}
 .mis{margin:22px auto 0;max-width:520px;text-align:left;border-left:3px solid var(--sun);padding:6px 0 6px 14px;color:var(--txt2)}
 </style>
+<style>.bo-mini{padding:16px}.bo-mini h3{font-size:17px}.bo-mini p{font-size:13.5px}.bo-mini .bi{grid-template-columns:48px 1fr;padding:10px;margin-top:8px}.bo-mini .bi small{display:block;color:var(--mut);font-size:12.5px;margin:2px 0 8px}.bo-mini .btn{padding:9px 14px;font-size:14px;min-height:0}</style>
 </head>
 <body>
 <main class="wel"><div class="wrap">
@@ -36,7 +37,7 @@
   <h1>Hoy dejaste de ser <em class="w">el ayudante</em></h1>
   <p class="lead" style="margin:0 auto">Lo que antes aprendías a regaños y viendo de lejos, ahora lo tienes dibujado, en orden y en tu bolsillo. Tu taller ya está abierto.</p>
   <div class="rec"><h3>Lo que ya es tuyo</h3><ul id="lista"></ul></div>
-  <div class="bo" id="bo"><h3>Súmale lo que más falta hace en el taller</h3><p>Un toque y se añade a tu área al instante.</p><div id="bumps"></div></div>
+  <div class="bo bo-mini" id="bo"><h3>Completa tu pack</h3><p>Lo que te falta, por si lo quieres sumar. Se añade a tu área al instante.</p><div id="bumps"></div></div>
   <p class="mis"><b>Tu misión de hoy:</b> abre el tema 1 del cuaderno esta noche y pega la lámina de amperaje junto a tu máquina. Mañana ya no llegas al taller igual.</p>
   <a class="btn shine" href="../area/" style="margin-top:24px">Entrar a mi área de alumno →</a>
   <p class="trust" style="justify-content:center">Guarda esta página en favoritos: tu acceso también te llega a tu correo.</p>
@@ -54,9 +55,8 @@
   BP.forEach(function(b){ if(c.bumps.indexOf(b.id)>-1) it.push(b.titulo); });
   if(c.pro) it.push("Taller Pro: de aprendiz a herrero");
   document.getElementById("lista").innerHTML=it.map(function(x){return "<li><span>"+x+"</span><span>✓ Listo</span></li>"}).join("");
-  document.getElementById("bumps").innerHTML=BP.map(function(b){ var own=c.bumps.indexOf(b.id)>-1;
-    return '<div class="bi'+(own?" own":"")+'"><img src="../assets/portadas/'+b.portada+'.webp" alt="" width="64" height="90"><div><b>'+(own?b.titulo:"Sí, agrégale "+b.titulo)+'</b>'+
-      (own?'<span class="ya">✓ Ya es tuyo</span>':'<q>'+b.escena+'</q><ul>'+b.puntos.map(function(p){return "<li>"+p+"</li>"}).join("")+'</ul><div class="bp"><s>'+mx(b.valor)+'</s>solo en este paso</div><a class="btn shine" href="'+WHOP.bumps[b.id]+'">Añadir por '+mx(b.precio)+'</a>')+'</div></div>'; }).join("");
+  document.getElementById("bumps").innerHTML=BP.filter(function(b){return c.bumps.indexOf(b.id)<0}).map(function(b){
+    return '<div class="bi"><img src="../assets/portadas/'+b.portada+'.webp" alt="" width="48" height="67"><div><b>'+b.titulo+'</b><small>'+b.puntos[0]+'</small><a class="btn" href="'+WHOP.bumps[b.id]+'">Añadir por '+mx(b.precio)+'</a></div></div>'; }).join("");
   if(BP.every(function(b){return c.bumps.indexOf(b.id)>-1})) document.getElementById("bo").hidden=true;
 })();
 </script>

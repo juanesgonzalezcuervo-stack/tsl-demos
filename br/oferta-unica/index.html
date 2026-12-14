@@ -88,8 +88,8 @@
   document.getElementById("up-pr").textContent = fmt(C.upsell.preco);
   document.getElementById("up-de").textContent = fmt(C.upsell.de);
   // chegou aqui = pagou o principal no Whop: libera a área de membros
-  var ped = window.JD_PEDIDO() || { bumps: [], up: false };
-  ped.principal = true; window.JD_SALVA(ped);
+  // ?t=0..3 = escalão pago no 1.º checkout (libera os bônus 1..t na área)
+  window.JD_ESCALON(new URLSearchParams(location.search).get("t"));
   document.getElementById("up-nao").href = C.depois;
   document.getElementById("up-sim").href = C.upsellCheckout;
   var st = document.getElementById("upstage");

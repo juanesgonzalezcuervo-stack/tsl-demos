@@ -155,6 +155,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
  </div>
 </main>
 <script src="../assets/config.js"></script>
+<script src="../assets/ofertas.js"></script>
 <script>
 (function(){
  // CONFIG del upsell
@@ -165,7 +166,8 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
  d.querySelector("[data-ahorro]").textContent=eur(CONFIG.valor-CONFIG.precio);
  d.querySelector("[data-pct]").textContent=Math.round((1-CONFIG.precio/CONFIG.valor)*100);
  // Whop redirige aquí tras pagar el principal: lo marcamos como comprado
- (function(){var c={};try{c=JSON.parse(localStorage.getItem("rf28_compra")||"{}")}catch(e){}c.principal=1;c.b=c.b||[];try{localStorage.setItem("rf28_compra",JSON.stringify(c))}catch(e){}})();
+ // y guardamos el escalón elegido (?t=0..3 -> bonos 1..t)
+ (function(){var c=RF28.lee();c.principal=1;RF28.guarda(c)})();
  d.getElementById("no").href=CONFIG.siguiente;
  d.getElementById("si").href=(window.WHOP||{}).upsell||"#";
  [].slice.call(d.querySelectorAll(".tilt")).forEach(function(el){var b0=24;

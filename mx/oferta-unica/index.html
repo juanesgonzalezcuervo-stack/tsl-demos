@@ -40,7 +40,8 @@
 </main>
 <script src="../assets/compra.js"></script>
 <script>
-(function(){ var c=CSMX_COMPRA.leer()||{bumps:[]}; c.main=true; CSMX_COMPRA.guardar(c); document.querySelector("[data-si]").href=WHOP.upsell; })();
+(function(){ var t=new URLSearchParams(location.search).get("t"); if(/^[0-3]$/.test(t||"")) try{localStorage.setItem("escalon",t)}catch(e){}
+  var c=CSMX_COMPRA.leer()||{bumps:[]}; c.main=true; CSMX_COMPRA.guardar(c); document.querySelector("[data-si]").href=WHOP.upsell; })();
 (function(){ if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.querySelectorAll("[data-tilt]").forEach(function(b){ var b3=b.querySelector(".b3");
     b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;

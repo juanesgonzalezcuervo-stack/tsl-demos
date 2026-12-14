@@ -24,6 +24,7 @@
   ];
   function preco(p) { return p.tipo === "bump" ? B[p.id].preco : p.tipo === "upsell" ? C.upsell.preco : 0; }
   function tem(ped, p) { return p.tipo === "principal" || p.tipo === "presente" || (p.tipo === "bump" ? ped.bumps.indexOf(p.id) > -1 : ped.up); }
+  try { var esc = localStorage.getItem("escalon"); if (esc !== null) window.JD_ESCALON(esc); } catch (x) {}
   var ped = window.JD_PEDIDO() || { bumps: [], up: false };
   ped.bumps = ped.bumps || [];
   // volta do checkout do Whop: ?up=1 (upsell) ou ?bump=<id> marcam o que foi comprado
@@ -46,9 +47,11 @@
     }).join("");
     document.getElementById("res-n").textContent = meus.length;
     // ofertas dos bumps (vendidas após o pagamento)
-    var of = document.getElementById("bumps-of");
-    if (of) of.innerHTML = C.bumps.map(function (b) {
-      var tenho = ped.bumps.indexOf(b.id) > -1;
+    // "Complete seu pack": só os bônus que faltam; se já tem os 3, a seção some
+    var of = document.getElementById("bumps-of"), falta = C.bumps.filter(function (b) { return ped.bumps.indexOf(b.id) < 0; });
+    if (of && !falta.length) of.closest("section").hidden = true;
+    if (of) of.innerHTML = falta.map(function (b) {
+      var tenho = false;
       return '<article class="bof' + (tenho ? " got" : "") + '"><div class="bm">' + book(R + b.capa, 84, 12) + '</div><div class="bt"><b>' + b.nome + '</b><em>' + b.dor + '</em><i class="bd">' + b.desejo + '</i><ul>' +
         b.itens.map(function (i) { return "<li>" + i + "</li>"; }).join("") + '</ul>' +
         (tenho ? '<span class="bok">\u2713 Já é seu</span>' : '<span class="bp"><s>' + fmt(b.de) + '</s> <strong>' + fmt(b.preco) + '</strong></span><a class="btn block" href="' + b.url + '">Adicionar por ' + fmt(b.preco) + '</a>') + '</div></article>';

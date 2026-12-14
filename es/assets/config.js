@@ -4,8 +4,15 @@ window.WHOP = {
   principal: "https://whop.com/checkout/plan_WfyEJPAup2MMS/",
   downsell: "https://whop.com/checkout/plan_gAraYatlFzC0A/",
   upsell: "https://whop.com/checkout/plan_JkhgMnHuWoJnH/",
+  // Escalones del primer pago (selector de 4 opciones). t0 = plan base actual.
+  t0: "https://whop.com/checkout/plan_WfyEJPAup2MMS/",
+  t1: "https://whop.com/checkout/plan_OTDA7CAkznK2B/",
+  t2: "https://whop.com/checkout/plan_OyzTwqGwT1and/",
+  t3: "https://whop.com/checkout/plan_1LLI415lFWgzv/",
   bumps: { menu: "https://whop.com/checkout/plan_ieL5WeSH32OVZ/", gluteos: "https://whop.com/checkout/plan_obhpZ1qYk2Byy/", espalda: "https://whop.com/checkout/plan_9ZOhG2YkvoKkn/" }
 };
+// Precios de cada escalón (base, +1 bono, +2 bonos, completo) y orden fijo de los bonos.
+window.ESCALONES = { precios: [17, 22, 27, 32], bonos: ["menu", "gluteos", "espalda"] };
 window.RF = {
   PRECIO: "17 €",
   PRECIO_MENU: "5 €",

@@ -33,6 +33,9 @@ body{min-height:100vh;display:grid;place-items:center}
 .bof .btn{margin-top:10px;width:100%}
 .bof .ok{display:inline-block;margin-top:10px;padding:7px 12px;border-radius:99px;background:rgba(255,194,26,.14);color:var(--y);font-weight:800;font-size:13px}
 @media(max-width:600px){.bof{grid-template-columns:56px 1fr}.bof .mm{width:56px}}
+.mini-pack{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.mini-pack h2{font-size:24px!important}.mini-pack .bsub{font-size:13.5px}
+.mini-pack .bof{padding:12px!important}.mini-pack .bof .esc{display:none}
 </style>
 </head>
 <body class="bp">
@@ -48,7 +51,7 @@ body{min-height:100vh;display:grid;place-items:center}
 <li>Fang mit Plan W01 an, dem Schweißtisch. Oder mit Bonus 6, wenn du gerade erst anfängst.</li>
 </ol>
 <a class="btn shine" href="../werkstatt-k9t2/"><span>Zu meinen Plänen <span class="ar">→</span></span></a>
-<section class="bofs" aria-labelledby="bofT"><span class="lab" style="display:block;text-align:center">Nur für Käufer</span><h2 id="bofT">Noch etwas für deine Werkstatt?</h2><p class="bsub">Zu diesem Preis gibt es die Extras nur hier.</p><div id="bofs"></div></section>
+<section class="bofs mini-pack" id="bofSec" aria-labelledby="bofT" hidden><h2 id="bofT">Vervollständige dein Paket</h2><p class="bsub">Diese Extras fehlen dir noch. Einzeln dazubuchen:</p><div id="bofs"></div></section>
 </div>
 <script src="../assets/config.js"></script>
 <script src="../assets/ofertas.js"></script>
@@ -68,8 +71,10 @@ k.bumps.forEach(function(b){if(N[b])x.push(N[b]);});
 if(k.business)x.push(C.upsell.nombre);
 if(x.length){var e=document.getElementById("extras");e.innerHTML="<b>Deine Extras:</b> "+x.join(" · ")+". Sie liegen schon in deinem Mitgliederbereich.";e.hidden=false;}
 var eur=function(n){return n.toLocaleString("de-DE")+" "+C.moneda;};
-document.getElementById("bofs").innerHTML=C.bumps.map(function(b){
- var own=k.bumps.indexOf(b.id)>-1;
+var falta=C.bumps.filter(function(b){return k.bumps.indexOf(b.id)<0;});
+if(falta.length)document.getElementById("bofSec").hidden=false;
+document.getElementById("bofs").innerHTML=falta.map(function(b){
+ var own=false;
  return '<article class="bof'+(own?" got":"")+'"><div class="mm"><div class="book mini"><div class="f"><img src="../'+b.img+'" alt="" loading="lazy" width="600" height="840"></div><div class="sp"></div><div class="pg"></div></div></div><div><b class="t">'+b.nombre+'</b><p class="esc">'+b.escena+'</p><ul>'+b.puntos.map(function(p){return "<li>"+p+"</li>";}).join("")+'</ul>'+
   (own?'<span class="ok">\u2713 Schon deins</span>':'<div class="bpr"><s>'+eur(b.wert)+'</s><strong>'+eur(b.precio)+'</strong></div><a class="btn shine" href="'+b.url+'"><span>Für '+eur(b.precio)+' hinzufügen <span class="ar">\u2192</span></span></a>')+'</div></article>';
 }).join("");

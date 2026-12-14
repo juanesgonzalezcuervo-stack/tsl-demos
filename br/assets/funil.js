@@ -18,6 +18,14 @@ var CONFIG = {
       desejo: "Em 15 minutos o quarto vira outro lugar, e você se sente desejável de novo.",
       itens: ["Checklist de 15 min: luz, aroma, celular longe", "3 playlists, uma para cada nível do jogo", "Funciona em apartamento pequeno e com filhos em casa"] }
   ],
+  // Escalones do 1.º pagamento: base, +1, +2 e completo (bônus na ordem de bumps[]). Preços aprovados.
+  escalones: [
+    { t: 0, nome: "Só o jogo", preco: 37 },
+    { t: 1, nome: "Jogo + 150 Perguntas", preco: 47 },
+    { t: 2, nome: "Jogo + 2 kits", preco: 57, selo: "Melhor valor" },
+    { t: 3, nome: "Pack Completo", preco: 67, selo: "Recomendado" }
+  ],
+  curto: { perguntas: "Chega de jantar falando só de boleto e filho", "30noites": "Acabou o “o que a gente faz hoje?” de sexta à noite", clima: "Em 15 min o quarto vira outro lugar, mesmo com filhos em casa" },
   upsell: { nome: "O Jogo do Desejo · Edição Fantasias", preco: 47, de: 127 },
   downsell: { preco: 27, minutos: 10 },
   // Links de checkout do Whop (bloco WHOP em config.js). O Whop redireciona: principal/downsell -> oferta-unica/, upsell -> bem-vindo/?up=1, bump -> bem-vindo/?bump=<id>.
@@ -35,6 +43,15 @@ window.CONFIG = CONFIG;
   // compras salvas no navegador (liberam a área de membros): { principal, bumps: [ids], up }
   window.JD_PEDIDO = function () { try { return JSON.parse(localStorage.getItem("jd_compra")) || null; } catch (x) { return null; } };
   window.JD_SALVA = function (o) { try { localStorage.setItem("jd_compra", JSON.stringify(o)); } catch (x) {} };
+  window.JD_TIER_URL = function (t) { return "https://whop.com/checkout/" + WHOP.tiers["t" + t] + "/"; };
+  // escalão pago (0..3): guardado em localStorage "escalon"; libera os bônus 1..t no pedido
+  window.JD_ESCALON = function (t) {
+    t = Math.max(0, Math.min(3, parseInt(t, 10) || 0));
+    var ant = 0; try { ant = parseInt(localStorage.getItem("escalon"), 10) || 0; localStorage.setItem("escalon", String(Math.max(ant, t))); } catch (x) {}
+    var ped = window.JD_PEDIDO() || { bumps: [], up: false }; ped.bumps = ped.bumps || []; ped.principal = true;
+    CONFIG.bumps.slice(0, Math.max(ant, t)).forEach(function (b) { if (ped.bumps.indexOf(b.id) < 0) ped.bumps.push(b.id); });
+    window.JD_SALVA(ped); return ped;
+  };
   if (!document.getElementById("oferta")) return; // só na landing
 
   var aberto = null, ultimoFoco = null;
@@ -59,6 +76,47 @@ window.CONFIG = CONFIG;
       else if (!e.shiftKey && document.activeElement === u) { e.preventDefault(); p.focus(); }
     }
   });
+
+
+  // ---------- Seletor de escalões (1.º pagamento) ----------
+  var BS = CONFIG.bumps, ES = CONFIG.escalones;
+  function solto(t) { var v = CONFIG.principal.preco; for (var i = 0; i < t; i++) v += BS[i].preco; return Math.round(v * 100) / 100; }
+  function mini(t) {
+    var h = '<div class="tz-st">' + book(CONFIG.principal.capa, 54, 8);
+    for (var i = 0; i < t; i++) h += book(BS[i].capa, 40, 6);
+    return h + "</div>";
+  }
+  var ck = document.createElement("div");
+  ck.className = "sheet tz"; ck.id = "ck"; ck.hidden = true;
+  ck.innerHTML = '<div class="sh-bg" data-x></div><div class="sh-box" role="dialog" aria-modal="true" aria-labelledby="ck-t" tabindex="-1">' +
+    '<button class="sh-x" data-x aria-label="Fechar">×</button>' +
+    '<p class="eyebrow">Último passo</p><h3 id="ck-t">Como vocês querem <em>começar</em>?</h3>' +
+    '<div class="tz-l" role="radiogroup" aria-label="Escolha seu pacote">' + ES.slice().reverse().map(function (e) {
+      var de = solto(e.t), it = ['<li>100 cartas + versão no celular + 4 presentes</li>'];
+      for (var i = 0; i < e.t; i++) it.push('<li class="tz-b"><b>+ ' + BS[i].nome + '</b> ' + CONFIG.curto[BS[i].id] + '</li>');
+      return '<label class="tz-o' + (e.t === 3 ? " on" : "") + '"><input type="radio" name="tz" value="' + e.t + '"' + (e.t === 3 ? " checked" : "") + '>' +
+        (e.selo ? '<span class="tz-sel' + (e.t === 3 ? " top" : "") + '">' + e.selo + '</span>' : "") +
+        '<span class="tz-r" aria-hidden="true"></span>' + mini(e.t) +
+        '<span class="tz-tx"><b class="tz-n">' + e.nome + '</b><ul>' + it.join("") + '</ul></span>' +
+        '<span class="tz-p">' + (de > e.preco ? '<s>' + fmt(de) + '</s>' : "") + '<strong>' + fmt(e.preco) + '</strong>' + (de > e.preco ? '<i>economize ' + fmt(Math.round((de - e.preco) * 100) / 100) + '</i>' : "") + '</span></label>';
+    }).join("") + '</div>' +
+    '<div class="tz-pay"><a class="btn block" id="ck-go" href="#">Pagar <span id="ck-pr"></span> <svg class="ico"><use href="#i-arrow"/></svg></a></div>' +
+    '<p class="tz-nt">Pagamento único · acesso imediato no seu e-mail · compra discreta na fatura</p>' +
+    '<div class="ck-seal"><span class="seal7"><b>7</b><small>dias</small></span><span>Garantia incondicional de 7 dias. Não gostou? Devolvemos 100%.</span></div></div>';
+  document.body.appendChild(ck);
+  var go = ck.querySelector("#ck-go"), pr = ck.querySelector("#ck-pr");
+  function marca() {
+    var t = +ck.querySelector("input[name=tz]:checked").value;
+    ck.querySelectorAll(".tz-o").forEach(function (o) { o.classList.toggle("on", o.querySelector("input").checked); });
+    pr.textContent = fmt(ES[t].preco); go.href = window.JD_TIER_URL(t); go.dataset.t = t;
+    pr.classList.remove("pulse"); void pr.offsetWidth; pr.classList.add("pulse");
+  }
+  ck.addEventListener("change", marca); marca();
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-checkout]"); if (!a || aberto) return;
+    e.preventDefault(); abre(ck);
+  });
+  window.JD_SELETOR = function () { abre(ck); }; // para QA
 
   // ---------- Downsell de saída ----------
   var ds = document.createElement("div");

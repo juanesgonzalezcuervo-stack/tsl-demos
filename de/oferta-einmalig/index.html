@@ -72,6 +72,14 @@ main{max-width:980px;margin:0 auto;padding:22px 20px 70px}
   var k={bumps:[],business:false};
   try{k=Object.assign(k,JSON.parse(localStorage.getItem("ws_kauf")||"{}"));}catch(e){}
   k.principal=true;
+  // Escalón del primer pago: ?t=0..3 (Whop lo pone en la redirección). t = bumps 1..t incluidos.
+  var t=parseInt(new URLSearchParams(location.search).get("t"),10);
+  k.bumps=k.bumps||[];
+  if(t>=0&&t<=3){
+    try{localStorage.setItem("escalon",String(t));}catch(e){}
+    k.escalon=Math.max(k.escalon||0,t);
+    ["ob1","ob2","ob3"].slice(0,t).forEach(function(id){if(k.bumps.indexOf(id)<0)k.bumps.push(id);});
+  }
   try{localStorage.setItem("ws_kauf",JSON.stringify(k));}catch(e){}
   document.getElementById("upYes").href=window.WHOP.upsell;
 })();

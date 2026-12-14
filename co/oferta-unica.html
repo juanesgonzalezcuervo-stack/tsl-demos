@@ -117,7 +117,10 @@ h1{font-size:clamp(34px,6vw,56px);text-align:center;margin-bottom:16px}h1 em{fon
  </div>
 </main>
 <script>
-try{const p=JSON.parse(localStorage.getItem("ueo_pedido")||"{}");p.main=true;localStorage.setItem("ueo_pedido",JSON.stringify(p))}catch(e){}
+// escalón del primer pago: ?t=0..3 (Whop redirige aquí). Desbloquea los bonos 1..t (1 ecg, 2 ped, 3 proc)
+try{const p=JSON.parse(localStorage.getItem("ueo_pedido")||"{}"),t=new URLSearchParams(location.search).get("t");p.main=true;p.bumps=p.bumps||[];
+ if(/^[0-3]$/.test(t)){const n=Math.max(+t,+(localStorage.getItem("escalon")||0));localStorage.setItem("escalon",String(n));["ecg","ped","proc"].slice(0,n).forEach(b=>{if(!p.bumps.includes(b))p.bumps.push(b)})}
+ localStorage.setItem("ueo_pedido",JSON.stringify(p))}catch(e){}
 document.getElementById("up-yes").href=WHOP.upsell;
 </script>
 </body>

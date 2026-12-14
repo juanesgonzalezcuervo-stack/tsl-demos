@@ -3,6 +3,8 @@ window.WHOP = {
   principal: "https://whop.com/checkout/plan_ZdKY09VfpLaoO/",
   downsell: "https://whop.com/checkout/plan_xH7lOgUk9j5BD/",
   upsell: "https://whop.com/checkout/plan_WFSZufXxSjBVy/",
+  // Escalones do 1.º pagamento (Whop redireciona para oferta-unica/?t=N). t0 = plano base atual.
+  tiers: { t0: "plan_ZdKY09VfpLaoO", t1: "plan_Tx5Fxejqxn9qA", t2: "plan_aaOx12EfCzjJ9", t3: "plan_JgGPb90lqeZwR" },
   bumps: { perguntas: "https://whop.com/checkout/plan_vrNd553nTK712/", "30noites": "https://whop.com/checkout/plan_8FNoh5BkvP3xc/", clima: "https://whop.com/checkout/plan_fnXwC7VjaiDRz/" }
 };
 window.JD = {

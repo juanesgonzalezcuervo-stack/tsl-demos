@@ -456,6 +456,36 @@ details.tomo li b{font-family:var(--mono);color:var(--txt);font-weight:500;font-
 .ds-fig{position:relative;margin:4px auto 2px;max-width:300px}.ds-fig img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
 .ds-off{position:absolute;top:6px;right:-4px;background:#ff5a4e;color:#fff;font-weight:800;font-size:14px;padding:5px 10px;border-radius:999px;transform:rotate(8deg);box-shadow:0 6px 16px rgba(255,90,78,.45)}
 @media (max-width:480px){.ds .dscene{display:none}.ds-fig{max-width:250px}}
+
+/* selector de escalones (primer pago) */
+.sel .sheet{max-width:760px}
+.tiers{display:grid;gap:12px;margin-top:6px}
+.tier{position:relative;display:grid;grid-template-columns:118px 1fr auto;gap:14px;align-items:center;padding:16px 16px 16px 12px;border-radius:20px;border:1.5px solid var(--line2);background:rgba(255,255,255,.025);cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%;transition:border-color .25s,background .25s,transform .25s var(--ease),box-shadow .25s}
+.tier:hover{transform:translateY(-2px);border-color:rgba(43,245,176,.45)}
+.tier.on{border-color:var(--mint);background:rgba(43,245,176,.08);box-shadow:0 14px 44px -16px rgba(43,245,176,.55)}
+.tier .rd{position:absolute;top:16px;right:16px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);transition:border-color .2s,background .2s}
+.tier.on .rd{border-color:var(--mint);background:radial-gradient(circle,var(--mint) 0 5px,transparent 6px)}
+.tier .tg{position:absolute;top:-11px;left:16px;font:800 10.5px var(--mono);letter-spacing:.12em;padding:4px 10px;border-radius:999px;background:var(--mint);color:#03130c;white-space:nowrap}
+.tier .tg.v{background:var(--amber);color:#2a1a00}
+.tier .fan3{position:relative;height:92px;perspective:600px}
+.tier .fan3 i{position:absolute;bottom:0;width:52px;height:74px;border-radius:2px 5px 5px 2px;background:center/cover;box-shadow:-6px 8px 16px -4px rgba(0,0,0,.7),inset 3px 0 5px rgba(0,0,0,.4);transform:rotateY(-22deg)}
+.tier .fan3 i:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.3),transparent 45%);border-radius:inherit}
+.tier .fan3 i.b{width:44px;height:62px;outline:1.5px solid var(--amber);outline-offset:-1.5px}
+.tier .bd{padding-right:28px;min-width:0}
+.tier .bd .nm{font:800 11px var(--mono);letter-spacing:.14em;color:var(--mint);margin-bottom:3px}
+.tier .bd b{display:block;font-family:var(--disp);font-size:19px;line-height:1.15;letter-spacing:-.02em}
+.tier .bd ul{list-style:none;display:grid;gap:3px;margin-top:7px;font-size:13.5px;color:#c9dad6}
+.tier .bd li{padding-left:16px;position:relative}.tier .bd li:before{content:"+";position:absolute;left:0;color:var(--amber);font-weight:900}
+.tier .bd li.m:before{content:"✓";color:var(--mint)}
+.tier .bd li i{font-style:italic;color:var(--txt)}
+.tier .pz{text-align:right;align-self:end;white-space:nowrap}
+.tier .pz s{display:block;color:#ff8a94;font-size:13px}
+.tier .pz b{font-family:var(--disp);font-size:26px;letter-spacing:-.03em}
+.tier.on .pz b{color:var(--mint)}
+.sel .tot{margin:0 0 12px;padding-top:12px;align-items:center}.sel .tot small{display:block;color:var(--mut);font-size:13px}.sel .tot small+small{color:var(--txt);font-weight:700;font-size:14.5px}.sel .tot b{white-space:nowrap}
+.sel .steps{padding-right:44px;flex-wrap:wrap}
+.selpay{position:sticky;bottom:-26px;margin:14px -28px -26px;padding:4px 28px 22px;background:linear-gradient(180deg,rgba(9,22,28,.0),var(--ink2) 18px);z-index:3}
+@media(max-width:600px){.tier{grid-template-columns:84px 1fr;gap:10px;padding:16px 12px 14px 10px}.tier .fan3{height:74px}.tier .fan3 i{width:42px;height:60px}.tier .fan3 i.b{width:34px;height:48px}.tier .pz{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:baseline;gap:10px}.tier .pz s{display:inline}.tier .bd b{font-size:17px}.sel .sheet{padding-top:30px}.selpay{bottom:-22px;margin:12px -18px -22px;padding:4px 18px 18px}.sel .tot b{font-size:28px}}
 </style>
 <script src="whop.js"></script>
 <script src="salida.js"></script>
@@ -852,6 +882,16 @@ details.tomo li b{font-family:var(--mono);color:var(--txt);font-weight:500;font-
 
 <div class="sticky" id="sticky"><div class="t"><b>Urgencias en Orden</b><small><span data-precio></span> · pago único</small></div><a class="btn" href="#oferta" data-checkout>Quiero mi guía</a></div>
 <div class="lb" id="lb"><img alt=""></div>
+<div class="ov sel" id="sel" role="dialog" aria-modal="true" aria-labelledby="sel-t"><div class="sheet">
+ <button class="x" data-close aria-label="Cerrar">×</button>
+ <div class="steps"><b>1 · ELIGE TU PAQUETE</b><span>2 · PAGO SEGURO</span></div>
+ <h3 id="sel-t">¿Con qué quieres entrar al próximo turno?</h3>
+ <p class="sub">Todas traen los 4 tomos y los 4 regalos. Pagas una sola vez.</p>
+ <div class="tiers" id="tiers" role="radiogroup" aria-label="Paquetes"></div>
+ <div class="selpay"><div class="tot"><div><small>Total hoy · pago único</small><small id="sel-nm"></small></div><b id="sel-p"></b></div>
+ <a class="btn full" id="sel-pay" href="#">Pagar <span id="sel-pb"></span> <svg><use href="#arr"/></svg></a></div>
+ <div class="trust"><span>🔒 Pago seguro con Whop</span><span>⚡ Entras a tu área al instante</span><span>↩ 7 días de garantía</span></div>
+</div></div>
 <div class="ov ds" id="ds" role="dialog" aria-modal="true" aria-labelledby="ds-t"><div class="sheet">
  <button class="x" data-close aria-label="Cerrar">×</button>
  <div class="tag">ESPERA, ANTES DE CERRAR</div>
@@ -869,15 +909,17 @@ details.tomo li b{font-family:var(--mono);color:var(--txt);font-weight:500;font-
 <script>
 // ===== CONFIGURACIÓN (precio y checkout) =====
 const CONFIG = {
-  precio: 59900,          // COP (propuesto, pendiente OK de Juan)
+  precio: 59900,          // COP, escalón base (aprobado)
   precioAntes: 214500,    // suma de lo que trae
-  // Propuesta pendiente de OK de Juan:
+  // Bonos de los escalones (orden fijo: 1 ecg, 2 ped, 3 proc). "valor" = precio suelto de referencia
   bumps: [
     {id:"ecg", precio:19900, valor:49900, cov:"b1", t:"ECG sin miedo", hook:"<i>3:10 a. m. Te pasan un electro y todos esperan que digas algo.</i> Con 40 trazados de urgencias lo lees en segundos y lo dices con voz firme.", li:["40 trazados reales con la pista que no se puede pasar","Qué ordenas apenas lo ves","Los 8 que más se escapan de noche"]},
     {id:"ped", precio:24900, valor:59900, cov:"b2", t:"Niños en urgencias", hook:"<i>Una mamá entra con su hijo convulsionando y tú calculando mg/kg con las manos temblando.</i> Aquí la dosis ya está hecha por peso.", li:["30 cuadros pediátricos, de 3 a 40 kg","Convulsión, crisis asmática, deshidratación, bronquiolitis","Que la mamá vea a un médico tranquilo"]},
     {id:"proc", precio:19900, valor:44900, cov:"b3", t:"Procedimientos paso a paso", hook:"<i>Ese procedimiento que hiciste una vez en el internado y hoy te toca solo, sin nadie que te diga si vas bien.</i>", li:["16 procedimientos: intubación, toracostomía, punción lumbar, cardioversión…","Material, técnica y complicaciones","La nota del procedimiento lista para copiar"]}
   ],
-  downsell: 39900         // mismo paquete, solo al intentar salir
+  downsell: 39900,        // mismo paquete, solo al intentar salir
+  // Escalones del PRIMER pago (precios aprobados por Juan 13-dic). Bono 1 = ecg, 2 = ped, 3 = proc. Plan IDs en whop.js (tiers)
+  escalones: [59900, 79900, 99900, 119900]
 };
 // ===== TESTIMONIOS REALES (vacío = la sección no se muestra). Formato: {n:"Nombre I.", r:"Médico rural · Cauca", t:"texto literal"}
 const TESTIMONIOS = [];
@@ -890,28 +932,57 @@ document.querySelectorAll("[data-r]").forEach(e => e.textContent = fmt(+e.datase
 
 
 (() => {
-// ===== compra: directo al checkout de Whop (los bumps se ofrecen después del pago) =====
+// ===== compra: selector de 4 escalones → checkout de Whop del escalón (upsell después del pago) =====
 const dsOv = document.getElementById("ds");
 let conDesc = false;
 let ultimoFoco = null;
 function abrir(ov) { ultimoFoco = document.activeElement; ov.classList.add("on"); document.body.style.overflow = "hidden"; setTimeout(() => ov.querySelector(".x").focus(), 50); }
 function cerrar(ov) { ov.classList.remove("on"); document.body.style.overflow = ""; if (ultimoFoco) ultimoFoco.focus(); }
 function abrirCheckout() { location.href = conDesc ? WHOP.downsell : WHOP.principal; }
-document.querySelectorAll("[data-checkout]").forEach(e => { e.href = WHOP.principal; });
-[dsOv].forEach(ov => { ov.addEventListener("click", e => { if (e.target === ov || e.target.closest("[data-close]")) cerrar(ov); }); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") [dsOv].forEach(ov => ov.classList.contains("on") && cerrar(ov)); });
+// ===== selector de 4 escalones: todos los CTA de compra lo abren =====
+const selOv = document.getElementById("sel"), B = CONFIG.bumps;
+const NOMBRES = ["Solo la guía", "Guía + ECG", "Guía + ECG + Niños", "Pack completo"];
+const valorReal = t => CONFIG.precioAntes + B.slice(0, t).reduce((a, b) => a + b.precio, 0);
+const DOLOR = {
+  ecg: "<i>Te pasan un electro a las 3 a. m.</i> y lo lees en segundos",
+  ped: "<i>Entra un niño convulsionando</i> y la dosis ya está hecha por peso",
+  proc: "<i>Ese procedimiento que te toca solo:</i> paso a paso, con la nota lista"
+};
+let tier = 3;
+document.getElementById("tiers").innerHTML = CONFIG.escalones.map((p, t) => [p, t]).reverse().map(([p, t]) => {
+  const libros = ["t1", "t2"].map(c => `<i style="background-image:url(img/cov-${c}.webp)"></i>`).concat(B.slice(0, t).map(b => `<i class="b" style="background-image:url(img/cov-${b.cov}.webp)"></i>`));
+  const fan = libros.map((h, k) => h.replace('style="', `style="left:${k * (t ? 54 / Math.max(1, libros.length - 1) : 30)}px;z-index:${k};`)).join("");
+  const li = [`<li class="m">4 tomos · 80 cuadros + 4 regalos</li>`].concat(B.slice(0, t).map(b => `<li><b style="display:inline;font:inherit;font-weight:800">${b.t}:</b> ${DOLOR[b.id]}</li>`));
+  const tg = t === 3 ? `<span class="tg">LA MÁS ELEGIDA · RECOMENDADA</span>` : t === 2 ? `<span class="tg v">MEJOR VALOR</span>` : "";
+  return `<button type="button" class="tier" role="radio" data-t="${t}">${tg}<span class="rd"></span><div class="fan3">${fan}</div><div class="bd"><div class="nm">${t ? "+" + t + (t === 1 ? " BONO" : " BONOS") : "BASE"}</div><b>${NOMBRES[t]}</b><ul>${li.join("")}</ul></div><div class="pz"><s>${fmt(valorReal(t))}</s><b>${fmt(p)}</b></div></button>`;
+}).join("");
+const pay = document.getElementById("sel-pay");
+function elegir(t) {
+  tier = t;
+  document.querySelectorAll(".tier").forEach(b => { const on = +b.dataset.t === t; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+  const p = document.getElementById("sel-p"); p.textContent = fmt(CONFIG.escalones[t]) + " COP"; p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop"); setTimeout(() => p.classList.remove("pop"), 300);
+  document.getElementById("sel-nm").textContent = NOMBRES[t];
+  document.getElementById("sel-pb").textContent = fmt(CONFIG.escalones[t]);
+  const u = WHOP.tierUrl(t); pay.href = u || "#"; pay.toggleAttribute("aria-disabled", !u);
+}
+document.getElementById("tiers").addEventListener("click", e => { const b = e.target.closest(".tier"); if (b) elegir(+b.dataset.t); });
+pay.addEventListener("click", e => { if (!WHOP.tierUrl(tier)) { e.preventDefault(); console.warn("Plan del escalón " + tier + " pendiente en whop.js"); } });
+elegir(3);
+document.querySelectorAll('[data-checkout], .btn[href="#oferta"]').forEach(e => { e.href = "#oferta"; e.addEventListener("click", ev => { ev.preventDefault(); elegir(tier); abrir(selOv); }); });
+[dsOv, selOv].forEach(ov => { ov.addEventListener("click", e => { if (e.target === ov || e.target.closest("[data-close]")) cerrar(ov); }); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") [dsOv, selOv].forEach(ov => ov.classList.contains("on") && cerrar(ov)); });
 // ===== downsell al intentar salir (1 vez por visitante) =====
 document.getElementById("ds-old").textContent = fmt(CONFIG.precio);
 document.getElementById("ds-new").textContent = fmt(CONFIG.downsell);
 let dsT;
 function abrirDownsell() {
-  if (localStorage.getItem("ueo_despedida") || dsOv.classList.contains("on") || performance.now() < 20000) return;
+  if (localStorage.getItem("ueo_despedida") || dsOv.classList.contains("on") || selOv.classList.contains("on") || performance.now() < 20000) return;
   localStorage.setItem("ueo_despedida", "1"); abrir(dsOv);
   let r = 600; const c = document.getElementById("ds-clock");
   dsT = setInterval(() => { r--; c.textContent = String(Math.floor(r / 60)).padStart(2, "0") + ":" + String(r % 60).padStart(2, "0"); if (r <= 0) clearInterval(dsT); }, 1000);
 }
 document.getElementById("ds-yes").addEventListener("click", () => { conDesc = true; cerrar(dsOv); abrirCheckout(); });
-ExitIntent(abrirDownsell, "#oferta", "#ds", "#ds-none");
+ExitIntent(abrirDownsell, "#oferta", "#ds", "#sel");
 
 })();
 // tomos

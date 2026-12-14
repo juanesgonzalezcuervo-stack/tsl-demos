@@ -122,8 +122,8 @@ h1{font-size:clamp(34px,6vw,56px);text-align:center;margin-bottom:16px}h1 em{fon
   </ul>
  </div>
  <div class="card" style="text-align:left" id="bumpsCard">
-  <h3 style="margin-bottom:4px">Súmale lo que más falta hace a las 3 de la mañana</h3>
-  <p style="color:var(--mut);font-size:14.5px">Pago seguro. Se añade a tu área al instante.</p>
+  <h3 style="margin-bottom:4px;font-size:19px">Completa tu pack</h3>
+  <p style="color:var(--mut);font-size:13.5px">Lo que te faltó en tu pedido, por si lo quieres. Se añade a tu área al instante.</p>
   <div id="bumps"></div>
  </div>
  <p style="color:var(--mut);font-size:14px;margin-top:22px">¿No te llegó el correo en 10 minutos? Revisa spam o promociones.</p>
@@ -134,6 +134,7 @@ P.main=true;
 if(q.get("up")==="1")P.pro=true;
 const bq=q.get("bump");P.bumps=P.bumps||[];
 if(bq&&!P.bumps.includes(bq))P.bumps.push(bq);
+const tq=q.get("t");if(/^[0-3]$/.test(tq)){const n=Math.max(+tq,+(localStorage.getItem("escalon")||0));localStorage.setItem("escalon",String(n));["ecg","ped","proc"].slice(0,n).forEach(b=>{if(!P.bumps.includes(b))P.bumps.push(b)})}
 try{localStorage.setItem("ueo_pedido",JSON.stringify(P))}catch(e){}
 const fmt=n=>"$"+n.toLocaleString("es-CO");
 const BUMPS=[
@@ -145,9 +146,10 @@ const items=[["4","Urgencias en Orden · 4 tomos, 80 cuadros"],["🎁","Dosis de
 BUMPS.forEach(b=>{if(P.bumps.includes(b.id))items.push([b.id==="ecg"?"ECG":b.id==="ped"?"kg":"16",b.t])});
 if(P.pro)items.push(["PRO","Turno Simulado · 60 casos + 300 preguntas"]);
 document.getElementById("lista").innerHTML=items.map(([i,t])=>`<li><i>${i}</i><div><b>${t}</b><small>Disponible en tu área</small></div></li>`).join("");
-document.getElementById("bumps").innerHTML=BUMPS.map(b=>{const own=P.bumps.includes(b.id);
- return `<div class="bump${own?" own":""}"><div class="mb"><img src="img/cov-${b.cov}.webp" alt="${b.t}"></div><div class="bd"><b>${own?b.t:`Sí, agrega <em>${b.t}</em> por ${fmt(b.precio)}`}</b>${own?`<div class="own-t">✓ Ya es tuyo</div>`:`<p>${b.hook}</p><ul>${b.li.map(x=>`<li>${x}</li>`).join("")}</ul><div class="vv"><s>${fmt(b.valor)}</s>solo en este paso</div><a class="btn full" href="${WHOP.bumps[b.id]}">Añadir por ${fmt(b.precio)} <svg><use href="#arr"/></svg></a>`}</div></div>`}).join("");
-if(BUMPS.every(b=>P.bumps.includes(b.id)))document.getElementById("bumpsCard").hidden=true;
+document.getElementById("bumps").innerHTML=BUMPS.filter(b=>!P.bumps.includes(b.id)).map(b=>{const own=P.bumps.includes(b.id);
+ return `<div class="bump${own?" own":""}"><div class="mb"><img src="img/cov-${b.cov}.webp" alt="${b.t}"></div><div class="bd"><b>${own?b.t:`Sí, agrega <em>${b.t}</em> por ${fmt(b.precio)}`}</b>${own?`<div class="own-t">✓ Ya es tuyo</div>`:`<ul>${b.li.slice(0,1).map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn full" href="${WHOP.bumps[b.id]}">Añadir por ${fmt(b.precio)} <svg><use href="#arr"/></svg></a>`}</div></div>`}).join("");
+// solo muestra los que le faltan; si compró el Completo (o ya los tiene todos), no se muestra nada
+if(BUMPS.every(b=>P.bumps.includes(b.id))||localStorage.getItem("escalon")==="3")document.getElementById("bumpsCard").hidden=true;
 </script>
 </body>
 </html>
