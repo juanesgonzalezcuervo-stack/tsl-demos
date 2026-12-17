@@ -14,7 +14,7 @@
   // ---------- CTA fijo en móvil: aparece tras el hero, se oculta en la oferta ----------
   var st = $("#sticky"), hero = $(".hero"), preis = $("#preis");
   function sticky() {
-    var h = hero.getBoundingClientRect().bottom < 0;
+    var h = (document.body.classList.contains("fertig") ? $("#ergebnis") : hero).getBoundingClientRect().bottom < 0;
     var p = preis.getBoundingClientRect(); var inP = p.top < innerHeight && p.bottom > 0;
     st.classList.toggle("on", h && !inP);
   }

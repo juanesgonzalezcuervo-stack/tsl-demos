@@ -16,7 +16,10 @@ var QS=[
  {t:"Ton petit-déjeuner, c'est plutôt…",k:"pdj",o:[
   ["☕","Un café et c'est tout","","cafe"],["🥐","Tartines, viennoiserie ou céréales","","sucre"],
   ["🍎","Un yaourt ou un fruit, vite fait","","leger"],["⏭️","Je le saute souvent","","saute"]]},
- {type:'info',ic:"🤝",t:"{N}, tu n'es pas seule.",p:"Avoir faim une heure après le petit-déjeuner, c'est l'une des situations les plus courantes. Et le plus souvent, c'est une question de composition du bol, pas de volonté."},
+ {type:'duel',t:"À ton avis, lequel tient le plus longtemps ?",h:"Les deux se préparent en 5 minutes.",o:[
+  ["Café et tartines de confiture","Rapide, sucré",0],["Fromage blanc, avoine et pomme","Protéine, fibre, fruit",1]],
+  a:"Une protéine et des fibres se digèrent plus lentement qu'un petit-déjeuner surtout sucré. La faim revient plus tard."},
+ {type:'info',img:"assets/img/photo-11h.webp",t:"{N}, tu n'es pas seule.",p:"Avoir faim une heure après le petit-déjeuner, c'est l'une des situations les plus courantes. Et le plus souvent, c'est une question de composition du bol, pas de volonté."},
  {t:"Les envies de sucré, chez toi…",k:"sucre",o:[
   ["🍫","Presque tous les jours","",""],["🌙","Surtout le soir","",""],
   ["😮‍💨","Quand je suis fatiguée ou stressée","",""],["🙂","Rarement","",""]]},
@@ -26,10 +29,19 @@ var QS=[
  {t:"Qu'as-tu déjà essayé ?",h:"Plusieurs réponses possibles.",multi:true,k:"essais",o:[
   ["📏","Les régimes très stricts","",""],["🔢","Compter les calories","",""],["⏭️","Sauter des repas","",""],
   ["💊","Des compléments ou produits « miracle »","",""],["✨","Rien encore, je commence","",""]]},
+ {t:"Qu'est-ce qui t'a fait décrocher la dernière fois ?",k:"abandon",o:[
+  ["📋","Trop de règles à suivre","","regles"],["🎂","Un repas de famille ou des vacances","","famille"],
+  ["🍽️","La faim, tout simplement","","faim"],["⏰","Le manque de temps","","temps"]]},
  {type:'flow',ic:"🥣",t:"{N}, voilà comment agit le rituel.",p:"Pas de privation : on change d'abord la composition du premier repas.",f:[
   ["Une protéine + une fibre","dans ton bol du matin"],["Un bol qui tient au corps","au lieu d'un sucre rapide"],["Une matinée plus sereine","moins de grignotage"],["Une habitude par jour","pour que ça dure"]]},
  {t:"Combien de temps as-tu le matin ?",k:"temps",o:[
   ["⚡","Moins de 5 minutes","","5"],["⏱️","5 à 10 minutes","","10"],["🧘‍♀️","Plus de 15 minutes","","15"]]},
+ {t:"Le matin, tu préfères…",k:"gout",o:[
+  ["🍓","Un bol frais et fruité","","frais"],["🍫","Quelque chose de chaud et réconfortant","","chaud"],["🥑","Du salé","","sale"]]},
+ {t:"Y a-t-il des aliments que tu évites ?",h:"Ton premier bol en tiendra compte.",multi:true,k:"evite",o:[
+  ["🥛","Les produits laitiers","",""],["🥚","Les œufs","",""],["🌰","Les fruits à coque","",""],["✅","Aucun","",""]]},
+ {t:"Le midi, tu manges où le plus souvent ?",k:"midi",o:[
+  ["🏢","Au bureau ou à la cantine","","bureau"],["🏠","À la maison","","maison"],["🥪","Sur le pouce","","pouce"]]},
  {t:"Et ton sommeil, en ce moment ?",k:"sommeil",o:[
   ["😵","Moins de 6 heures","","court"],["😐","6 à 7 heures","","moyen"],["😴","7 heures ou plus","","bon"]]},
  {t:"Ton quotidien ressemble plutôt à…",k:"rythme",o:[
@@ -38,11 +50,12 @@ var QS=[
  {t:"Qu'aimerais-tu ressentir en premier ?",h:"Plusieurs réponses possibles.",multi:true,k:"envie",o:[
   ["🥣","Tenir jusqu'au déjeuner sans grignoter","",""],["🌙","Moins d'envies le soir","",""],
   ["⚡","Plus d'énergie dans la journée","",""],["🌸","Me sentir bien dans mon corps","",""],["🧠","Penser moins à la nourriture","",""]]},
+ {type:'info',img:"assets/img/photo-midi.webp",t:"Imagine un midi comme celui-ci.",p:"Tu t'assois à table avec de l'appétit, sans être affamée. Tu n'as pas surveillé l'heure de la matinée. C'est ce que le rituel t'aide à construire, un matin après l'autre."},
  {t:"{N}, prête à essayer 7 matins ?",h:"Dernière question pour préparer ton rituel.",k:"engage",o:[
   ["😍","Oui, dès demain matin","",""],["📅","Oui, à partir de ce week-end","",""],["🤔","J'ai encore des doutes, mais je veux voir","",""]]}
 ];
 var PROFILS={
- matin:{t:"la faim de 11 heures",p:"Ton petit-déjeuner ne tient pas jusqu'au déjeuner. C'est le profil le plus fréquent, et celui qui change le plus vite quand on enrichit le matin.",l:["Commence par la semaine 1 : le mélange du matin","Ajoute une protéine dès le premier repas","Garde une boisson rassasiante du bonus 1 pour les matins pressés"],wk:"matin"},
+ matin:{t:"la faim de 11 heures",p:"Ton petit-déjeuner ne tient pas jusqu'au déjeuner. Le premier changement à essayer, c'est d'enrichir ton bol du matin.",l:["Commence par la semaine 1 : le mélange du matin","Ajoute une protéine dès le premier repas","Garde une boisson rassasiante du bonus 1 pour les matins pressés"],wk:"matin"},
  aprem:{t:"le creux de l'après-midi",p:"Ton déjeuner ne te porte pas jusqu'au soir. L'assiette satiété et un goûter pensé à l'avance changent tout.",l:["Le mélange du matin pour bien démarrer","La semaine 2 : l'assiette du midi qui tient au corps","Un goûter rassasiant prêt d'avance (bonus 1)"],wk:"aprem"},
  soir:{t:"les envies du soir",p:"La journée se passe bien, puis le soir tout se dérègle. Souvent, c'est la suite d'une journée trop légère en protéines et en fibres.",l:["Un matin plus complet pour une soirée plus calme","La semaine 3 : les envies du soir et le sommeil","Un dessert léger prévu (bonus 2) plutôt qu'un placard ouvert"],wk:"soir"},
  continu:{t:"la faim en continu",p:"Tu grignotes un peu tout le temps, sans vraie faim. Des repas plus rassasiants et des horaires plus réguliers aident à sortir de ce cycle.",l:["Le mélange du matin comme premier repère","Des repas réguliers avec l'assiette satiété","Le carnet de suivi pour repérer tes moments à risque"],wk:"matin"}
@@ -58,8 +71,14 @@ var Q={i:0,r:{},nom:"",
    box.innerHTML='<div class="q"><h2 class="f">'+q.t+'</h2><p class="h">'+q.h+'</p><input class="qin" id="qname" type="text" autocomplete="given-name" maxlength="24" placeholder="Ton prénom" value="'+esc(this.nom)+'"><button class="btn w" id="qnext">Continuer →</button></div>';
    var go=function(){self.nom=$('#qname').value.trim().slice(0,24);self.next();};
    $('#qnext').onclick=go;$('#qname').onkeydown=function(e){if(e.key==='Enter')go();};return;}
+  if(q.type==='duel'){
+   box.innerHTML='<div class="q"><h2 class="f">'+q.t+'</h2><p class="h">'+q.h+'</p><div class="duel">'+q.o.map(function(o,j){return'<button class="opt" data-j="'+j+'"><span>'+o[0]+'<small>'+o[1]+'</small></span></button>';}).join('')+'</div><div class="rep" role="status"></div></div>';
+   $$('.opt',box).forEach(function(b){b.onclick=function(){if($('#qnext'))return;var ok=q.o[+b.dataset.j][2];
+    b.classList.add('sel');$$('.opt',box)[1].classList.add('bon');
+    var r=$('.rep',box);r.innerHTML='<b>'+(ok?'Exact.':'C\'est le deuxième.')+'</b> '+q.a;r.classList.add('on');
+    var n=document.createElement('button');n.className='btn w';n.id='qnext';n.textContent='Je continue →';n.onclick=function(){self.next();};$('.q',box).appendChild(n);};});return;}
   if(q.type==='info'||q.type==='flow'){
-   h='<div class="q"><div class="info"><div class="ic">'+q.ic+'</div><h2 class="f">'+this.n(q.t)+'</h2><p>'+q.p+'</p>';
+   h='<div class="q"><div class="info'+(q.img?' ph2':'')+'">'+(q.img?'<img src="'+q.img+'" alt="" width="820" height="612">':'<div class="ic">'+q.ic+'</div>')+'<h2 class="f">'+this.n(q.t)+'</h2><p>'+q.p+'</p>';
    if(q.type==='flow')h+='<div class="flow">'+q.f.map(function(x,j){return'<div><b>'+(j+1)+'</b><strong>'+x[0]+'</strong><span>'+x[1]+'</span></div>';}).join('')+'</div>';
    box.innerHTML=h+'</div><button class="btn w" id="qnext">Compris, je continue →</button></div>';
    $('#qnext').onclick=function(){self.next();};return;}
@@ -68,12 +87,12 @@ var Q={i:0,r:{},nom:"",
   if(q.multi)h+='<button class="btn w" id="qnext" style="margin-top:8px">Continuer →</button>';
   box.innerHTML=h+'</div>';
   $$('.opt',box).forEach(function(b){b.onclick=function(){var o=q.o[+b.dataset.j];
-   if(q.multi){b.classList.toggle('sel');}else{$$('.opt',box).forEach(function(x){x.classList.remove('sel');});b.classList.add('sel');self.r[q.k]=o[3]||o[1];setTimeout(function(){self.next();},240);}};});
+   if(q.multi){var rien=/^(Aucun|Rien encore)/;b.classList.toggle('sel');if(b.classList.contains('sel'))$$('.opt.sel',box).forEach(function(x){if(x!==b&&(rien.test(o[1])||rien.test(q.o[+x.dataset.j][1])))x.classList.remove('sel');});}else{$$('.opt',box).forEach(function(x){x.classList.remove('sel');});b.classList.add('sel');self.r[q.k]=o[3]||o[1];setTimeout(function(){self.next();},240);}};});
   if(q.multi)$('#qnext').onclick=function(){self.r[q.k]=$$('.opt.sel',box).map(function(b){return q.o[+b.dataset.j][1];});self.next();};
  },
  next:function(){this.i++;window.scrollTo(0,0);if(this.i<QS.length)this.show();else this.load();},
  load:function(){$('#qfill').style.width='100%';$('#qnum').textContent='';
-  var steps=["Lecture de tes moments de faim","Analyse de ton petit-déjeuner","Choix de ton point de départ","Adaptation à ton temps du matin","Préparation de ton rituel de 21 jours"];
+  var steps=["Lecture de tes moments de faim","Analyse de ton petit-déjeuner","Choix de ton point de départ","Choix de ton premier bol","Préparation de ton rituel de 21 jours"];
   $('#qbox').innerHTML='<div class="load"><div class="ring"></div><h2 class="f" style="font-size:1.7rem">'+(this.nom?esc(this.nom)+', on':'On')+' prépare ton rituel…</h2><div class="lbar"><i id="lb"></i></div><ul>'+steps.map(function(s){return'<li>'+s+'</li>';}).join('')+'</ul></div>';
   var lis=$$('.load li'),k=0,self=this;
   var t=setInterval(function(){if(k<lis.length){lis[k++].classList.add('ok');$('#lb').style.width=(k/lis.length*100)+'%';}else{clearInterval(t);setTimeout(function(){self.result();},350);}},700);},
@@ -84,11 +103,43 @@ var Q={i:0,r:{},nom:"",
   if(this.r.temps==='5')l.push("Version express : ton bol préparé la veille, prêt en 2 minutes");
   if(this.r.sommeil==='court')l.push("Un point à soigner : le sommeil (semaine 3 du programme)");
   $('#rListe').innerHTML=l.map(function(x){return'<li>'+esc(x)+'</li>';}).join('');
+  premierBol(this.r,nom);
   $$('[data-wk]').forEach(function(w){w.classList.toggle('me',w.dataset.wk===p.wk);});
   $$('[data-nom]').forEach(function(e){e.textContent=nom?nom+', ton':'Ton';});
   $('#quiz').classList.remove('on');$('#accueil').style.display='none';$('#offre').style.display='';$('#offre').classList.add('on','done');
   toCheckoutSticky();window.scrollTo(0,0);reveal();track('quiz_done',{profil:this.r.moment||'matin'});}
 };
+
+/* ---------- Primer bol: receta real del guía según tiempo, gusto y alimentos evitados ---------- */
+var ING={
+ lun:["150 g de fromage blanc nature","30 g de flocons d'avoine","80 g de pomme râpée","1 c. à c. de cannelle","10 g de noix"],
+ mar:["150 g de yaourt grec nature","12 g de graines de chia","80 g de compote sans sucre ajouté","15 g d'amandes effilées","1 pincée de cannelle"],
+ mer:["120 g de skyr ou de fromage blanc","100 ml de lait ou de boisson végétale","35 g de flocons d'avoine","60 g de myrtilles","1 c. à c. de purée d'amande"],
+ jeu:["2 œufs","1 tranche de pain complet aux graines","½ petit avocat","1 tomate","1 c. à c. d'huile d'olive"],
+ ven:["40 g de flocons d'avoine","200 ml de lait ou de boisson végétale","½ banane mûre","1 c. à c. de cacao non sucré","100 g de fromage blanc","10 g de noisettes"],
+ sam:["150 g de yaourt grec nature","1 poire mûre","10 g de graines de lin moulues","20 g de flocons d'avoine","10 g de noix"],
+ dim:["1 banane mûre","2 œufs","40 g de flocons d'avoine","1 c. à c. de cannelle","80 g de fromage blanc","50 g de fruits rouges"]};
+var REP={regles:"Cette fois, il n'y a qu'une règle : une protéine, une fibre, un fruit ou un bon gras.",
+ famille:"Cette fois, pas d'assiette à part : les repas de la semaine 2 sont pour toute la table.",
+ faim:"Cette fois, tu commences par un bol qui cale, au lieu de manger moins.",
+ temps:"Cette fois, la plupart des bols prennent 5 minutes, et certains se préparent la veille."};
+function premierBol(r,nom){
+ var ev=(r.evite||[]).join('|'),lait=/laitiers/.test(ev),oeuf=/œufs/.test(ev),noix=/coque/.test(ev),note='',k;
+ if(lait&&oeuf){k='mer';note="Remplace le skyr par une alternative au soja nature et prends une boisson végétale.";}
+ else if(lait)k='jeu';
+ else{var L=r.gout==='sale'?['jeu']:r.gout==='chaud'?(r.temps==='5'?[]:r.temps==='15'?['dim','ven']:['ven']):[];
+  L=L.concat(r.temps==='5'?['mer','lun']:r.temps==='15'?['sam','lun']:['lun','mar']);
+  k=L.filter(function(x){return!(oeuf&&(x==='jeu'||x==='dim'));})[0];}
+ if(noix&&k!=='jeu'&&k!=='dim')note+=(note?' ':'')+"Remplace les fruits à coque par une cuillère de graines de lin ou de chia.";
+ var R=REC[k],b=$('#rBol');
+ var ph={lun:'photo-bol',mer:'photo-bocaux'}[k];b.classList.toggle('np',!ph);b.innerHTML=(ph?'<img src="assets/img/'+ph+'.webp" alt="" width="700" height="700">':'')+'<div class="rb"><span class="lab2">Ton premier bol · '+R[3]+'</span><h3>'+R[1]+'</h3><ul>'+ING[k].map(function(x){return'<li>'+x+'</li>';}).join('')+'</ul>'+(note?'<p class="nt">'+note+'</p>':'')+(ev&&!/Aucun/.test(ev)?'<p class="nt">Allergie : vérifie toujours les étiquettes.</p>':'')+'<p class="nt">La préparation et les 6 autres matins sont dans ton guide.</p></div>';
+ var d=$('#rDit');var AB={regles:'trop de règles à suivre',famille:'un repas de famille ou des vacances',faim:'la faim',temps:'le manque de temps'};d.innerHTML=AB[r.abandon]?'<b>Ce qui t\'a fait décrocher : '+AB[r.abandon]+'.</b>'+REP[r.abandon]:'';d.style.display=AB[r.abandon]?'':'none';
+ try{localStorage.setItem('rs_test',JSON.stringify({nom:nom,abandon:r.abandon||'',bol:R[1],midi:r.midi||'',moment:r.moment||''}));}catch(e){}
+ pourToi();}
+// une ligne dans le choix du pack, selon les réponses
+function pourToi(){var s=document.querySelector('.tr');if(!s)return;var d;try{d=JSON.parse(localStorage.getItem('rs_test'));}catch(e){}if(!d)return;
+ var p=document.getElementById('pourtoi');if(!p){p=document.createElement('p');p.id='pourtoi';s.parentNode.parentNode.insertBefore(p,s.parentNode);}
+ p.textContent=(d.nom?d.nom+', d':'D')+"'après ton test : "+(d.abandon==='famille'?"« Le Rituel en famille » répond à ce qui t'a fait décrocher.":d.abandon==='temps'||d.midi==='maison'?"« Le Batch du dimanche » te fera gagner du temps en semaine.":"« 15 encas qui calent » t'aidera aux moments où la faim te rattrape.");}
 
 /* ---------- CTA fijo ---------- */
 function sticky(on){$('#sticky').classList.toggle('on',!!on);}

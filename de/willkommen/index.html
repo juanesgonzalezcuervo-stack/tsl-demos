@@ -25,7 +25,7 @@ body{min-height:100vh;display:grid;place-items:center}
 .bofs .bsub{text-align:center;font-size:15px;margin-bottom:16px}
 .bof{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start;padding:14px;margin-bottom:12px;border-radius:14px;border:2px dashed rgba(255,194,26,.45);background:rgba(255,194,26,.06)}
 .bof.got{border-style:solid;border-color:var(--line2);background:var(--s1)}
-.bof .mm{width:72px}
+.bof .mm{width:72px}.bof .mm .mock{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 10px 22px -10px rgba(0,0,0,.7)}
 .bof b.t{display:block;font-size:16px;color:var(--y);line-height:1.3}
 .bof .esc{margin:6px 0 4px;font-size:13.5px;font-style:italic;color:#CDD5DA;border-left:2px solid var(--y);padding-left:8px}
 .bof ul{margin:6px 0 0 18px;font-size:13.5px;color:var(--mut);line-height:1.45}
@@ -48,7 +48,7 @@ body{min-height:100vh;display:grid;place-items:center}
 <ol>
 <li>Tippe auf den Knopf unten.</li>
 <li>Setz dir ein Lesezeichen auf die Seite (du findest den Link auch in deiner Kaufbestätigung per E-Mail).</li>
-<li>Fang mit Plan W01 an, dem Schweißtisch. Oder mit Bonus 6, wenn du gerade erst anfängst.</li>
+<li id="erst">Fang mit Plan W01 an, dem Schweißtisch. Oder mit Bonus 6, wenn du gerade erst anfängst.</li>
 </ol>
 <a class="btn shine" href="../werkstatt-k9t2/"><span>Zu meinen Plänen <span class="ar">→</span></span></a>
 <section class="bofs mini-pack" id="bofSec" aria-labelledby="bofT" hidden><h2 id="bofT">Vervollständige dein Paket</h2><p class="bsub">Diese Extras fehlen dir noch. Einzeln dazubuchen:</p><div id="bofs"></div></section>
@@ -57,6 +57,7 @@ body{min-height:100vh;display:grid;place-items:center}
 <script src="../assets/ofertas.js"></script>
 <script>
 (function(){
+try{var d=JSON.parse(localStorage.getItem("ws_test")||"null");if(d&&d.plan&&d.titel)document.getElementById("erst").textContent="Öffne Plan "+d.plan+", „"+d.titel+"“. Das ist dein erstes Stück.";}catch(e){}
 var C=window.WS_OFERTAS,N={},x=[],k={bumps:[],business:false};
 C.bumps.forEach(function(b){N[b.id]=b.nombre;});
 try{k=Object.assign(k,JSON.parse(localStorage.getItem("ws_kauf")||"{}"));}catch(e){}
@@ -75,7 +76,7 @@ var falta=C.bumps.filter(function(b){return k.bumps.indexOf(b.id)<0;});
 if(falta.length)document.getElementById("bofSec").hidden=false;
 document.getElementById("bofs").innerHTML=falta.map(function(b){
  var own=false;
- return '<article class="bof'+(own?" got":"")+'"><div class="mm"><div class="book mini"><div class="f"><img src="../'+b.img+'" alt="" loading="lazy" width="600" height="840"></div><div class="sp"></div><div class="pg"></div></div></div><div><b class="t">'+b.nombre+'</b><p class="esc">'+b.escena+'</p><ul>'+b.puntos.map(function(p){return "<li>"+p+"</li>";}).join("")+'</ul>'+
+ return '<article class="bof'+(own?" got":"")+'"><div class="mm"><img class="mock" src="../'+b.img+'" alt="" loading="lazy" width="800" height="993"></div><div><b class="t">'+b.nombre+'</b><p class="esc">'+b.escena+'</p><ul>'+b.puntos.map(function(p){return "<li>"+p+"</li>";}).join("")+'</ul>'+
   (own?'<span class="ok">\u2713 Schon deins</span>':'<div class="bpr"><s>'+eur(b.wert)+'</s><strong>'+eur(b.precio)+'</strong></div><a class="btn shine" href="'+b.url+'"><span>Für '+eur(b.precio)+' hinzufügen <span class="ar">\u2192</span></span></a>')+'</div></article>';
 }).join("");
 })();

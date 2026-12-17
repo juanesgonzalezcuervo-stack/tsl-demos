@@ -20,10 +20,9 @@
       <p class="l">Tu connais la scène : tu tiens trois semaines, puis arrive un repas de famille, des vacances ou une semaine difficile… et tout s'effondre, avec la petite voix qui dit « tu vois, tu n'y arrives jamais ». Le niveau 2 est fait pour ce moment-là : cinq semaines de plus, jusqu'à ce que le rituel tienne tout seul.</p>
     </section>
 
-    <div class="up-stage" data-tilt>
+    <div class="up-stage mks">
       <div class="halo"></div>
-      <div class="tab"><img src="../assets/img/espace.webp" alt="" width="390" height="780"><i class="gloss"></i></div>
-      <div class="book"><img src="../assets/img/up-8semaines.webp" alt="Couverture du programme Le Rituel 8 semaines" width="560" height="793"><i class="gloss"></i></div>
+      <div class="mk up-mk"><img src="../assets/img/mk-up.webp" alt="Le programme Le Rituel 8 semaines, édition collection" width="760" height="760"></div>
       <span class="ribbon">Niveau 2</span>
     </div>
 
@@ -52,6 +51,11 @@
   </div>
 </main>
 <script src="../assets/offers.js"></script>
+<script>
+try{var d=JSON.parse(localStorage.getItem('rs_test')||'null');
+ if(d&&d.nom){var h=document.querySelector('.up-hero h1');h.textContent=d.nom+', et si cette fois, ';var m=document.createElement('em');m.textContent='ça durait ?';h.appendChild(m);}
+}catch(e){}
+</script>
 <script>
 (function(){var st=document.querySelector('[data-tilt]');if(!st)return;var b=st.querySelector('.book'),gs=st.querySelectorAll('.gloss');
 st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.setProperty('--ry',x*16+'deg');b.style.setProperty('--rx',-y*10+'deg');gs.forEach(function(g){g.style.setProperty('--gx',x*60+'deg')});});

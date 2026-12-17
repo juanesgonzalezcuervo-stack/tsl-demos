@@ -13,18 +13,18 @@ var CONFIG = {
     { t: 0, prix: 17, nom: "L'essentiel", sous: "Le rituel de 21 jours" },
     { t: 1, prix: 22, nom: "Rituel + Batch", sous: "Le rituel + 1 option" },
     { t: 2, prix: 27, nom: "Rituel + 2 options", sous: "Le rituel + 2 options", badge: "Meilleur rapport" },
-    { t: 3, prix: 32, nom: "Le pack complet", sous: "Le rituel + les 3 options", badge: "Le plus choisi" }
+    { t: 3, prix: 32, nom: "Le pack complet", sous: "Le rituel + les 3 options", badge: "Le plus complet" }
   ],
   bumps: [
-    { id: "batch", prix: 6, valeur: 19, img: "assets/img/ob1-batch.webp",
+    { id: "batch", prix: 6, valeur: 19, img: "assets/img/ob1-batch.webp", mk: "assets/img/mk-b1.webp",
       titre: "Le Batch du dimanche", dl: "Mardi, 19 h 30, rien de prêt ? Ton bol t'attend déjà au frigo.",
       ligne: "Mardi, 19 h 30, épuisée. Fini le « rien de prêt, tant pis, je grignote » : ton bol t'attend déjà au frigo.",
       puces: ["Une heure le dimanche, et toute ta semaine est prête", "4 menus avec liste de courses et ordre de préparation minute par minute", "Ce sentiment rare : avoir une longueur d'avance sur ta semaine"] },
-    { id: "encas", prix: 5, valeur: 15, img: "assets/img/ob2-encas.webp",
+    { id: "encas", prix: 5, valeur: 15, img: "assets/img/ob2-encas.webp", mk: "assets/img/mk-b2.webp",
       titre: "15 encas qui calent", dl: "16 h, le distributeur ne t'appelle plus : ton encas est dans ton sac.",
       ligne: "16 h, la réunion s'éternise et le distributeur est à dix mètres. Cette fois, tu as ce qu'il faut dans ton sac.",
       puces: ["15 encas protéine + fibre qui tiennent jusqu'au dîner", "Quoi prendre à la boulangerie ou à la gare, sans culpabiliser", "Arriver au dîner calme, pas affamée"] },
-    { id: "famille", prix: 6, valeur: 19, img: "assets/img/ob3-famille.webp",
+    { id: "famille", prix: 6, valeur: 19, img: "assets/img/ob3-famille.webp", mk: "assets/img/mk-b3.webp",
       titre: "Le Rituel en famille", dl: "Fini le dîner à deux vitesses : toute la table mange la même chose.",
       ligne: "Fini le dîner à deux vitesses : ton assiette « spéciale » pendant que les autres mangent autre chose.",
       puces: ["20 dîners que toute la table mange, prêts en 30 minutes", "Les enfants en redemandent, et personne ne sait que c'est « sain »", "Retrouver ta place à table, pas celle de la personne « au régime »"] }
@@ -32,14 +32,14 @@ var CONFIG = {
   upsell: { prix: 24, valeur: 67, non: "../bienvenue/" },
   // Área de miembros: qué se descarga (PDF reales del repo)
   produits: [
-    { id: "guide", base: true, titre: "Le Rituel Satiété · 21 jours", img: "assets/img/guide-cover.webp", pdf: "espace-s4t9/pdf/le-rituel-satiete-guide.pdf", lire: "espace-s4t9/", desc: "Ton guide principal : comprendre ta faim, les 7 mélanges du matin, les 21 jours guidés et les 3 listes de courses.", tag: "Commence ici" },
+    { id: "guide", base: true, titre: "Le Rituel Satiété · 21 jours", img: "assets/img/guide-cover.webp", mk: "assets/img/mk-main.webp", pdf: "espace-s4t9/pdf/le-rituel-satiete-guide.pdf", lire: "espace-s4t9/", desc: "Ton guide principal : comprendre ta faim, les 7 mélanges du matin, les 21 jours guidés et les 3 listes de courses.", tag: "Commence ici" },
     { id: "b1", base: true, titre: "20 boissons et smoothies rassasiants", img: "assets/img/b1-cover.webp", pdf: "espace-s4t9/pdf/bonus-1-boissons-et-smoothies.pdf", desc: "Pour les matins pressés et le creux de 16 h.", tag: "Cadeau 1" },
     { id: "b2", base: true, titre: "25 desserts gourmands et légers", img: "assets/img/b2-cover.webp", pdf: "espace-s4t9/pdf/bonus-2-desserts-gourmands.pdf", desc: "Parce qu'on ne tient pas un rituel en se privant.", tag: "Cadeau 2" },
     { id: "b3", base: true, titre: "Le carnet de suivi de 21 jours", img: "assets/img/b3-cover.webp", pdf: "espace-s4t9/pdf/bonus-3-carnet-de-suivi.pdf", desc: "Ta faim, ton énergie, ton sommeil, jour après jour.", tag: "Cadeau 3" },
-    { id: "batch", titre: "Le Batch du dimanche", img: "assets/img/ob1-batch.webp", pdf: "descargas/le-batch-du-dimanche.pdf", desc: "4 menus, 20 repas en bocal, le minutage minute par minute. Fini le mardi soir sans rien de prêt.", tag: "Option 1" },
-    { id: "encas", titre: "15 encas qui calent", img: "assets/img/ob2-encas.webp", pdf: "descargas/15-encas-qui-calent.pdf", desc: "16 h n'est plus un piège : 15 encas à emporter et ta fiche-mémo pour le sac.", tag: "Option 2" },
-    { id: "famille", titre: "Le Rituel en famille", img: "assets/img/ob3-famille.webp", pdf: "descargas/le-rituel-en-famille.pdf", desc: "20 dîners que toute la table mange, le planning de 4 semaines et les listes de courses.", tag: "Option 3" },
-    { id: "up", titre: "Le Rituel 8 semaines", img: "assets/img/up-8semaines.webp", pdf: "descargas/le-rituel-8-semaines.pdf", desc: "Les semaines 4 à 8, 40 nouveaux matins, le rituel dans la vraie vie et ton carnet de suivi.", tag: "Niveau 2" }
+    { id: "batch", titre: "Le Batch du dimanche", img: "assets/img/ob1-batch.webp", mk: "assets/img/mk-b1.webp", pdf: "descargas/le-batch-du-dimanche.pdf", desc: "4 menus, 20 repas en bocal, le minutage minute par minute. Fini le mardi soir sans rien de prêt.", tag: "Option 1" },
+    { id: "encas", titre: "15 encas qui calent", img: "assets/img/ob2-encas.webp", mk: "assets/img/mk-b2.webp", pdf: "descargas/15-encas-qui-calent.pdf", desc: "16 h n'est plus un piège : 15 encas à emporter et ta fiche-mémo pour le sac.", tag: "Option 2" },
+    { id: "famille", titre: "Le Rituel en famille", img: "assets/img/ob3-famille.webp", mk: "assets/img/mk-b3.webp", pdf: "descargas/le-rituel-en-famille.pdf", desc: "20 dîners que toute la table mange, le planning de 4 semaines et les listes de courses.", tag: "Option 3" },
+    { id: "up", titre: "Le Rituel 8 semaines", img: "assets/img/up-8semaines.webp", mk: "assets/img/mk-up.webp", pdf: "descargas/le-rituel-8-semaines.pdf", desc: "Les semaines 4 à 8, 40 nouveaux matins, le rituel dans la vraie vie et ton carnet de suivi.", tag: "Niveau 2" }
   ]
 };
 
@@ -49,6 +49,10 @@ var CONFIG = {
   var fmt = function (n) { return (Math.round(n * 100) / 100).toString().replace(".", ",") + " " + CONFIG.devise; };
   var track = function (n, d) { try { if (window.fbq) fbq("trackCustom", n, d || {}); } catch (e) {} };
   var book = function (src) { return '<div class="book mini"><img src="' + BASE + src + '" alt="" width="560" height="793" loading="lazy"><i class="gloss"></i></div>'; };
+  /* Mockup fotorrealista (si la pieza lo tiene); si no, el libro 3D con la portada plana */
+  var mk = function (src, cls) { return '<div class="mk' + (cls ? " " + cls : "") + '"><img src="' + BASE + src + '" alt="" loading="lazy"></div>'; };
+  var vis = function (p) { return p.mk ? mk(p.mk) : book(p.img); };
+  window.RS_mk = mk; window.RS_vis = vis;
   window.RS_OFFRES = CONFIG;
   function achat() { try { return JSON.parse(localStorage.getItem("rs_achat") || "null"); } catch (e) { return null; } }
   function save(o) { var a = achat() || {}; for (var k in o) a[k] = o[k]; try { localStorage.setItem("rs_achat", JSON.stringify(a)); } catch (e) {} return a; }
@@ -97,12 +101,12 @@ var CONFIG = {
     window.RS_owned = owned; window.RS_save = save; window.RS_achat = a; window.RS_BASE = BASE; window.RS_bumpUrl = bumpUrl; window.RS_upsellUrl = W.upsell || "#";
     if (pg === "bienvenue") {
       var box = $("#commande");
-      if (box) box.innerHTML = CONFIG.produits.filter(owned).map(function (p) { return '<li>' + book(p.img) + '<div><small>' + p.tag + '</small><b>' + p.titre + '</b></div><span>✓</span></li>'; }).join("");
+      if (box) box.innerHTML = CONFIG.produits.filter(owned).map(function (p) { return '<li>' + vis(p) + '<div><small>' + p.tag + '</small><b>' + p.titre + '</b></div><span>✓</span></li>'; }).join("");
       var ob = $("#bumpsList");
       if (ob) {
         ob.innerHTML = CONFIG.bumps.filter(function (b) { return (a.bumps || []).indexOf(b.id) < 0; }).map(function (b) {
           var has = false;
-          return '<div class="bump wb' + (has ? " own" : "") + '">' + book(b.img) +
+          return '<div class="bump wb' + (has ? " own" : "") + '">' + vis(b) +
             '<div class="bt"><span class="yes"><b>' + b.titre + '</b></span><small>' + b.ligne + '</small><ul>' + b.puces.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul>' +
             (has ? '<span class="have">✓ Déjà à toi</span>' : '<span class="bv">' + fmtBadge(b) + '</span><a class="btn" data-bump="' + b.id + '" href="' + esc(bumpUrl(b.id)) + '">Ajouter pour ' + fmt(b.prix) + ' →</a>') +
             '</div></div>';
@@ -124,7 +128,11 @@ var CONFIG = {
   var tierUrl = function (t) { var id = (W.tiers || {})["t" + t]; return t === 0 ? (W.principal || planUrl(id)) : planUrl(id); };
   var valeur = function (t) { return CONFIG.principal + CONFIG.bumps.slice(0, t).reduce(function (s, b) { return s + b.prix; }, 0); };
   var tiersVis = CONFIG.tiers.filter(function (x) { return tierOk(x.t); });
-  var stack = function (t) { var imgs = ["assets/img/guide-cover.webp"].concat(CONFIG.bumps.slice(0, t).map(function (b) { return b.img; })); return '<div class="tr-stk n' + imgs.length + '">' + imgs.map(book).join("") + '</div>'; };
+  /* Selector: el completo muestra el pack; los demás, el principal + miniaturas de cada bump */
+  var stack = function (t) {
+    if (t === 3) return '<div class="tr-stk tr-mk">' + mk("assets/img/mk-pack.webp", "pk") + '</div>';
+    return '<div class="tr-stk tr-mk">' + mk("assets/img/mk-main.webp", "pk") + CONFIG.bumps.slice(0, t).map(function (b, i) { return mk(b.mk, "th th" + i); }).join("") + '</div>';
+  };
   var tierCard = function (x) {
     var v = valeur(x.t), lis = ['<li class="base">Le guide 21 jours + tes 3 cadeaux</li>'].concat(CONFIG.bumps.slice(0, x.t).map(function (b) { return '<li><b>' + b.titre + '</b><small>' + b.dl + '</small></li>'; }));
     return '<label class="tr' + (x.t === 3 ? " rec" : "") + '" data-t="' + x.t + '"><input type="radio" name="tr" value="' + x.t + '"' + (x.t === tiersVis[tiersVis.length - 1].t ? " checked" : "") + '>' +
@@ -148,7 +156,7 @@ var CONFIG = {
     '<button class="x" type="button" aria-label="Fermer">×</button>' +
     '<span class="ck-step">Avant de partir…</span><h3 id="dsT">Demain à 10 h 30, <em>la même faim ?</em></h3>' +
     '<p class="l">Si tu fermes cette page, demain ressemblera à aujourd\'hui : l\'horloge du matin, le placard du soir, et cette petite voix qui dit que tu n\'as pas de volonté. Ce n\'est pas toi, c\'est ton bol. Pour que tu essaies sans hésiter, voici le rituel complet, cadeaux compris, à prix réduit pour cette visite :</p>' +
-    '<div class="ds-stage">' + book("assets/img/b1-cover.webp") + book("assets/img/guide-cover.webp") + book("assets/img/b2-cover.webp") + '<span class="ribbon">−' + Math.round((1 - CONFIG.downsell / CONFIG.principal) * 100) + ' %</span></div>' +
+    '<div class="ds-stage">' + mk("assets/img/mk-main.webp", "dsm") + '<span class="ribbon">−' + Math.round((1 - CONFIG.downsell / CONFIG.principal) * 100) + ' %</span></div>' +
     '<div class="ds-pr"><s>' + fmt(CONFIG.principal) + '</s><b>' + fmt(CONFIG.downsell) + '</b></div>' +
     '<div class="ds-t">Remise valable encore <b id="dsClock">10:00</b></div>' +
     '<a class="btn w" id="dsYes" href="' + esc(W.downsell || "#") + '">Oui, je commence demain matin →</a>' +

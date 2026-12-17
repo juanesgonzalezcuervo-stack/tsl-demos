@@ -16,7 +16,7 @@
   <div class="wrap">
     <span class="pill">✅ Paiement confirmé</span>
     <h1>Tu viens de faire le premier pas. <em>Le plus dur.</em></h1>
-    <p class="sub">Tu as passé des années à te dire que c'était une question de volonté. Ce soir, tu as choisi autre chose : un rituel simple, un matin après l'autre. Demain, à 10 h 30, tu vas remarquer la différence.</p>
+    <p class="sub">Tu as passé des années à te dire que c'était une question de volonté. Ce soir, tu as choisi autre chose : un rituel simple, un matin après l'autre. Demain, vers 10 h 30, observe ta faim.</p>
     <a class="btn" href="../area/">Ouvrir mon espace →</a>
     <div class="ticks"><span>Accès immédiat</span><span>PDF téléchargeables</span><span>Accès à vie</span></div>
   </div>
@@ -40,12 +40,17 @@
     <h2>Par où <em>commencer</em> ?</h2>
     <div class="steps">
       <div class="step"><b>1</b><div><h3>Ce soir, 10 minutes</h3><p>Lis la partie 1 du guide et fais ta liste de courses de la semaine 1. C'est tout pour aujourd'hui.</p></div></div>
-      <div class="step"><b>2</b><div><h3>Demain matin</h3><p>Prépare ton premier mélange du matin. Puis, vers 11 h, observe : tu penses au déjeuner, ou pas encore ?</p></div></div>
+      <div class="step"><b>2</b><div><h3>Demain matin</h3><p id="bol1">Prépare ton premier mélange du matin. Puis, vers 11 h, observe : tu penses au déjeuner, ou pas encore ?</p></div></div>
       <div class="step"><b>3</b><div><h3>Chaque jour</h3><p>Une action, une case. Pas de lundi où tout recommence : juste la case du jour. Au jour 21, ton certificat t'attend.</p></div></div>
     </div>
     <p class="warn" style="margin-top:18px"><span data-contact-line>Une question sur ton accès ? Écris-nous : <span data-contact></span>. </span>Ton reçu t'a aussi été envoyé par e-mail.</p>
   </div>
 </section>
 <script src="../assets/offers.js"></script>
+<script>
+try{var d=JSON.parse(localStorage.getItem('rs_test')||'null');
+ if(d&&d.bol){var p=document.getElementById('bol1');p.textContent=p.textContent.replace('ton premier mélange du matin','ton premier mélange : '+d.bol.replace(/^L[’']/,"l'").replace(/^Le /,'le ').replace(/^Les /,'les '));}
+}catch(e){}
+</script>
 </body>
 </html>

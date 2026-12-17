@@ -22,6 +22,7 @@ main{max-width:980px;margin:0 auto;padding:22px 20px 70px}
 .ug{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-top:34px}
 .ust{position:relative;height:440px;display:grid;place-items:center;perspective:1200px}
 .ust .halo{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,26,.38),rgba(255,160,40,.1) 45%,transparent 68%);filter:blur(8px)}
+.ust .umock{position:relative;width:min(340px,86%);height:auto;border-radius:18px;box-shadow:0 34px 60px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);animation:float 6s ease-in-out infinite}
 .ust .book{--w:250px;--t:36px;--ry:28deg;--rx:5deg;filter:drop-shadow(0 34px 34px rgba(0,0,0,.65)) brightness(1.1);animation:float 6s ease-in-out infinite}
 .ust .ribbon{left:8%;top:30px;font-size:13px}
 .uv{border:1px solid var(--line2);border-radius:var(--r3);background:var(--s1);padding:24px}
@@ -36,7 +37,8 @@ main{max-width:980px;margin:0 auto;padding:22px 20px 70px}
 .uv .btn{width:100%;margin-top:6px}
 .nope{display:block;text-align:center;margin-top:14px;color:var(--dim);font-size:13.5px}
 .hint{text-align:center;font-size:12.5px;color:var(--dim);margin-top:10px}
-@media(max-width:860px){.ug{grid-template-columns:1fr;gap:10px}.ust{height:330px}.ust .book{--w:180px;--t:28px}.ust .halo{width:300px;height:300px}}
+@media(max-width:860px){.ug{grid-template-columns:1fr;gap:10px}.ust{height:330px}.ust .umock{position:relative;width:min(340px,86%);height:auto;border-radius:18px;box-shadow:0 34px 60px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);animation:float 6s ease-in-out infinite}
+.ust .book{--w:180px;--t:28px}.ust .umock{width:min(270px,78%)}.ust .halo{width:300px;height:300px}}
 </style>
 </head>
 <body class="bp">
@@ -48,7 +50,7 @@ main{max-width:980px;margin:0 auto;padding:22px 20px 70px}
 <p class="sub">Zu Hause fragt keiner mehr, was das Schweißgerät gekostet hat. Aber du weißt, dass es manchmal jemand denkt. Stell dir den Moment vor, wenn die erste Feuerschale abgeholt wird, das Geld auf dem Tisch liegt und es heißt: „Mach doch noch eine.“ Hier sind 25 Stücke, die du gut verkaufen kannst, mit Preisrechnung, Fotos und Anzeigentext.</p>
 </div>
 <div class="ug">
-<div class="ust"><span class="halo"></span><span class="ribbon">Nur jetzt</span><div class="book"><div class="f"><img src="../assets/img/cover-up.webp" alt="Werkstatt-Business: 25 Verkaufsschlager-Pläne" width="600" height="840"></div><div class="sp"></div><div class="pg"></div><div class="bk"></div></div></div>
+<div class="ust"><span class="halo"></span><span class="ribbon">Nur jetzt</span><img class="umock" src="../assets/img/mock-up.webp" alt="Werkstatt-Business: 25 Verkaufsschlager-Pläne" width="800" height="993"></div>
 <div class="uv">
 <ul>
 <li><span><b>25 neue Baupläne</b> für Verkaufsschlager: Feuerschalen-Designs, Kaminholzregale, Pflanzkübel, Garderoben, Industrie-Regale, Rankgitter</span></li>
@@ -81,6 +83,10 @@ main{max-width:980px;margin:0 auto;padding:22px 20px 70px}
     ["ob1","ob2","ob3"].slice(0,t).forEach(function(id){if(k.bumps.indexOf(id)<0)k.bumps.push(id);});
   }
   try{localStorage.setItem("ws_kauf",JSON.stringify(k));}catch(e){}
+  try{
+    var d=JSON.parse(localStorage.getItem("ws_test")||"null");
+    if(d&&d.titel&&d.wen!=="verkauf")document.querySelector(".uh h1").innerHTML="Das erste Stück ist für dich. <span>Das zweite kannst du verkaufen.</span>";
+  }catch(e){}
   document.getElementById("upYes").href=window.WHOP.upsell;
 })();
 </script>

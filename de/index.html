@@ -9,9 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tsl.css">
+<link rel="stylesheet" href="assets/quiz.css">
+<meta name="robots" content="noindex">
 <script src="assets/salida.js"></script>
 </head>
-<body>
+<body class="vor">
 
 <div class="top" aria-hidden="true"><div class="tk">
 <span>Sofort-Download</span><span>Einmalzahlung, kein Abo</span><span>Alle Maße in Millimetern</span><span>Profile nach DIN EN</span><span>Schnittplan für 6-m-Stangen</span><span>Handy, Tablet und PC</span>
@@ -25,8 +27,8 @@
 <h1>Samstag anfangen. <span class="l2">Sonntag steht's.</span></h1>
 <p class="lead">Für alle, die wissen, dass sie es können, und trotzdem seit Monaten nichts Richtiges fertig gemacht haben. 40 komplette Baupläne für dein Schweißgerät. <b>Jedes Maß in Millimetern</b>, die Zuschnittliste, der Schnittplan für 6-m-Stangen und die Schweißfolge, damit nichts verzieht.</p>
 <div class="cta-row">
-<a class="btn" data-checkout href="#preis"><span>Alle 40 Pläne holen <span class="ar">→</span></span><small>Einmalzahlung · sofort am Handy</small></a>
-<a class="ghost" href="#plaene">Einen echten Plan ansehen ↓</a>
+<button class="btn" type="button" data-quiz><span>Meinen Plan finden <span class="ar">→</span></span><small>Kostenlos · etwa 2 Minuten</small></button>
+<a class="ghost" href="#plaene" data-direkt>Direkt zu den Plänen</a>
 </div>
 <div class="ticks"><span>40 Pläne, alle komplett</span><span>7 Boni</span><span>Kein Abo</span></div>
 </div>
@@ -62,6 +64,8 @@
 </div></div>
 </header>
 
+<section id="ergebnis" class="bp"></section>
+
 <!-- ESCALERA DE DOLORES: cada peldaño, un dolor y lo que lo resuelve -->
 <section><div class="w">
 <span class="lab rv">Kennst du das?</span>
@@ -82,6 +86,9 @@
 </div>
 </div></section>
 
+<section class="startq" style="padding-top:0" id="startq"><div class="w"><h2 class="sh">Welches Stück wird dein erstes?</h2><p class="sub" style="margin:0 auto 26px">Beantworte ein paar Fragen. Du bekommst drei passende Pläne mit Bauzeit, Stahlkosten und Einkauf.</p><button class="btn" type="button" data-quiz><span>Meinen Plan finden <span class="ar">→</span></span><small>Kostenlos · etwa 2 Minuten</small></button></div></section>
+
+<div class="nach">
 <!-- DIFERENCIACIÓN frente a los paquetes de "4.000 planos" -->
 <section style="padding-top:0"><div class="w">
 <span class="lab rv">Warum 40 und nicht 4.000?</span>
@@ -134,8 +141,8 @@
 </div>
 </div></section>
 
-<!-- QUIZ: qué plano primero (datos reales del catálogo) -->
-<section style="padding-top:0"><div class="w">
+<!-- QUIZ corto: solo en la versión directa -->
+<section id="minitest" style="padding-top:0"><div class="w">
 <span class="lab rv">30 Sekunden</span>
 <h2 class="sh rv">Welcher Plan passt zu deinem Samstag?</h2>
 <p class="sub rv">Drei Fragen. Danach siehst du die Pläne aus dem Paket, mit denen du anfangen solltest.</p>
@@ -203,13 +210,7 @@
 <div class="ctr"><span class="lab rv">Alles auf einen Blick</span><h2 class="sh rv">Einmal zahlen. Dann gehört es dir.</h2></div>
 <div class="offer rv"><div class="in">
 <div class="ttl"><h3>Komplettpaket</h3><span class="pill">Sofortiger Zugang</span></div>
-<div class="bundle" aria-label="Alles, was im Paket ist: 40 Baupläne, Mitgliederbereich und 7 Boni">
-<span class="glow"></span><span class="surface"></span>
-<div class="bb b0"><div class="book sm"><div class="f"><img src="assets/img/cover-b2.webp" alt="" loading="lazy" width="600" height="840"></div><div class="sp"></div><div class="pg"></div></div></div><div class="bb b1"><div class="book sm"><div class="f"><img src="assets/img/cover-b3.webp" alt="" loading="lazy" width="600" height="840"></div><div class="sp"></div><div class="pg"></div></div></div><div class="bb b2"><div class="book sm"><div class="f"><img src="assets/img/cover-b4.webp" alt="" loading="lazy" width="600" height="840"></div><div class="sp"></div><div class="pg"></div></div></div><div class="bb b3"><div class="book sm"><div class="f"><img src="assets/img/cover-b5.webp" alt="" loading="lazy" width="600" height="840"></div><div class="sp"></div><div class="pg"></div></div></div><div class="bb b4"><div class="book sm"><div class="f"><img src="assets/img/cover-b6.webp" alt="" loading="lazy" width="600" height="840"></div><div class="sp"></div><div class="pg"></div></div></div><div class="bb b5"><div class="book sm"><div class="f"><img src="assets/img/cover-b7.webp" alt="" loading="lazy" width="600" height="840"></div><div class="sp"></div><div class="pg"></div></div></div>
-<div class="tab3d"><div class="scr"><img src="assets/img/plan-W01-1.jpg" alt="" loading="lazy" width="420" height="594"></div></div>
-<div class="bmain"><div class="book lg"><div class="f"><img src="assets/img/cover-main.webp" alt="" loading="lazy" width="600" height="840"></div><div class="sp"></div><div class="pg"></div></div></div>
-<div class="ph3d"><div class="scr"><img src="assets/img/screen-rechner.webp" alt="" loading="lazy" width="390" height="844"></div></div>
-</div>
+<figure class="bundlem" aria-label="Alles, was im Paket ist: 40 Baupläne, Mitgliederbereich und 7 Boni"><span class="glow"></span><img src="assets/img/mock-main.webp" alt="Der Wochenend-Schweißer: Buch, Tablet und Handy auf der Werkbank" loading="lazy" width="800" height="993"></figure>
 <ul class="stack"><li class="main rv"><span class="it">40 komplette Baupläne in 5 Bereichen<em>82 S. PDF</em></span><span class="vv">49 €</span></li><li class="rv"><span class="it">Maße, Zuschnittliste, Schnittplan, Einkaufsliste, Schweißfolge<em>je Plan</em></span><span class="vv">inklusive</span></li><li class="rv"><span class="it">Bonus 1: Zuschnitt-Rechner<em>Online</em></span><span class="vv">19 €</span></li><li class="rv"><span class="it">Bonus 2: Preise richtig kalkulieren<em>PDF · 4 S.</em></span><span class="vv">17 €</span></li><li class="rv"><span class="it">Bonus 3: Die Null-Fehler-Checkliste<em>PDF · 4 S.</em></span><span class="vv">12 €</span></li><li class="rv"><span class="it">Bonus 4: Oberfläche wie vom Profi<em>PDF · 4 S.</em></span><span class="vv">12 €</span></li><li class="rv"><span class="it">Bonus 5: Die 500-€-Werkstatt<em>PDF · 5 S.</em></span><span class="vv">12 €</span></li><li class="rv"><span class="it">Bonus 6: Schweißen lernen: Grundkurs<em>PDF · 4 S.</em></span><span class="vv">19 €</span></li><li class="rv"><span class="it">Bonus 7: Verkaufen, was du baust<em>PDF · 4 S.</em></span><span class="vv">17 €</span></li><li class="rv"><span class="it">Mitgliederbereich mit Fortschritt und Zertifikat<em>inklusive</em></span><span class="vv">inklusive</span></li></ul>
 <div class="total"><span>Gesamtwert</span><s class="num"><b class="count" data-to="157">157</b> €</s></div>
 <div class="amount"><span class="pre">Dein Preis heute</span><b class="num" data-precio>19 €</b><span>einmalig<br>kein Abo</span></div>
@@ -247,6 +248,7 @@
 <p class="sub rv" style="margin:0 auto 30px">Die Frage ist nur, ob es nächsten Sommer immer noch in der Ecke steht. Oder ob dann draußen eine Bank steht, die du gebaut hast. Zwischen beidem fehlt nur ein Blatt mit den richtigen Zahlen.</p>
 <a class="btn rv" data-checkout href="#preis"><span>Alle 40 Pläne holen <span class="ar">→</span></span><small>Einmalzahlung · sofortiger Zugang</small></a>
 </div></section>
+</div>
 
 <footer><div class="w">
 <p style="margin-bottom:12px"><a href="rechtliches/#impressum">Impressum</a><a href="rechtliches/#datenschutz">Datenschutz</a><a href="rechtliches/#agb">AGB &amp; Widerruf</a></p>
@@ -262,5 +264,7 @@
 <script src="assets/testimonios.js"></script>
 <script src="assets/tsl.js" defer></script>
 <script src="assets/ofertas.js" defer></script>
+<script src="assets/plan/daten.js" defer></script>
+<script src="assets/quiz.js" defer></script>
 </body>
 </html>

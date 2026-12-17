@@ -1,0 +1,106 @@
+/* Quiz de entrada + resultado personalizado. Usa los tokens de tsl.css. */
+body.vor #ergebnis,body.vor .nach{display:none!important}
+body.fertig .hero,body.fertig #minitest,body:not(.vor) #startq{display:none}
+body:not(.fertig) #ergebnis{display:none}
+body.quizan{overflow:hidden}
+.startq{text-align:center}
+button.btn{font-family:var(--body)}
+.nw{white-space:nowrap}
+#qz{position:fixed;inset:0;z-index:80;display:none;overflow-y:auto;background-color:var(--bg);overscroll-behavior:contain}
+#qz.on{display:block}
+#qz:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 42% at 80% 0,rgba(255,150,40,.15),transparent 70%),radial-gradient(50% 50% at 0 100%,rgba(61,127,168,.2),transparent 70%)}
+.qz-in{position:relative;max-width:760px;min-height:100dvh;margin:0 auto;padding:18px 20px 40px;display:flex;flex-direction:column}
+.qz-h{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:10px}
+.qz-h button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);color:var(--txt);font-size:20px;cursor:pointer}
+.qz-h b{text-align:center;font-size:13px;letter-spacing:.04em;color:var(--mut)}
+/* la barra de progreso es una costura que se va soldando */
+.naht{position:relative;height:8px;margin:16px 0 30px;border-radius:8px;background:var(--s3)}
+.naht i{position:absolute;inset:0 auto 0 0;width:0;border-radius:8px;background:repeating-linear-gradient(100deg,#FFC21A 0 7px,#D99A00 7px 9px);transition:width .5s var(--ease)}
+.naht i:after{content:"";position:absolute;right:-5px;top:-1px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #fff0bf,0 0 24px 9px rgba(255,170,50,.7)}
+#qzs{animation:fade .35s var(--ease)}
+#qzs h2{font-size:clamp(38px,7.4vw,60px);margin-bottom:12px;outline:0}
+#qzs .h{color:var(--mut);margin-bottom:22px;max-width:56ch}
+.qo{display:grid;gap:10px}
+.qo button{display:grid;grid-template-columns:1fr 24px;gap:14px;align-items:center;min-height:66px;padding:14px 18px;border-radius:14px;border:1px solid var(--line2);background:var(--s1);color:var(--txt);font:700 17px/1.3 var(--body);text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s var(--ease)}
+.qo button small{display:block;margin-top:2px;font-weight:500;font-size:14px;color:var(--mut)}
+.qo button:after{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--line2)}
+.qo button:hover{border-color:var(--y)}
+.qo button:active{transform:scale(.985)}
+.qo button:focus-visible,.qz-h button:focus-visible,.eck:focus-visible,.wahl button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.qo button.sel{border-color:var(--y);background:rgba(255,194,26,.1)}
+.qo button.sel:after{border:7px solid var(--y)}
+.qo.bild{grid-template-columns:1fr 1fr;gap:12px}
+.qo.bild button{grid-template-columns:1fr;padding:0 0 14px;gap:0;overflow:hidden}
+.qo.bild button:after{display:none}
+.qo.bild img{width:100%;aspect-ratio:16/11;object-fit:contain;padding:12px;background:linear-gradient(180deg,#E9EEF1,#C9D3DA);margin-bottom:12px}
+.qo.bild span{padding:0 16px}
+.qo.bild button:last-child{grid-column:1/-1;grid-template-columns:42% 1fr;padding:0}
+.qo.bild button:last-child img{margin:0}
+.kar{border:1px solid var(--line2);border-radius:var(--r3);overflow:hidden;background:var(--s1);margin-bottom:20px}
+.kar img{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover}
+.kar p{padding:20px 22px;font-size:17px;color:#D5DCE1}
+.kar p b{color:var(--y)}
+.probe{border:1px solid var(--line2);border-radius:var(--r3);background:var(--bg2);padding:18px;margin-bottom:16px}
+.probe svg{width:100%;max-width:520px;margin:0 auto}
+.eck{cursor:pointer}
+.eck.ok{cursor:default}
+.eck circle{transition:fill .2s}
+.eck:hover circle{fill:#3A4A56}
+.eck.ok circle{fill:#FFC21A}.eck.ok text{fill:#14110A}
+.eck.nein circle{fill:#B93C35}
+.antw{display:none;background:rgba(255,194,26,.08);border:1px solid rgba(255,194,26,.35);padding:16px 18px;border-radius:14px;margin:16px 0}
+.antw.on{display:block;animation:fade .35s var(--ease)}
+.antw b{display:block;font-size:18px;margin-bottom:4px}
+.antw p{color:#D5DCE1}
+.stab{display:flex;height:46px;gap:2px;border-radius:6px;overflow:hidden;background:repeating-linear-gradient(45deg,#2A353D 0 6px,#1B242B 6px 12px)}
+.stab i{display:grid;place-items:center;flex:none;font:800 13px var(--body);background:var(--y);color:#14110A;white-space:nowrap;overflow:hidden;transition:width .6s var(--ease)}
+.stab.zu i{width:0!important}
+.lad{margin:12vh 0;text-align:center}
+.lad ol{list-style:none;max-width:380px;margin:28px auto 0;text-align:left}
+.lad li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--dim);font-weight:700;transition:color .3s}
+.lad li:before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;border:2px solid var(--line2)}
+.lad li.ok{color:var(--txt)}.lad li.ok:before{border:0;background:var(--y);box-shadow:0 0 0 4px rgba(255,194,26,.16)}
+#qz .btn{width:100%;margin-top:6px}
+
+/* RESULTADO */
+#ergebnis{padding:44px 0 90px;overflow:hidden}
+#ergebnis .g{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start;margin-top:30px}
+#ergebnis h1{font-size:clamp(44px,7vw,92px);margin:14px 0;outline:0;overflow-wrap:anywhere}
+#ergebnis h1 em{display:block;font-style:normal;color:var(--y)}
+.eplan{border:1px solid var(--line2);border-radius:var(--r3);overflow:hidden;background:linear-gradient(180deg,#121A20,#0E1418);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+.eplan .zh{display:flex;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);font-weight:800;font-size:14px}
+.eplan .zh span{color:var(--y)}
+.eplan .zi{width:100%;height:auto;aspect-ratio:600/470;object-fit:contain;padding:14px;background:radial-gradient(70% 70% at 50% 45%,#2B3B47,#10171C)}
+.eplan .specs b{white-space:nowrap}
+.wahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.wahl button{min-height:72px;padding:11px 13px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);color:var(--mut);font:700 14px/1.25 var(--body);text-align:left;cursor:pointer;overflow-wrap:anywhere;hyphens:auto}
+.wahl button b{display:block;color:var(--y);font-size:13px;margin-bottom:2px}
+.wahl button[aria-pressed=true]{border-color:var(--y);color:var(--txt);background:rgba(255,194,26,.08)}
+.eb{padding:22px 0;border-bottom:1px solid var(--line)}
+.eb:first-child{padding-top:0}
+.eb h3{font-size:30px;margin-bottom:10px}
+.eb p,.eb li{color:#C9D2D8;font-size:16px}
+.eb ul{list-style:none;display:grid;gap:8px}
+.eb li{display:flex;justify-content:space-between;gap:16px}
+.eb li b{color:var(--txt);white-space:nowrap}
+.eb .stab{height:34px;margin-top:12px}.eb .stab i{font-size:11.5px}
+.eb .un{font-size:13.5px;color:var(--mut);margin-top:8px}
+.tage{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tage div{padding:16px;border-radius:14px;background:var(--s1);border:1px solid var(--line)}
+.tage b{display:block;color:var(--y);margin-bottom:4px}
+.tage p{font-size:15px}
+.passt{display:flex;flex-wrap:wrap;gap:6px;padding:16px 18px 18px}
+.passt span{padding:5px 11px;border-radius:99px;background:rgba(125,185,224,.12);color:var(--blue);font-weight:700;font-size:13px}
+#ergebnis .ecta{margin-top:24px}
+#ergebnis .btn{width:100%}
+#ergebnis .nb{font-size:14px;color:var(--mut);text-align:center;margin-top:12px}
+.fuerdich{margin:0 0 14px;padding:11px 14px;border-radius:12px;background:rgba(125,185,224,.1);color:#CFE6F5;font-size:14.5px;font-weight:600;text-align:left}
+@media(max-width:860px){#ergebnis .g{grid-template-columns:minmax(0,1fr);gap:30px}}
+@media(max-width:600px){
+ .qz-in{padding:12px 16px 28px}.naht{margin:12px 0 22px}
+ #ergebnis{padding:26px 0 70px}
+ .wahl{grid-template-columns:minmax(0,1fr)}.wahl button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:10px 14px;font-size:15px}.wahl button b{order:2;flex:none;margin:0}
+ .stab i{font-size:10.5px}
+ .qo.bild img{padding:8px;margin-bottom:10px}.qo.bild span{padding:0 12px}.qo.bild button{font-size:15.5px}
+ .qo.bild button small{font-size:13px}
+}

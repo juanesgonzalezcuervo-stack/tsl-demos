@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tsl.css">
 <style>
-.ah{padding:34px 0 10px}
+.ah{padding:34px 20px 10px}
 .ah h1{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(44px,8vw,80px);line-height:.9;margin:12px 0 10px}.ah h1 span{color:var(--y)}
 .ah p{color:var(--mut);max-width:640px;font-size:16.5px}
 .progc{margin-top:20px;padding:18px 20px;border:1px solid var(--line2);border-radius:var(--r3);background:var(--s1)}
@@ -23,6 +23,7 @@
 .prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .prod{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:14px 16px 14px 8px;border:1px solid var(--line);border-radius:var(--r3);background:linear-gradient(160deg,var(--s1),var(--bg2));position:relative}
 .prod .st4{height:130px;display:grid;place-items:center;perspective:700px}
+.prod .st4 .mock{width:88px;height:auto;border-radius:10px;box-shadow:0 12px 24px -10px rgba(0,0,0,.7)}
 .prod .book{--w:74px;--t:12px;--ry:30deg;filter:drop-shadow(0 12px 14px rgba(0,0,0,.6)) brightness(1.1)}
 .prod .phone3d{width:58px}
 .prod h4{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:23px;line-height:.95}
@@ -65,7 +66,7 @@ canvas{max-width:100%;border-radius:12px;margin-top:14px;display:none}
 .ubox p{color:var(--mut);font-size:14.5px}
 .ubox .btn{width:100%;margin-top:14px}
 .ubox .no{margin-top:10px;background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer;font-family:inherit}
-@media(max-width:600px){.start{grid-template-columns:auto 1fr}.start .dl{grid-column:1/-1;justify-content:center}.sec2 h2{font-size:30px}.prod{grid-template-columns:84px 1fr}.prod .book{--w:64px;--t:10px}.prod .lk{left:38px}}
+@media(max-width:600px){.start{grid-template-columns:auto 1fr}.start .dl{grid-column:1/-1;justify-content:center}.sec2 h2{font-size:30px}.prod{grid-template-columns:84px 1fr}.prod .book{--w:64px;--t:10px}.prod .st4 .mock{width:74px}.prod .lk{left:38px}}
 </style>
 </head>
 <body class="bp">
@@ -112,7 +113,7 @@ canvas{max-width:100%;border-radius:12px;margin-top:14px;display:none}
 <script>
 const LOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFC21A" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const IMG="../assets/img/";
-const book=img=>`<div class="book"><div class="f"><img src="${IMG}${img}" alt="" loading="lazy" width="600" height="840"></div><div class="sp"></div><div class="pg"></div></div>`;
+const book=img=>img.startsWith("mock-")?`<img class="mock" src="${IMG}${img}" alt="" loading="lazy" width="800" height="993">`:`<div class="book"><div class="f"><img src="${IMG}${img}" alt="" loading="lazy" width="600" height="840"></div><div class="sp"></div><div class="pg"></div></div>`;
 const PLAENE=[
  ["pdf/Alle-40-Bauplaene.pdf","Alle 40 Baupläne","Komplett","Die ganze Sammlung in einer Datei, 82 Seiten.","cover-main.webp"],
  ["pdf/Plaene-1-Werkstatt.pdf","Werkstatt","7 Pläne","Schweißtisch, Werkbank, Wagen, Böcke.","cover-main.webp"],
@@ -129,10 +130,10 @@ const BONI=[
  ["pdf/Bonus-6-Schweissen-lernen-Grundkurs.pdf","Schweißen lernen","Bonus 6 · PDF","Der Grundkurs für MAG und Elektrode.","cover-b6.webp"],
  ["pdf/Bonus-7-Verkaufen-was-du-baust.pdf","Verkaufen, was du baust","Bonus 7 · PDF","Der 30-Tage-Plan.","cover-b7.webp"]];
 const EXTRAS=[
- {id:"ob1",f:"../descargas/Werkstatt-Poster.pdf",t:"Werkstatt-Poster",k:"Extra · 40 × A3 + 40 × A4",p:"Der Plan an der Wand, die Schnittliste zum Abhaken. Das Handy bleibt in der Tasche.",img:"cover-ob1.webp",preis:"7 €"},
- {id:"ob2",f:"../descargas/Stahl-trifft-Holz.pdf",t:"Stahl trifft Holz",k:"Extra · 12 Kombi-Projekte",p:"Möbel aus Eiche, Lärche und Stahl, die auch im Wohnzimmer bestehen.",img:"cover-ob2.webp",preis:"7 €"},
- {id:"ob3",f:"../descargas/Das-Stahl-Handbuch.pdf",t:"Das Stahl-Handbuch",k:"Extra · Profile & Bestellen",p:"An der Theke das richtige Wort und ein Nicken zurück.",img:"cover-ob3.webp",preis:"5 €"},
- {id:"business",f:"../descargas/Werkstatt-Business.pdf",t:"Werkstatt-Business",k:"Profi-Edition · 25 Pläne",p:"25 Verkaufsschlager mit Preisrechnung und Anzeigentexten. Damit das Gerät sich selbst bezahlt.",img:"cover-up.webp",preis:"27 €"}];
+ {id:"ob1",f:"../descargas/Werkstatt-Poster.pdf",t:"Werkstatt-Poster",k:"Extra · 40 × A3 + 40 × A4",p:"Der Plan an der Wand, die Schnittliste zum Abhaken. Das Handy bleibt in der Tasche.",img:"mock-ob1.webp",preis:"7 €"},
+ {id:"ob2",f:"../descargas/Stahl-trifft-Holz.pdf",t:"Stahl trifft Holz",k:"Extra · 12 Kombi-Projekte",p:"Möbel aus Eiche, Lärche und Stahl, die auch im Wohnzimmer bestehen.",img:"mock-ob2.webp",preis:"7 €"},
+ {id:"ob3",f:"../descargas/Das-Stahl-Handbuch.pdf",t:"Das Stahl-Handbuch",k:"Extra · Profile & Bestellen",p:"An der Theke das richtige Wort und ein Nicken zurück.",img:"mock-ob3.webp",preis:"5 €"},
+ {id:"business",f:"../descargas/Werkstatt-Business.pdf",t:"Werkstatt-Business",k:"Profi-Edition · 25 Pläne",p:"25 Verkaufsschlager mit Preisrechnung und Anzeigentexten. Damit das Gerät sich selbst bezahlt.",img:"mock-up.webp",preis:"27 €"}];
 const KEY="ws_done_v2";let done=JSON.parse(localStorage.getItem(KEY)||"{}");
 let kauf={bumps:[],business:false};try{kauf=Object.assign(kauf,JSON.parse(localStorage.getItem("ws_kauf")||"{}"))}catch(e){}
 const owns=x=>x.id==="business"?kauf.business:(kauf.bumps||[]).includes(x.id);

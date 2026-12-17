@@ -616,3 +616,19 @@ html.lock{overflow:hidden}
 }
 .tier.rec{margin-top:10px}.tiers .tier:first-child{margin-top:10px}
 @media(max-width:600px){.tier:not(.on) .tinfo li span{display:none}}
+
+/* ===== Mockups fotorrealistas (14-dic) ===== */
+.mock{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 12px 26px -12px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.07)}
+.tstack.m{height:112px}.tstack.m .tb{position:absolute;transform:none}
+.tstack.m .tb0{left:0;top:0;bottom:auto;width:62px;z-index:1;opacity:.9}
+.tstack.m .tb1{left:26px;top:22px;bottom:auto;width:66px;z-index:2}
+.tstack.m.n0 .tb0{left:6px;top:4px;width:80px;opacity:1}
+.tstack.m .tbp{left:0;top:0;bottom:auto;width:92px;z-index:2}
+.tstack.m .mock{border-radius:8px}.ttag{z-index:6}
+.dsm .mock{width:150px}
+.bundlem{position:relative;margin:22px auto 12px;max-width:520px}
+.bundlem .glow{position:absolute;inset:8% 4%;background:radial-gradient(closest-side,rgba(255,194,26,.32),transparent);filter:blur(24px)}
+.bundlem img{position:relative;display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 30px 60px -24px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+@media(max-width:600px){.tstack.m{height:90px}.tstack.m .tb0{width:46px}.tstack.m .tb1{left:20px;top:18px;width:50px}.tstack.m.n0 .tb0{left:4px;width:62px}.tstack.m .tbp{width:70px}.dsm .mock{width:128px}.bundlem{margin:16px auto 8px}}
+
+html{color-scheme:dark}

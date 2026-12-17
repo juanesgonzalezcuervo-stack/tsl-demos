@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le Rituel Satiété · 21 jours</title>
-<meta name="description" content="Un test gratuit de 2 minutes pour comprendre ta faim, puis un guide simple de 21 jours : un mélange du matin en 3 ingrédients, des repas qui tiennent au corps et des habitudes faciles.">
+<meta name="description" content="Un test gratuit de 3 minutes pour comprendre ta faim, puis un guide simple de 21 jours : un mélange du matin en 3 ingrédients, des repas qui tiennent au corps et des habitudes faciles.">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#0E1813">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/tsl.css">
@@ -18,7 +19,7 @@
 
 <!-- ============ ACCUEIL ============ -->
 <div id="accueil">
-  <div class="top">Test gratuit · <b>2 minutes</b> · ton rituel personnalisé à la fin</div>
+  <div class="top">Test gratuit · <b>3 minutes</b> · ton rituel personnalisé à la fin</div>
   <header class="hero">
     <div class="aur" aria-hidden="true"></div>
     <div class="wrap hero-g">
@@ -51,7 +52,7 @@
         <div class="bub reveal d1"><span class="av">📸</span><p><b>Au repas de famille.</b> « Sur les photos, je me mets derrière. Et à table, j'ai l'impression qu'on regarde mon assiette. »</p></div>
         <div class="bub reveal d2"><span class="av">💭</span><p><b>Le soir, seule.</b> « J'ai peur que ce soit comme ça pour toujours. »</p></div>
       </div>
-      <div class="pains-end reveal"><p class="l">Si tu t'es reconnue, écoute bien : <b>tu n'as pas un problème de volonté.</b> Ta faim revient parce que ton matin ne te tient pas. Le test te dit en 2 minutes par quel moment de ta journée commencer.</p><div style="margin-top:22px"><button class="btn" data-start>Je découvre mon profil →</button></div></div>
+      <div class="pains-end reveal"><p class="l">Si tu t'es reconnue, écoute bien : <b>tu n'as pas un problème de volonté.</b> Ta faim revient parce que ton matin ne te tient pas. Le test te dit en 3 minutes par quel moment de ta journée commencer.</p><div style="margin-top:22px"><button class="btn" data-start>Je découvre mon profil →</button></div></div>
     </div>
   </section>
 </div>
@@ -74,6 +75,8 @@
         <span class="k">Ton résultat est prêt</span>
         <h1 id="rTitre">Ton profil</h1>
         <p class="l" id="rTexte"></p>
+        <p class="dit" id="rDit" style="display:none"></p>
+        <div class="bol1 card" id="rBol"></div>
         <div class="prof card"><h3>Tes repères pour démarrer</h3><ul id="rListe"></ul></div>
       </div>
       <div class="plan card">
@@ -242,11 +245,7 @@
       <div class="reveal c"><span class="k">Accès immédiat</span><h2 style="margin-top:14px"><span data-nom>Ton</span> rituel <em>commence demain matin</em></h2></div>
       <div class="offer reveal d1">
         <div class="offer-in">
-          <div class="bundle" data-tilt aria-hidden="true">
-            <div class="bglow"></div><div class="floor"></div>
-            <div class="bphone"><img src="assets/img/espace.webp" alt="" width="390" height="780" loading="lazy"><i class="gloss"></i></div>
-            <div class="book bb1"><img src="assets/img/b1-cover.webp" alt="" width="560" height="793" loading="lazy"><i class="pages"></i><i class="spine"></i><i class="back"></i><i class="gloss"></i></div><div class="book bb2"><img src="assets/img/b2-cover.webp" alt="" width="560" height="793" loading="lazy"><i class="pages"></i><i class="spine"></i><i class="back"></i><i class="gloss"></i></div><div class="book bb3"><img src="assets/img/b3-cover.webp" alt="" width="560" height="793" loading="lazy"><i class="pages"></i><i class="spine"></i><i class="back"></i><i class="gloss"></i></div><div class="book bmain"><img src="assets/img/guide-cover.webp" alt="" width="560" height="793" loading="lazy"><i class="pages"></i><i class="spine"></i><i class="back"></i><i class="gloss"></i></div>
-          </div>
+          <div class="bundle mkb" aria-hidden="true"><div class="bglow"></div><img src="assets/img/mk-main.webp" alt="" width="760" height="943" loading="lazy"></div>
           <span class="badge">Tout ce que tu reçois aujourd'hui</span>
           <h3>Le Rituel Satiété · 21 jours</h3>
           <ul class="stack"><li class="reveal"><img src="assets/img/guide-cover.webp" alt="" loading="lazy"><div>Le guide principal<small>Comprendre la faim · 7 mélanges · 21 jours · 3 listes de courses</small></div><span class="vv"><s>27 €</s><em>Inclus</em></span></li><li class="reveal"><img src="assets/img/b1-cover.webp" alt="" loading="lazy"><div>Cadeau 1 · 20 boissons et smoothies<small>Pour les matins pressés et le goûter</small></div><span class="vv"><s>9 €</s><em>Inclus</em></span></li><li class="reveal"><img src="assets/img/b2-cover.webp" alt="" loading="lazy"><div>Cadeau 2 · 25 desserts légers<small>Parce qu'on ne tient pas en se privant</small></div><span class="vv"><s>9 €</s><em>Inclus</em></span></li><li class="reveal"><img src="assets/img/b3-cover.webp" alt="" loading="lazy"><div>Cadeau 3 · Carnet de suivi<small>Faim, énergie, sommeil, jour par jour</small></div><span class="vv"><s>7 €</s><em>Inclus</em></span></li><li class="reveal"><span class="ic">📱</span><div>Ton espace en ligne + tous les PDF<small>Progression, certificat, accès à vie</small></div><span class="vv"><s>12 €</s><em>Inclus</em></span></li></ul>

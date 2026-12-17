@@ -43,14 +43,14 @@
 (function(){
  var C=window.RS_OFFRES,B=window.RS_BASE,own=window.RS_owned,$=function(s){return document.querySelector(s)};
  var prix={batch:C.bumps[0].prix,encas:C.bumps[1].prix,famille:C.bumps[2].prix,up:C.upsell.prix};
- function bk(img){return '<div class="book mini"><img src="'+B+img+'" alt="" width="560" height="793" loading="lazy"><i class="gloss"></i></div>'}
+ function bk(img,m){if(m)return '<div class="mk"><img src="'+B+m+'" alt="" loading="lazy"></div>';return '<div class="book mini"><img src="'+B+img+'" alt="" width="560" height="793" loading="lazy"><i class="gloss"></i></div>'}
  function unl(id){return id==='up'?window.RS_upsellUrl:window.RS_bumpUrl(id)}
  function fname(p){return p.pdf.split('/').pop()}
  function render(){
-  $('#mine').innerHTML=C.produits.filter(own).map(function(p){return '<article class="prod">'+bk(p.img)+'<div class="pi"><small>'+p.tag+'</small><h3>'+p.titre+'</h3><p>'+p.desc+'</p><div class="acts"><a class="btn" href="'+B+p.pdf+'" download="'+fname(p)+'">Télécharger le PDF</a>'+(p.lire?'<a class="ghost" href="'+B+p.lire+'">Lire en ligne</a>':'')+'</div></div></article>'}).join('');
+  $('#mine').innerHTML=C.produits.filter(own).map(function(p){return '<article class="prod">'+bk(p.img,p.mk)+'<div class="pi"><small>'+p.tag+'</small><h3>'+p.titre+'</h3><p>'+p.desc+'</p><div class="acts"><a class="btn" href="'+B+p.pdf+'" download="'+fname(p)+'">Télécharger le PDF</a>'+(p.lire?'<a class="ghost" href="'+B+p.lire+'">Lire en ligne</a>':'')+'</div></div></article>'}).join('');
   var lk=C.produits.filter(function(p){return !own(p)});
   $('#moreSec').hidden=!lk.length;
-  $('#more').innerHTML=lk.map(function(p){return '<article class="prod lock">'+bk(p.img)+'<div class="pi"><small>'+p.tag+'</small><h3>'+p.titre+'</h3><p>'+p.desc+'</p><div class="acts"><a class="btn" href="'+unl(p.id)+'" data-unlock="'+p.id+'">Débloquer · '+prix[p.id]+' €</a></div></div></article>'}).join('');
+  $('#more').innerHTML=lk.map(function(p){return '<article class="prod lock">'+bk(p.img,p.mk)+'<div class="pi"><small>'+p.tag+'</small><h3>'+p.titre+'</h3><p>'+p.desc+'</p><div class="acts"><a class="btn" href="'+unl(p.id)+'" data-unlock="'+p.id+'">Débloquer · '+prix[p.id]+' €</a></div></div></article>'}).join('');
  }
  render();
  var K='rs_steps',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
