@@ -459,3 +459,5 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);font-size:13px;colo
 @media(min-width:620px){.bol1:not(.np){grid-template-columns:40% 1fr}.bol1 img{max-height:none}.duel{grid-template-columns:1fr 1fr}}
 
 html{color-scheme:dark}
+
+#quiz{padding-bottom:150px}

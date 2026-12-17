@@ -104,3 +104,6 @@ button.btn{font-family:var(--body)}
  .qo.bild img{padding:8px;margin-bottom:10px}.qo.bild span{padding:0 12px}.qo.bild button{font-size:15.5px}
  .qo.bild button small{font-size:13px}
 }
+
+/* espacio para el aviso de cookies */
+.qz-in{padding-bottom:150px}
