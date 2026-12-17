@@ -60,23 +60,23 @@
 (function(){
 var D="../descargas/";
 var P=[
- {g:"main",id:"cuaderno",t:"El Cuaderno Visual del Soldador",d:"60 temas, uno por página, con dibujo, pasos y el error marcado en rojo.",pdf:"cuaderno-visual-del-soldador.pdf",c:"cuaderno"},
+ {g:"main",id:"cuaderno",t:"El Cuaderno Visual del Soldador",d:"60 temas, uno por página, con dibujo, pasos y el error marcado en rojo.",pdf:"cuaderno-visual-del-soldador.pdf",c:"cuaderno",m:"main"},
  {g:"reg",id:"bono-1",t:"Bono 1 · Listas de corte",d:"5 trabajos con cada pieza, su perfil y cuántos tramos comprar.",pdf:"bono-1-listas-de-corte.pdf",c:"bono-1"},
  {g:"reg",id:"bono-2",t:"Bono 2 · Diagnóstico rápido",d:"35 problemas: qué pasa, la causa probable y qué hacer.",pdf:"bono-2-diagnostico-rapido.pdf",c:"bono-2"},
  {g:"reg",id:"bono-3",t:"Bono 3 · Guía de la casa de aceros",d:"Perfiles, tubos, láminas y herrajes: cómo pedir cada uno.",pdf:"bono-3-guia-casa-de-aceros.pdf",c:"bono-3"},
  {g:"reg",id:"bono-4",t:"Bono 4 · Cobrar y chambear",d:"Cotiza por metro, kilo o pieza, con plantilla y recibo.",pdf:"bono-4-cobrar-y-chambear.pdf",c:"bono-4"},
  {g:"reg",id:"bono-5",t:"Bono 5 · Elige bien tu equipo",d:"Máquina, electrodos, discos y careta en 3 niveles.",pdf:"bono-5-elige-tu-equipo.pdf",c:"bono-5"},
  {g:"reg",id:"laminas",t:"6 láminas para el taller",d:"Amperaje, electrodos, perfiles, defectos y checklists para imprimir.",pdf:"laminas-para-el-taller.pdf",c:"laminas"},
- {g:"ext",id:"b1",t:"40 diseños listos para vender",d:"Para que nunca más te quedes en blanco cuando te pidan algo bonito.",pdf:"bump-40-disenos-listos-para-vender.pdf",c:"bump-1",precio:79},
- {g:"ext",id:"b2",t:"Calculadora de material y cotización",d:"Tramos, kilos, costo y tu precio en 5 minutos. Para no volver a trabajar gratis.",pdf:"bump-calculadora-de-material-y-cotizacion.pdf",c:"bump-2",precio:59,app:"../calculadora/"},
- {g:"ext",id:"b3",t:"Herrería decorativa paso a paso",d:"Volutas, lanzas y canastas con 6 plantillas a tamaño real. El trabajo que se cobra el doble.",pdf:"bump-herreria-decorativa-paso-a-paso.pdf",c:"bump-3",precio:69},
- {g:"pro",id:"pro",t:"Taller Pro: de aprendiz a herrero",d:"Plan de 30 días, 12 proyectos guiados y el kit para tus primeros 5 clientes.",pdf:"taller-pro-de-aprendiz-a-herrero.pdf",c:"upsell",precio:297}
+ {g:"ext",id:"b1",t:"40 diseños listos para vender",d:"Para que nunca más te quedes en blanco cuando te pidan algo bonito.",pdf:"bump-40-disenos-listos-para-vender.pdf",c:"bump-1",m:"b1",precio:79},
+ {g:"ext",id:"b2",t:"Calculadora de material y cotización",d:"Tramos, kilos, costo y tu precio en 5 minutos. Para no volver a trabajar gratis.",pdf:"bump-calculadora-de-material-y-cotizacion.pdf",c:"bump-2",m:"b2",precio:59,app:"../calculadora/"},
+ {g:"ext",id:"b3",t:"Herrería decorativa paso a paso",d:"Volutas, lanzas y canastas con 6 plantillas a tamaño real. El trabajo que se cobra el doble.",pdf:"bump-herreria-decorativa-paso-a-paso.pdf",c:"bump-3",m:"b3",precio:69},
+ {g:"pro",id:"pro",t:"Taller Pro: de aprendiz a herrero",d:"Plan de 30 días, 12 proyectos guiados y el kit para tus primeros 5 clientes.",pdf:"taller-pro-de-aprendiz-a-herrero.pdf",c:"upsell",m:"up",precio:297}
 ];
 var G={main:["Tu cuaderno","El corazón de todo: empieza aquí."],reg:["Tus 6 regalos","Para comprar bien, cobrar bien y no echar a perder material."],ext:["Tus extras","Lo que agregaste a tu pedido, y lo que todavía puedes desbloquear."],pro:["Taller Pro","El plan para pasar de aprendiz a herrero que cobra."]};
 var c=CSMX_COMPRA.leer()||{bumps:[],pro:false};
 var K="csmx_abiertos",ab={};try{ab=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 function tiene(p){return p.g=="main"||p.g=="reg"||(p.g=="ext"&&(c.bumps||[]).indexOf(p.id)>-1)||(p.g=="pro"&&c.pro)}
-function book(cv){return '<div class="stage"><div class="book" data-tilt><div class="b3"><img class="cv" src="../assets/portadas/'+cv+'.webp" alt="" width="600" height="840"><i class="spine"></i><i class="edge"></i><i class="glare"></i></div><span class="floor"></span></div></div>'}
+function book(cv,m){if(m)return '<div class="stage"><img class="mk-ph" src="../assets/mockups/'+m+'-s.webp" alt="" width="320" height="397" loading="lazy"></div>';return '<div class="stage"><div class="book" data-tilt><div class="b3"><img class="cv" src="../assets/portadas/'+cv+'.webp" alt="" width="600" height="840"><i class="spine"></i><i class="edge"></i><i class="glare"></i></div><span class="floor"></span></div></div>'}
 function pinta(){
   var h="";
   Object.keys(G).forEach(function(g){
@@ -84,7 +84,7 @@ function pinta(){
     h+='<section class="grp"><h2>'+G[g][0]+'</h2><p>'+G[g][1]+'</p><div class="items'+(ps.length==1?' uno':'')+'">';
     ps.forEach(function(p){
       var own=tiene(p),cls="it"+(ps.length==1?" wide":"")+(own?(ab[p.id]?" done":""):" lock");
-      h+='<article class="'+cls+'">'+(own?"":'<span class="padl" aria-hidden="true">🔒</span>')+book(p.c)+'<div><h3>'+p.t+'</h3><p>'+p.d+'</p>'+
+      h+='<article class="'+cls+'">'+(own?"":'<span class="padl" aria-hidden="true">🔒</span>')+book(p.c,p.m)+'<div><h3>'+p.t+'</h3><p>'+p.d+'</p>'+
         (own?'<div class="acts"><a class="dl" data-k="'+p.id+'" href="'+D+p.pdf+'" download>Descargar PDF</a><a class="sec2" data-k="'+p.id+'" href="'+D+p.pdf+'" target="_blank" rel="noopener">Ver</a>'+(p.app?'<a class="sec2" href="'+p.app+'">Abrir calculadora</a>':"")+'</div>'
             :'<span class="pz">Solo para alumnos · $'+p.precio+' MXN</span><div class="acts" style="margin-top:8px"><button class="unl" data-u="'+p.id+'">Desbloquear</button></div>')+'</div></article>';
     });

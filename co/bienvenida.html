@@ -92,7 +92,7 @@ h1{font-size:clamp(34px,6vw,56px);text-align:center;margin-bottom:16px}h1 em{fon
 
 .bump{display:flex;gap:14px;padding:16px;margin-top:14px;border-radius:18px;border:1.5px dashed rgba(255,194,75,.55);background:rgba(255,194,75,.05);text-align:left}
 .bump.own{border-style:solid;border-color:var(--mint2);background:rgba(43,245,176,.06)}
-.bump .mb{flex:0 0 78px;display:grid;place-items:center}.bump .mb img{width:78px;border-radius:4px 8px 8px 4px;box-shadow:0 8px 20px -6px #000}
+.bump .mb{flex:0 0 78px;display:grid;place-items:center}.bump .mb img{width:78px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;box-shadow:0 8px 20px -6px #000}
 .bump .bd b{display:block;font-size:16px;line-height:1.3}.bump .bd b em{font-style:normal;color:var(--amber)}
 .bump .bd p{font-size:14px;color:#c9dad6;margin:6px 0}.bump .bd p i{color:var(--txt)}
 .bump .bd ul{list-style:none;display:grid;gap:3px;font-size:13.5px;color:var(--mut);margin-bottom:10px}.bump .bd li:before{content:"+ ";color:var(--amber);font-weight:800}
@@ -147,7 +147,7 @@ BUMPS.forEach(b=>{if(P.bumps.includes(b.id))items.push([b.id==="ecg"?"ECG":b.id=
 if(P.pro)items.push(["PRO","Turno Simulado · 60 casos + 300 preguntas"]);
 document.getElementById("lista").innerHTML=items.map(([i,t])=>`<li><i>${i}</i><div><b>${t}</b><small>Disponible en tu área</small></div></li>`).join("");
 document.getElementById("bumps").innerHTML=BUMPS.filter(b=>!P.bumps.includes(b.id)).map(b=>{const own=P.bumps.includes(b.id);
- return `<div class="bump${own?" own":""}"><div class="mb"><img src="img/cov-${b.cov}.webp" alt="${b.t}"></div><div class="bd"><b>${own?b.t:`Sí, agrega <em>${b.t}</em> por ${fmt(b.precio)}`}</b>${own?`<div class="own-t">✓ Ya es tuyo</div>`:`<ul>${b.li.slice(0,1).map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn full" href="${WHOP.bumps[b.id]}">Añadir por ${fmt(b.precio)} <svg><use href="#arr"/></svg></a>`}</div></div>`}).join("");
+ return `<div class="bump${own?" own":""}"><div class="mb"><img src="img/mk-${b.cov}.webp" alt="${b.t}"></div><div class="bd"><b>${own?b.t:`Sí, agrega <em>${b.t}</em> por ${fmt(b.precio)}`}</b>${own?`<div class="own-t">✓ Ya es tuyo</div>`:`<ul>${b.li.slice(0,1).map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn full" href="${WHOP.bumps[b.id]}">Añadir por ${fmt(b.precio)} <svg><use href="#arr"/></svg></a>`}</div></div>`}).join("");
 // solo muestra los que le faltan; si compró el Completo (o ya los tiene todos), no se muestra nada
 if(BUMPS.every(b=>P.bumps.includes(b.id))||localStorage.getItem("escalon")==="3")document.getElementById("bumpsCard").hidden=true;
 </script>

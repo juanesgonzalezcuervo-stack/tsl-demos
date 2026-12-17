@@ -52,7 +52,7 @@
     if (of && !falta.length) of.closest("section").hidden = true;
     if (of) of.innerHTML = falta.map(function (b) {
       var tenho = false;
-      return '<article class="bof' + (tenho ? " got" : "") + '"><div class="bm">' + book(R + b.capa, 84, 12) + '</div><div class="bt"><b>' + b.nome + '</b><em>' + b.dor + '</em><i class="bd">' + b.desejo + '</i><ul>' +
+      return '<article class="bof' + (tenho ? " got" : "") + '"><div class="bm"><img class="bmk" src="' + R + b.mock + '.webp" alt="' + b.nome + '" width="720" height="894" loading="lazy"></div><div class="bt"><b>' + b.nome + '</b><em>' + b.dor + '</em><i class="bd">' + b.desejo + '</i><ul>' +
         b.itens.map(function (i) { return "<li>" + i + "</li>"; }).join("") + '</ul>' +
         (tenho ? '<span class="bok">\u2713 Já é seu</span>' : '<span class="bp"><s>' + fmt(b.de) + '</s> <strong>' + fmt(b.preco) + '</strong></span><a class="btn block" href="' + b.url + '">Adicionar por ' + fmt(b.preco) + '</a>') + '</div></article>';
     }).join("");

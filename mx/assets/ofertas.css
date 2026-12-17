@@ -102,3 +102,9 @@ html.lock{overflow:hidden}
   .es-mk .book.es-bk{width:40px;left:calc(var(--i)*8px)}.es-mk.n1 .book.es-bk{width:46px;left:8px}
   .es-sh h3{font-size:20px;padding-right:40px}
 }
+/* selector con mockups fotorrealistas */
+.es-mk{height:auto;align-self:start}
+.es-im{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 26px -10px #000;border:1px solid rgba(255,255,255,.1)}
+.es-sm{position:absolute;width:44%;bottom:-6px;right:calc(-8px + var(--i)*-14px);border-radius:8px;border:2px solid var(--s1);box-shadow:0 8px 18px -6px #000;transform:rotate(calc(4deg + var(--i)*5deg))}
+.es-op[data-t="2"] .es-sm{right:calc(4px - var(--i)*22px)}
+@media(max-width:560px){.es-mk{height:auto}.es-sm{width:46%}}

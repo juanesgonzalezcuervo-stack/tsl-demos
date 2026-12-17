@@ -119,6 +119,9 @@ h1{font-size:clamp(34px,6vw,56px);text-align:center;margin-bottom:16px}h1 em{fon
 .badge.g{background:rgba(255,194,75,.15);color:var(--amber)}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hello{grid-template-columns:1fr}.ring{justify-self:start}}
 @media(max-width:420px){.grid{gap:10px}.pc{padding:12px}.pc .st{height:150px}.pc .book3{width:88px;height:124px}.pc h3{font-size:15px}.pc p{font-size:12.5px}}
+.pc .st{overflow:hidden}.pc .st .mk{height:180px;width:auto;max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;box-shadow:0 14px 30px -12px #000}
+@media(max-width:420px){.pc .st .mk{height:140px}}
+.pc .badge{z-index:3}
 </style>
 </head>
 <body>
@@ -154,7 +157,7 @@ const PR=[
 ];
 const own=x=>x.g<3||(x.id==="pro"?!!P.pro:(P.bumps||[]).includes(x.id));
 const got=JSON.parse(localStorage.getItem("ueo_dl")||"[]");
-function card(x){const o=own(x);return `<article class="pc${o?"":" lock"}">${x.g===3?`<span class="badge${o?"":" g"}">${o?"TUYO":x.m}</span>`:""}<div class="st"><div class="book3"><i class="bk"></i><i class="sp"></i><i class="pg"></i><i class="tp"></i><i class="fr" style="background-image:url(img/cov-${x.k}.webp)"></i></div></div><h3>${x.t}</h3><p>${x.d}</p><div class="meta">${o?"PDF · LISTO PARA DESCARGAR":"NO INCLUIDO EN TU PEDIDO"}</div>${o?`<a class="dl${got.includes(x.f)?" done":""}" data-f="${x.f}" href="descargas/${x.f}.pdf" download>${got.includes(x.f)?"✓ Descargado":"⬇ Descargar PDF"}</a>`:`<button class="ub" data-u="${x.id}">Desbloquear por ${fmt(x.p)}</button>`}</article>`}
+function card(x){const o=own(x);return `<article class="pc${o?"":" lock"}">${x.g===3?`<span class="badge${o?"":" g"}">${o?"TUYO":x.m}</span>`:""}<div class="st">${x.g===3?`<img class="mk" src="img/mk-${x.k}.webp" alt="${x.t}" loading="lazy">`:`<div class="book3"><i class="bk"></i><i class="sp"></i><i class="pg"></i><i class="tp"></i><i class="fr" style="background-image:url(img/cov-${x.k}.webp)"></i></div>`}</div><h3>${x.t}</h3><p>${x.d}</p><div class="meta">${o?"PDF · LISTO PARA DESCARGAR":"NO INCLUIDO EN TU PEDIDO"}</div>${o?`<a class="dl${got.includes(x.f)?" done":""}" data-f="${x.f}" href="descargas/${x.f}.pdf" download>${got.includes(x.f)?"✓ Descargado":"⬇ Descargar PDF"}</a>`:`<button class="ub" data-u="${x.id}">Desbloquear por ${fmt(x.p)}</button>`}</article>`}
 function draw(){["g1","g2","g3"].forEach((g,i)=>document.getElementById(g).innerHTML=PR.filter(x=>x.g===i+1).map(card).join(""));
  const mine=PR.filter(own),n=mine.filter(x=>got.includes(x.f)).length,pc=Math.round(n*100/mine.length);
  document.getElementById("pct").textContent=pc+" %";document.getElementById("rg").style.strokeDashoffset=264-264*pc/100;

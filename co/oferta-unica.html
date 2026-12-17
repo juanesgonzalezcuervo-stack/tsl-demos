@@ -90,6 +90,8 @@ h1{font-size:clamp(34px,6vw,56px);text-align:center;margin-bottom:16px}h1 em{fon
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:14px;font-size:13px;color:var(--mut)}
 @media(max-width:600px){.stack li{flex-wrap:wrap}.stack li>div{flex:1 1 calc(100% - 50px)}.stack .v{margin-left:48px}}
 .spin{width:18px;height:18px;border-radius:50%;border:3px solid rgba(42,26,0,.25);border-top-color:#2a1a00;animation:sp .8s linear infinite;display:inline-block}@keyframes sp{to{transform:rotate(360deg)}}
+.mk-up{margin:22px auto 8px;max-width:380px}.mk-up img{width:100%;height:auto;display:block;border-radius:22px;border:1px solid rgba(255,214,120,.35);box-shadow:0 30px 70px -25px rgba(0,0,0,.9),0 0 60px -20px rgba(255,194,75,.45)}
+@media(max-width:420px){.mk-up{max-width:300px}}
 </style>
 </head>
 <body>
@@ -100,7 +102,7 @@ h1{font-size:clamp(34px,6vw,56px);text-align:center;margin-bottom:16px}h1 em{fon
  <div class="alert">⚠ No cierres esta página: esta oferta aparece una sola vez y no vuelve a salir.</div>
  <h1>La guía te dice qué hacer.<br><em>Esto te entrena para que ya lo sepas.</em></h1>
  <p class="lead2">Lo que más miedo da no es lo que no sabes. Es quedarte en blanco con el paciente al frente, la familia mirando y nadie a quien llamar.</p>
- <div class="stage3"><div class="halo"></div><div class="book3" style="--ry:-28deg"><i class="bk"></i><i class="sp" style="background:linear-gradient(90deg,#000,#2a2a2a,#000)"></i><i class="pg"></i><i class="tp"></i><i class="fr" style="background-image:url(img/cov-up.webp)"></i></div></div>
+ <figure class="mk-up"><img src="img/mk-up.webp" alt="Turno Simulado · Edición Pro" width="800" height="993"></figure>
  <div class="card">
   <p class="pain">“Me sé la teoría. Pero cuando llega el paciente grave, a las 3 a. m., me bloqueo y no sé por dónde empezar.”</p>
   <p style="color:var(--mut);margin-bottom:18px"><b style="color:var(--txt)">Turno Simulado</b> te hace vivir el turno antes de que te toque: 60 casos de urgencias resueltos decisión por decisión, como pasa en la vida real. Cuando el caso llegue de verdad, tu cabeza ya lo habrá resuelto antes.</p>

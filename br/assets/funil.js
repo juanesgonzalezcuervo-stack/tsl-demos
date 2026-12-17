@@ -3,17 +3,18 @@
 var WHOP = window.WHOP;
 var CONFIG = {
   moeda: "R$",
-  principal: { nome: "O Jogo do Desejo · Edição Completa", resumo: "100 cartas + versão no celular + 4 bônus", preco: 37, capa: "assets/img/01-p1.webp" },
+  principal: { nome: "O Jogo do Desejo · Edição Completa", resumo: "100 cartas + versão no celular + 4 bônus", preco: 37, capa: "assets/img/01-p1.webp", mock: "assets/img/mock/main" },
+  pack: "assets/img/mock/pack",
   bumps: [
-    { id: "perguntas", url: WHOP.bumps["perguntas"], nome: "De 0 a 100: 150 Perguntas", capa: "assets/img/ofertas/bump-perguntas.webp", de: 29, preco: 12.90,
+    { id: "perguntas", url: WHOP.bumps["perguntas"], nome: "De 0 a 100: 150 Perguntas", capa: "assets/img/ofertas/bump-perguntas.webp", mock: "assets/img/mock/b1", de: 29, preco: 12.90,
       dor: "No jantar, vocês só falam de boleto, filho e o que falta no mercado. E bate a sensação de que seu amor nem sabe mais quem você é hoje.",
       desejo: "Voltar a ser uma descoberta: aquele olhar curioso do primeiro encontro.",
       itens: ["150 perguntas, do leve ao picante, em 5 blocos", "Para o jantar, o carro ou a cama — ou por mensagem, quando um está longe", "As respostas que vocês nunca deram em anos juntos"] },
-    { id: "30noites", url: WHOP.bumps["30noites"], nome: "30 Noites sem Repetir", capa: "assets/img/ofertas/bump-30noites.webp", de: 39, preco: 14.90,
+    { id: "30noites", url: WHOP.bumps["30noites"], nome: "30 Noites sem Repetir", capa: "assets/img/ofertas/bump-30noites.webp", mock: "assets/img/mock/b2", de: 39, preco: 14.90,
       dor: "Sexta, 21h. — O que a gente faz? — Sei lá, escolhe você. E a noite acaba na mesma série, de novo, cada um num canto do sofá.",
       desejo: "Ser o casal que tem planos — e que os amigos perguntam como vocês ainda fazem isso.",
       itens: ["30 encontros em casa, prontos, um por noite", "Do cinema a dois ao spa caseiro, quase sem gastar", "Lista do que separar e quanto tempo leva"] },
-    { id: "clima", url: WHOP.bumps["clima"], nome: "Kit Clima Perfeito", capa: "assets/img/ofertas/bump-clima.webp", de: 24, preco: 9.90,
+    { id: "clima", url: WHOP.bumps["clima"], nome: "Kit Clima Perfeito", capa: "assets/img/ofertas/bump-clima.webp", mock: "assets/img/mock/b3", de: 24, preco: 9.90,
       dor: "Você chega sem energia, a casa bagunçada, as crianças ainda acordadas — e a vontade some antes de começar. Depois vem a culpa por mais uma noite perdida.",
       desejo: "Em 15 minutos o quarto vira outro lugar, e você se sente desejável de novo.",
       itens: ["Checklist de 15 min: luz, aroma, celular longe", "3 playlists, uma para cada nível do jogo", "Funciona em apartamento pequeno e com filhos em casa"] }
@@ -82,8 +83,10 @@ window.CONFIG = CONFIG;
   var BS = CONFIG.bumps, ES = CONFIG.escalones;
   function solto(t) { var v = CONFIG.principal.preco; for (var i = 0; i < t; i++) v += BS[i].preco; return Math.round(v * 100) / 100; }
   function mini(t) {
-    var h = '<div class="tz-st">' + book(CONFIG.principal.capa, 54, 8);
-    for (var i = 0; i < t; i++) h += book(BS[i].capa, 40, 6);
+    // mockups: o Completo mostra o pack; os demais, o jogo + miniaturas dos kits
+    if (t === 3) return '<div class="tz-st tz-mk"><img class="tz-big" src="' + CONFIG.pack + '-sm.webp" alt="Pack completo" width="240" height="298"></div>';
+    var h = '<div class="tz-st tz-mk"><img class="tz-big" src="' + CONFIG.principal.mock + '-sm.webp" alt="" width="240" height="298">';
+    for (var i = 0; i < t; i++) h += '<img class="tz-th" style="--i:' + i + '" src="' + BS[i].mock + '-sm.webp" alt="" width="240" height="298">';
     return h + "</div>";
   }
   var ck = document.createElement("div");

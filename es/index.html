@@ -396,8 +396,8 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
 .opt .rd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,138,91,.7);display:grid;place-items:center;transition:border-color .2s}
 .opt .rd:after{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--ac2),var(--ac));transform:scale(0);transition:transform .25s var(--ease)}
 .opt input:checked~.rd:after{transform:none}
-.fan{flex:none;position:relative;width:84px;height:66px;perspective:700px}
-.fan img{position:absolute;bottom:2px;left:calc(var(--k)*14px);width:42px;height:60px;object-fit:cover;border-radius:2px 6px 6px 2px;transform:rotateY(24deg) rotateX(3deg);box-shadow:-6px 10px 18px -6px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08)}
+.fan{flex:none;position:relative;width:84px;height:80px}
+.fan img{position:absolute;bottom:4px;left:calc(var(--k)*13px);width:46px;height:46px;object-fit:cover;border-radius:11px;transform:rotate(calc((var(--k) - 1)*5deg));box-shadow:0 10px 18px -6px rgba(0,0,0,.85),0 0 0 1.5px rgba(20,10,22,.95)}.fan img.pk{width:64px;height:79px;left:8px;bottom:0;transform:none;border-radius:12px}
 .fan:after{content:"";position:absolute;left:6px;right:2px;bottom:-4px;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);filter:blur(2px)}
 .opt .tx{flex:1;min-width:0}
 .opt .n{display:block;font-size:15.5px;font-weight:800;line-height:1.2}
@@ -411,10 +411,10 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
 .co-fin{position:sticky;bottom:-26px;margin:0 -26px -26px;padding:0 26px 26px;background:linear-gradient(180deg,rgba(26,14,29,0),#1a0e1d 22%)}
 .co-fin .co-tot{margin-top:12px}
 .co-tot s{font-size:15px;color:var(--tx3);font-weight:600;margin-right:8px}
-@media(max-width:560px){.co-fin{bottom:calc(-18px - env(safe-area-inset-bottom));margin:0 -18px calc(-18px - env(safe-area-inset-bottom));padding:0 18px calc(18px + env(safe-area-inset-bottom))}.co-fin .co-tot{margin:8px 0 10px;padding-top:12px}.opt{gap:10px;padding:16px 12px;align-items:flex-start}.fan{width:60px;height:52px}.fan img{width:32px;height:46px;left:calc(var(--k)*9px)}.opt .pr{font-size:20px}.opt .rd{margin-top:2px}}
+@media(max-width:560px){.co-fin{bottom:calc(-18px - env(safe-area-inset-bottom));margin:0 -18px calc(-18px - env(safe-area-inset-bottom));padding:0 18px calc(18px + env(safe-area-inset-bottom))}.co-fin .co-tot{margin:8px 0 10px;padding-top:12px}.opt{gap:10px;padding:16px 12px;align-items:flex-start}.fan{width:64px;height:66px}.fan img{width:38px;height:38px;left:calc(var(--k)*9px)}.fan img.pk{width:52px;height:64px;left:6px}.opt .pr{font-size:20px}.opt .rd{margin-top:2px}}
 /* downsell */
 .down{max-width:460px;text-align:center}
-.down .lb-c{display:flex;justify-content:center;margin:12px 0 18px}
+.down .lb-c{display:flex;justify-content:center;margin:12px 0 18px}.down .mkd{width:132px;height:164px;object-fit:cover;border-radius:16px;box-shadow:0 24px 40px -18px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1)}
 .down h3{font-size:32px;line-height:1.02;margin-top:8px}
 .down p{color:var(--tx2);margin-top:10px}
 .down .precios{display:flex;justify-content:center;align-items:baseline;gap:14px;margin:16px 0 4px}
@@ -459,6 +459,11 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
 .valor{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 12px;border-radius:99px;background:rgba(111,224,168,.1);font-size:13px;font-weight:700;color:var(--ok)}
 .valor s{color:var(--tx3);font-weight:600;text-decoration-thickness:2px;text-decoration-color:rgba(255,90,60,.8)}
 /* bundle */
+.mkof{position:relative;max-width:560px;margin:36px auto 0;border-radius:30px;overflow:visible}.mkof img{width:100%;height:auto;display:block;border-radius:30px;box-shadow:0 50px 90px -40px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.1)}
+.mkof .c1{left:-26px;top:34px}.mkof .c2{right:-26px;bottom:46px}
+.bonos-x{max-width:920px;margin:56px auto 0}.bonos-x h3{font-family:'Bricolage Grotesque';font-size:clamp(24px,3.2vw,32px);margin:10px 0 20px}.bx{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+.bx .b{border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012));border:1px solid var(--line)}.bx .b img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.bx .b div{padding:14px 16px 18px}.bx .b b{display:block;font-size:16px}.bx .b p{margin:6px 0 0;font-size:14px;color:var(--tx2)}.bx .b s{color:var(--tx3);font-size:13px}.bonos-x .nt{margin-top:14px;font-size:13.5px;color:var(--tx3)}
+@media(max-width:700px){.bx{grid-template-columns:1fr}.bx .b{display:grid;grid-template-columns:112px 1fr;align-items:center}.bx .b img{height:100%}.mkof .c1{left:-6px;top:14px}.mkof .c2{right:-6px;bottom:18px}.mkof .chip{padding:9px 12px;font-size:13px}.mkof .chip .ico{width:28px;height:28px}}
 .bundle{position:relative;max-width:920px;margin:36px auto 0;height:460px}
 .bundle .esc-b{position:absolute;left:0;top:0;width:920px;height:460px;transform-origin:top left}
 .bundle .suelo{position:absolute;left:4%;right:4%;bottom:20px;height:150px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,138,91,.22),rgba(194,24,91,.10) 55%,transparent 75%);filter:blur(6px)}
@@ -820,19 +825,10 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
  <div class="wrap center">
   <span class="kick rv">Empieza hoy</span>
   <h2 class="h2 rv">Todo lo que <em>te llevas hoy</em></h2>
-  <div class="bundle rv" aria-hidden="true"><div class="esc-b" id="escB">
-   <div class="luz"></div><div class="suelo"></div>
-   <div class="it" style="left:60px;top:60px"><div class="tablet tilt" style="--w:250px;--h:330px;--ry:22deg"><div class="lb3"><img src="img/app-inicio.webp" alt="" width="390" height="844" loading="lazy"><i class="brillo"></i></div></div></div>
-   <div class="it" style="left:250px;top:30px"><div class="libro tilt " style="--w:230px;--h:326px;--d:36px"><div class="lb3"><img class="cara" src="img/cv-plan.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
-   <div class="it" style="left:560px;top:70px"><div class="libro tilt "  style="--w:190px;--h:269px;--d:30px;--ry:-24deg"><div class="lb3"><img class="cara" src="img/cv-mama.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
-   <div class="movil-b it" style="left:450px;top:110px;z-index:8"><img src="img/app-temporizador.webp" alt="" width="390" height="844" loading="lazy"></div>
-   <div class="it" style="left:40px;top:300px;z-index:9"><div class="libro tilt " style="--w:92px;--h:130px;--d:14px"><div class="lb3"><img class="cara" src="img/cv-calcover.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
-   <div class="it" style="left:160px;top:318px;z-index:9"><div class="libro tilt " style="--w:92px;--h:130px;--d:14px"><div class="lb3"><img class="cara" src="img/cv-movilidad.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
-   <div class="it" style="left:660px;top:318px;z-index:9"><div class="libro tilt " style="--w:92px;--h:130px;--d:14px;--ry:-24deg"><div class="lb3"><img class="cara" src="img/cv-lesion.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
-   <div class="it" style="left:780px;top:300px;z-index:9"><div class="libro tilt " style="--w:92px;--h:130px;--d:14px;--ry:-24deg"><div class="lb3"><img class="cara" src="img/cv-despues.webp" alt="" width="520" height="736" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
-   <span class="chip" style="left:690px;top:40px"><span class="ico"><svg class="i"><use href="#i-gift"/></svg></span><div>+4 regalos<small>incluidos</small></div></span>
-   <span class="chip" style="left:30px;top:20px"><span class="ico"><svg class="i"><use href="#i-vol"/></svg></span><div>Temporizador por voz<small>en tu móvil</small></div></span>
-  </div></div>
+  <figure class="mkof rv"><img src="img/mk-main.webp" alt="Reto Firme 28: libro del plan, tablet y móvil con el temporizador por voz" width="720" height="893" loading="lazy">
+   <span class="chip c1"><span class="ico"><svg class="i"><use href="#i-vol"/></svg></span><div>Temporizador por voz<small>en tu móvil</small></div></span>
+   <span class="chip c2"><span class="ico"><svg class="i"><use href="#i-gift"/></svg></span><div>+4 regalos<small>y la Ruta Mamá</small></div></span>
+  </figure>
   <div class="oferta rv">
    <div class="in">
     <div class="top"><h3>Reto Firme 28</h3><span class="tag">Todo incluido</span></div>
@@ -855,6 +851,7 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
     </div>
    </div>
   </div>
+  <div class="bonos-x rv"><span class="kick">Al elegir tu pack</span><h3>Si quieres, súmale estos bonos</h3><div class="bx" id="bonosX"></div><p class="nt">Son opcionales: los eliges en el siguiente paso.</p></div>
  </div>
 </section>
 
@@ -917,7 +914,7 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
   <button class="x" type="button" aria-label="Cerrar" data-cierra>×</button>
   <span class="kick">Antes de que te vayas…</span>
   <h3 id="downT">Mañana a las 21:30 <em style="font-style:normal;color:var(--ac2)">vuelve a ser lunes</em></h3>
-  <div class="lb-c"><div class="libro " style="--w:120px;--h:172px;--d:18px"><div class="lb3"><img class="cara" src="img/cv-plan.webp" alt="" width="420" height="603" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div></div>
+  <div class="lb-c"><img class="mkd" src="img/mk-main.webp" alt="" width="720" height="893" loading="lazy"></div>
   <p>Si cierras ahora, mañana vuelve lo de siempre: el «ya empezaré», el vaquero que no sale del armario y otra vez la última de la lista. Quédate y empieza esta noche: el reto completo, con la Ruta Mamá y los 4 regalos, por menos.</p>
   <div class="precios"><s id="downAntes"></s><b id="downAhora"></b></div>
   <div class="reloj"><svg class="i"><use href="#i-clock"/></svg>Termina en <span id="downReloj">10:00</span></div>
@@ -995,7 +992,8 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
  // Escena del bundle: escala a su contenedor
  var eb=d.getElementById("escB");
  function escalaB(){var w=eb.parentNode.clientWidth,k=Math.min(1,w/920);eb.style.transform="scale("+k+")";eb.parentNode.style.height=(460*k)+"px"}
- escalaB();addEventListener("resize",escalaB);
+ if(eb){escalaB();addEventListener("resize",escalaB)}
+ var ES0,bxe=d.getElementById("bonosX");if(bxe)bxe.innerHTML=(ES0=(window.ESCALONES||{}).bonos||["menu","gluteos","espalda"]).map(function(id){var p=((window.RF28||{}).productos||[]).filter(function(x){return x.id===id})[0];if(!p)return "";var pi=((window.RF28||{}).pitch||{})[id]||{};return '<div class="b"><img src="img/'+p.mk+'.webp" alt="'+p.tit+'" width="760" height="760" loading="lazy"><div><b>'+(pi.tit||p.tit)+'</b><p>'+((pi.v||[p.desc])[0])+'</p></div></div>'}).join("");
  // Oferta: lista escalonada + contador del valor total
  var ofc=d.querySelector(".oferta"),tot=d.getElementById("tot");
  [].slice.call(ofc.querySelectorAll(".pila li")).forEach(function(li,k){li.style.transitionDelay=(120+k*90)+"ms"});
@@ -1015,7 +1013,7 @@ footer{padding:40px 0 130px;font-size:13.5px;color:var(--tx3);text-align:center;
  var co=d.getElementById("co"),opts=d.getElementById("opts"),sel=3;
  opts.innerHTML=ES.precios.map(function(pr,t){return [pr,t]}).reverse().map(function(a){var pr=a[0],t=a[1];
   var bs=ES.bonos.slice(0,t),suelto=CONFIG.principal+bs.reduce(function(s,b){return s+(prod(b).precio||0)},0);
-  var fan=["cv-plan"].concat(bs.map(function(b){return prod(b).img})).map(function(im,k){return '<img src="img/'+im+'.webp" alt="" width="42" height="60" loading="lazy" style="--k:'+k+';z-index:'+(k+1)+'">'}).join("");
+  var fan=t===3?'<img class="pk" src="img/mk-pack-s.webp" alt="" width="200" height="248" loading="lazy">':["mk-main"].concat(bs.map(function(b){return prod(b).mk})).map(function(im,k){return '<img src="img/'+im+'-s.webp" alt="" width="200" height="200" loading="lazy" style="--k:'+k+';z-index:'+(k+1)+'">'}).join("");
   var bdg=t===3?'<span class="bdg">Recomendada</span>':(t===2?'<span class="bdg v">Mejor valor</span>':'');
   var li=bs.map(function(b){return '<li><b>'+CORTO[b]+':</b> '+((PI[b]||{}).v||[""])[0]+'</li>'}).join("");
   return '<label class="opt">'+bdg+'<input type="radio" name="esc" value="'+t+'"'+(t===sel?' checked':'')+'><span class="rd"></span><span class="fan">'+fan+'</span><span class="tx"><span class="n">'+NOM[t]+'</span><span class="inc">'+(t?'Reto Firme 28 + 4 regalos + '+t+(t>1?' bonos':' bono'):'Reto Firme 28, Ruta Mamá y 4 regalos')+'</span>'+(li?'<ul>'+li+'</ul>':'')+'</span><span class="pr">'+(suelto>pr?'<s>'+eur(suelto)+'</s>':'')+eur(pr)+'</span></label>'}).join("");

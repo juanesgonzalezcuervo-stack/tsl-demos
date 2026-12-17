@@ -16,12 +16,13 @@
       tag: t === 3 ? "Recomendada" : (t === 2 ? "Mejor valor" : "") };
   });
   var url = function (t) { return "https://whop.com/checkout/" + window.WHOP.tiers["t" + t] + "/"; };
-  var portada = function (p, i) { return '<div class="book mini es-bk" style="--i:' + i + '"><div class="b3"><img class="cv" src="assets/portadas/' + p + '.webp" alt="" width="600" height="840" loading="lazy"><i class="spine"></i><i class="edge"></i></div></div>'; };
 
   var card = function (o) {
     var pts = ['<li class="es-base">El cuaderno (60 temas) + los 6 regalos</li>'].concat(o.bs.map(function (b, i) {
       return '<li><b>' + b.titulo + ':</b> ' + DOLOR[i] + '</li>'; })).join("");
-    var mock = portada("cuaderno", 0) + o.bs.map(function (b, i) { return portada(b.portada, i + 1); }).join("");
+    var mock = o.t === 3 ? '<img class="es-im" src="assets/mockups/pack-s.webp" alt="" width="320" height="397" loading="lazy">'
+      : '<img class="es-im" src="assets/mockups/main-s.webp" alt="" width="320" height="397" loading="lazy">' +
+        o.bs.map(function (b, i) { return '<img class="es-sm" style="--i:' + i + '" src="assets/mockups/' + b.mock + '-s.webp" alt="" width="320" height="397" loading="lazy">'; }).join("");
     return '<label class="es-op' + (o.tag ? " es-hot" : "") + '" data-t="' + o.t + '">' +
       '<input type="radio" name="escalon" value="' + o.t + '"' + (o.t === 3 ? " checked" : "") + '>' +
       (o.tag ? '<span class="es-tag">' + o.tag + '</span>' : "") +

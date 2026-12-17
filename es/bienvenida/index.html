@@ -38,6 +38,8 @@
 .ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:99px;border:1px solid var(--line2);font-weight:700;font-size:15px;color:var(--tx);width:100%}
 .ghost:hover{background:rgba(255,255,255,.05)}
 .prod .libro{--w:118px;--h:170px;--d:18px}
+.prod .mk{width:180px;height:180px;border-radius:18px;overflow:hidden;box-shadow:0 24px 40px -18px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.1)}.prod .mk img{width:100%;height:100%;object-fit:cover;display:block}.prod.lock .mk{filter:grayscale(.85) brightness(.55)}
+
 footer{text-align:center;color:var(--tx3);font-size:13px;padding:50px 0 40px}
 @media(max-width:560px){.hero{padding-top:36px}.prods{grid-template-columns:1fr}.card{padding:20px}}
 .barra{position:sticky;top:0;z-index:10;background:rgba(21,11,23,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0}
@@ -109,7 +111,7 @@ footer{text-align:center;color:var(--tx3);font-size:13px;padding:50px 0 40px}
 </main>
 <script>
 (function(){var c=RF28.lee();RF28.guarda(c);
- function libro(p){return '<div class="libro tilt"><div class="lb3"><img class="cara" src="../img/'+p.img+'.webp" alt="" width="420" height="603" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div>'}
+ function libro(p){if(p.mk)return '<div class="mk"><img src="../img/'+p.mk+'.webp" alt="'+p.tit+'" width="760" height="760" loading="lazy"></div>';return '<div class="libro tilt"><div class="lb3"><img class="cara" src="../img/'+p.img+'.webp" alt="" width="420" height="603" loading="lazy"><i class="brillo"></i><i class="lomo"></i><i class="hojas"></i><i class="tapa-t"></i><i class="tras"></i></div></div>'}
  var ids=["reto","mama"].concat(c.b,c.up?["fase2"]:[]);
  var html=RF28.productos.filter(function(p){return ids.indexOf(p.id)>-1}).map(function(p){var t=p.g==="principal"?"Incluido":(p.g==="bump"?"Añadido":"Fase 2");return '<div class="prod"><span class="tag ok">'+t+'</span><div class="esc">'+libro(p)+'</div><h3>'+p.tit+'</h3><p>'+p.desc+'</p></div>'}).join("");
  html+='<div class="prod"><span class="tag ok">Regalo</span><div class="esc">'+libro(RF28.productos[2])+'</div><h3>+4 guías de regalo</h3><p>Calendario, movilidad, empieza sin lesionarte y después del día 28.</p></div>';

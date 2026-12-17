@@ -24,6 +24,7 @@
 .upstage{position:relative;height:460px;display:grid;place-items:center;border-radius:var(--r1);background:radial-gradient(55% 55% at 50% 55%,rgba(179,32,63,.45),transparent 72%),var(--card);border:1px solid var(--line);overflow:hidden}
 .upstage .halo{width:340px;height:340px}
 .upstage .book{--ry:-20deg}
+.upstage .upmk{position:relative;z-index:1;height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
 .upstage .bk2{position:absolute;left:12%;bottom:58px;opacity:.9}
 .upstage .bk2 .book{--ry:24deg}
 .upstage .card{position:absolute;right:9%;top:58px;width:120px;height:170px;border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;justify-content:center;text-align:center;
@@ -93,7 +94,7 @@
   document.getElementById("up-nao").href = C.depois;
   document.getElementById("up-sim").href = C.upsellCheckout;
   var st = document.getElementById("upstage");
-  st.insertAdjacentHTML("beforeend", book("../assets/img/ofertas/upsell-fantasias.webp", 210, 26));
+  st.insertAdjacentHTML("beforeend", '<img class="upmk" src="../assets/img/mock/up.webp" alt="Edição Fantasias: livro de colecionador com caixa" width="720" height="894">');
   document.getElementById("bk2").innerHTML = book("../assets/img/01-p1.webp", 110, 14);
 })();
 </script>

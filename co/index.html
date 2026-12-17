@@ -467,10 +467,10 @@ details.tomo li b{font-family:var(--mono);color:var(--txt);font-weight:500;font-
 .tier.on .rd{border-color:var(--mint);background:radial-gradient(circle,var(--mint) 0 5px,transparent 6px)}
 .tier .tg{position:absolute;top:-11px;left:16px;font:800 10.5px var(--mono);letter-spacing:.12em;padding:4px 10px;border-radius:999px;background:var(--mint);color:#03130c;white-space:nowrap}
 .tier .tg.v{background:var(--amber);color:#2a1a00}
-.tier .fan3{position:relative;height:92px;perspective:600px}
-.tier .fan3 i{position:absolute;bottom:0;width:52px;height:74px;border-radius:2px 5px 5px 2px;background:center/cover;box-shadow:-6px 8px 16px -4px rgba(0,0,0,.7),inset 3px 0 5px rgba(0,0,0,.4);transform:rotateY(-22deg)}
-.tier .fan3 i:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.3),transparent 45%);border-radius:inherit}
-.tier .fan3 i.b{width:44px;height:62px;outline:1.5px solid var(--amber);outline-offset:-1.5px}
+.tier .thumb{position:relative;width:118px;aspect-ratio:4/5}
+.tier .thumb>img{width:100%;height:100%;object-fit:cover;border-radius:14px;box-shadow:0 12px 26px -10px #000;border:1px solid var(--line2)}
+.tier .thumb .mini{position:absolute;right:-8px;bottom:-8px;display:flex}
+.tier .thumb .mini img{width:42px;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:2px solid var(--ink2);margin-left:-14px;box-shadow:0 6px 14px -4px #000}
 .tier .bd{padding-right:28px;min-width:0}
 .tier .bd .nm{font:800 11px var(--mono);letter-spacing:.14em;color:var(--mint);margin-bottom:3px}
 .tier .bd b{display:block;font-family:var(--disp);font-size:19px;line-height:1.15;letter-spacing:-.02em}
@@ -485,7 +485,16 @@ details.tomo li b{font-family:var(--mono);color:var(--txt);font-weight:500;font-
 .sel .tot{margin:0 0 12px;padding-top:12px;align-items:center}.sel .tot small{display:block;color:var(--mut);font-size:13px}.sel .tot small+small{color:var(--txt);font-weight:700;font-size:14.5px}.sel .tot b{white-space:nowrap}
 .sel .steps{padding-right:44px;flex-wrap:wrap}
 .selpay{position:sticky;bottom:-26px;margin:14px -28px -26px;padding:4px 28px 22px;background:linear-gradient(180deg,rgba(9,22,28,.0),var(--ink2) 18px);z-index:3}
-@media(max-width:600px){.tier{grid-template-columns:84px 1fr;gap:10px;padding:16px 12px 14px 10px}.tier .fan3{height:74px}.tier .fan3 i{width:42px;height:60px}.tier .fan3 i.b{width:34px;height:48px}.tier .pz{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:baseline;gap:10px}.tier .pz s{display:inline}.tier .bd b{font-size:17px}.sel .sheet{padding-top:30px}.selpay{bottom:-22px;margin:12px -18px -22px;padding:4px 18px 18px}.sel .tot b{font-size:28px}}
+@media(max-width:600px){.tier{grid-template-columns:84px 1fr;gap:10px;padding:16px 12px 14px 10px}.tier .thumb{width:84px}.tier .thumb .mini img{width:32px;margin-left:-12px}.tier .pz{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:baseline;gap:10px}.tier .pz s{display:inline}.tier .bd b{font-size:17px}.sel .sheet{padding-top:30px}.selpay{bottom:-22px;margin:12px -18px -22px;padding:4px 18px 18px}.sel .tot b{font-size:28px}}
+
+/* extras con mockup */
+.xtras{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.xt{background:linear-gradient(180deg,var(--surf),rgba(13,31,43,.5));border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.xt img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.xt div{padding:16px 18px 20px}.xt .n{font:800 11px var(--mono);letter-spacing:.14em;color:var(--amber);margin-bottom:6px}
+.xt h3{font-size:22px;margin-bottom:6px}.xt p{color:#c9dad6;font-size:14.5px}.xt p i{color:var(--txt)}
+.xtras-note{text-align:center;color:var(--mut);font-size:14.5px;margin-top:18px}
+@media(max-width:760px){.xtras{grid-template-columns:1fr;gap:14px}.xt{flex-direction:row}.xt img{width:120px;flex:0 0 120px;aspect-ratio:4/5;height:auto}.xt div{padding:14px}.xt h3{font-size:18px}.xt p{font-size:13.5px}}
 </style>
 <script src="whop.js"></script>
 <script src="salida.js"></script>
@@ -824,6 +833,17 @@ details.tomo li b{font-family:var(--mono);color:var(--txt);font-weight:500;font-
  </div>
 </section>
 
+<!-- EXTRAS (opcionales, se eligen en el paquete) -->
+<section>
+ <div class="wrap">
+  <span class="kick">Opcional</span>
+  <h2 class="rv">3 extras para <em>lo que más asusta</em></h2>
+  <p class="lead rv">No vienen en la guía básica. Los sumas si quieres al elegir tu paquete.</p>
+  <div class="xtras" id="xtras"></div>
+  <p class="xtras-note rv">Al tocar «Quiero mi guía» eliges: solo la guía, +1, +2 o el pack completo.</p>
+ </div>
+</section>
+
 <!-- OFERTA -->
 <section class="offer-sec" id="oferta">
  <div class="wrap">
@@ -950,11 +970,10 @@ const DOLOR = {
 };
 let tier = 3;
 document.getElementById("tiers").innerHTML = CONFIG.escalones.map((p, t) => [p, t]).reverse().map(([p, t]) => {
-  const libros = ["t1", "t2"].map(c => `<i style="background-image:url(img/cov-${c}.webp)"></i>`).concat(B.slice(0, t).map(b => `<i class="b" style="background-image:url(img/cov-${b.cov}.webp)"></i>`));
-  const fan = libros.map((h, k) => h.replace('style="', `style="left:${k * (t ? 54 / Math.max(1, libros.length - 1) : 30)}px;z-index:${k};`)).join("");
+  const fan = t === 3 ? `<img src="img/mk-pack.webp" alt="Pack completo: la guía y los 3 extras" loading="lazy">` : `<img src="img/mk-main.webp" alt="Urgencias en Orden" loading="lazy">` + (t ? `<span class="mini">${B.slice(0, t).map(b => `<img src="img/mk-${b.cov}.webp" alt="${b.t}" loading="lazy">`).join("")}</span>` : "");
   const li = [`<li class="m">4 tomos · 80 cuadros + 4 regalos</li>`].concat(B.slice(0, t).map(b => `<li><b style="display:inline;font:inherit;font-weight:800">${b.t}:</b> ${DOLOR[b.id]}</li>`));
   const tg = t === 3 ? `<span class="tg">LA MÁS ELEGIDA · RECOMENDADA</span>` : t === 2 ? `<span class="tg v">MEJOR VALOR</span>` : "";
-  return `<button type="button" class="tier" role="radio" data-t="${t}">${tg}<span class="rd"></span><div class="fan3">${fan}</div><div class="bd"><div class="nm">${t ? "+" + t + (t === 1 ? " BONO" : " BONOS") : "BASE"}</div><b>${NOMBRES[t]}</b><ul>${li.join("")}</ul></div><div class="pz"><s>${fmt(valorReal(t))}</s><b>${fmt(p)}</b></div></button>`;
+  return `<button type="button" class="tier" role="radio" data-t="${t}">${tg}<span class="rd"></span><div class="thumb">${fan}</div><div class="bd"><div class="nm">${t ? "+" + t + (t === 1 ? " BONO" : " BONOS") : "BASE"}</div><b>${NOMBRES[t]}</b><ul>${li.join("")}</ul></div><div class="pz"><s>${fmt(valorReal(t))}</s><b>${fmt(p)}</b></div></button>`;
 }).join("");
 const pay = document.getElementById("sel-pay");
 function elegir(t) {
@@ -968,6 +987,7 @@ function elegir(t) {
 document.getElementById("tiers").addEventListener("click", e => { const b = e.target.closest(".tier"); if (b) elegir(+b.dataset.t); });
 pay.addEventListener("click", e => { if (!WHOP.tierUrl(tier)) { e.preventDefault(); console.warn("Plan del escalón " + tier + " pendiente en whop.js"); } });
 elegir(3);
+document.getElementById("xtras").innerHTML = B.map((b, k) => `<article class="xt rv"><img src="img/mk-${b.cov}.webp" alt="${b.t}" loading="lazy" width="800" height="993"><div><div class="n">EXTRA 0${k + 1}</div><h3>${b.t}</h3><p>${DOLOR[b.id]}.</p></div></article>`).join("");
 document.querySelectorAll('[data-checkout], .btn[href="#oferta"]').forEach(e => { e.href = "#oferta"; e.addEventListener("click", ev => { ev.preventDefault(); elegir(tier); abrir(selOv); }); });
 [dsOv, selOv].forEach(ov => { ov.addEventListener("click", e => { if (e.target === ov || e.target.closest("[data-close]")) cerrar(ov); }); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") [dsOv, selOv].forEach(ov => ov.classList.contains("on") && cerrar(ov)); });
