@@ -33,7 +33,7 @@
   function banner() {
     var d = document.createElement("div");
     d.setAttribute("role", "dialog");
-    d.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:560px;margin:0 auto;background:#111;color:#fff;border-radius:14px;padding:14px 16px;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;flex-wrap:wrap;gap:10px;align-items:center";
+    d.style.cssText = "position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:2147483000;max-width:560px;margin:0 auto;background:#111;color:#fff;border-radius:14px;padding:14px 16px;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;flex-wrap:wrap;gap:10px;align-items:center";
     var link = pais === "de" ? ' <a href="/tsl-demos/de/rechtliches/#datenschutz" style="color:#bbb">' + T[3] + "</a>" : "";
     d.innerHTML = '<span style="flex:1 1 240px">' + T[0] + link + '</span><button data-c="no" style="background:transparent;color:#ddd;border:1px solid #555;border-radius:10px;padding:8px 14px;cursor:pointer">' + T[2] + '</button><button data-c="si" style="background:#fff;color:#111;border:0;border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer">' + T[1] + "</button>";
     d.addEventListener("click", function (ev) {
